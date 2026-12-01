@@ -1,0 +1,3418 @@
+{
+  "common": {
+    "on": "开",
+    "off": "关",
+    "cancel": "取消",
+    "apply": "应用",
+    "close": "关闭",
+    "confirm": "确认",
+    "add": "添加",
+    "addItem": "添加条目…",
+    "remove": "移除",
+    "up": "上移",
+    "down": "下移",
+    "back": "返回",
+    "advanced": "高级",
+    "undo": "撤销",
+    "done": "完成",
+    "doneN": "已完成 {n} 项",
+    "failedN": "{n} 项失败",
+    "undoneN": "已恢复 {n} 项",
+    "showMore": "显示更多（{n}）",
+    "file": "文件",
+    "reveal": "在文件夹中显示",
+    "noFfmpeg": "未安装 ffmpeg：视频由系统网页视图解码",
+    "info": "显示说明",
+    "reset": "重置",
+    "selectAll": "全选",
+    "deselectAll": "取消全选",
+    "dimensions": "尺寸",
+    "select": "Select",
+    "discardTitle": "放弃更改？",
+    "discard": "放弃",
+    "keepEditing": "继续编辑"
+  },
+  "nav": {
+    "main": "主导航"
+  },
+  "page": {
+    "home": "首页",
+    "duplicates": "重复项",
+    "sort": "整理媒体",
+    "persons": "人物",
+    "intro": "去除片头",
+    "montage": "自动剪辑",
+    "maintenance": "文件维护",
+    "quality": "模糊与偏暗照片",
+    "rename": "批量重命名",
+    "privacy": "元数据与隐私",
+    "storage": "存储分析",
+    "library": "媒体库",
+    "settings": "设置",
+    "ai": "AI",
+    "permissions": "权限与数据",
+    "transfers": "数据传输日志",
+    "imprint": "法律信息",
+    "privacyPolicy": "隐私政策",
+    "licenses": "许可证",
+    "about": "关于",
+    "bgremove": "去除背景",
+    "upscale": "AI 放大",
+    "img2video": "图片转视频",
+    "editor": "AI 图像编辑器",
+    "cover": "视频封面",
+    "videoeditor": "视频编辑器",
+    "redact": "BlackMyData 文档涂黑"
+  },
+  "home": {
+    "library": "你的媒体库",
+    "emptyLibrary": "尚未建立索引——选择一个工具并选择文件夹即可开始。",
+    "stat0": "张照片",
+    "stat1": "个视频",
+    "stat2": "位人物",
+    "stat3": "已由 AI 描述",
+    "studio": "AI 工作室"
+  },
+  "tools": {
+    "redact": {
+      "title": "BlackMyData 文档涂黑",
+      "short": "符合 GDPR 规范的本地 AI 文档与 PDF 隐私涂黑保护。",
+      "how": "BlackMyData 使用本地 AI 和 OCR 对敏感个人信息进行本地涂黑，无需任何云端上传。"
+    },
+    "duplicates": {
+      "title": "删除重复项",
+      "short": "查找完全相同和几乎相同的照片与视频——包括重新编码的副本。",
+      "how": "AIOMM 比较的是感知指纹（图像结构的哈希），而不只是字节。重新压缩、缩放或略微调亮的副本都能被识别；可选的 AI 检查可判定临界情况。"
+    },
+    "sort": {
+      "title": "整理媒体",
+      "short": "将照片和视频归入自动或自定义类别。",
+      "how": "视觉模型先描述媒体，再由语言模型根据简短的文字摘要分配类别。文件夹按 {category}/{year} 这类模板生成。"
+    },
+    "persons": {
+      "title": "人物",
+      "short": "在设备上识别人物，并可根据语音为其命名。",
+      "how": "人脸在本设备上检测并转换为 128 维描述符，相似的描述符被归为同一人物。可选：将视频音频中听到的名字与当时出现的人脸关联。"
+    },
+    "intro": {
+      "title": "去除片头",
+      "short": "检测并剪掉视频中反复出现的片头。",
+      "how": "视频开头每一秒都会生成感知指纹。在同一系列多个视频中重复出现的片段即为片头，可无损剪除。"
+    },
+    "montage": {
+      "title": "自动剪辑",
+      "short": "描述你想要的视频——AIOMM 自动挑选并剪辑素材。",
+      "how": "你的需求被转换为关键词，媒体库在本地排序，AI 根据简短文字描述挑选并排列片段。使用 ffmpeg 渲染，或由系统实时渲染。"
+    },
+    "maintenance": {
+      "title": "文件维护",
+      "short": "检查文件错误、修复文件并补全元数据。",
+      "how": "逐个解码文件以发现损坏，从魔数字节读取真实类型并检查日期。修复总是先生成新文件。"
+    },
+    "quality": {
+      "title": "模糊与偏暗照片",
+      "short": "找出失焦、偏暗或过小的照片。",
+      "how": "清晰度为拉普拉斯边缘滤波的方差，亮度为平均亮度。两者都在建立索引时计算。"
+    },
+    "rename": {
+      "title": "批量重命名",
+      "short": "使用 {date}_{counter} 等模式重命名文件。",
+      "how": "按每个文件的元数据展开模式。先显示预览；每次重命名都可撤销。"
+    },
+    "privacy": {
+      "title": "元数据与隐私",
+      "short": "分享前移除 GPS 等元数据。",
+      "how": "无损移除 JPEG 和 PNG 的元数据块——图像数据逐字节复制。"
+    },
+    "storage": {
+      "title": "存储分析",
+      "short": "按类型、年份和格式查看空间占用。",
+      "how": "统计数据来自本地索引，不会上传任何内容。"
+    },
+    "library": {
+      "title": "媒体库",
+      "short": "浏览和搜索 AIOMM 已索引的所有内容。",
+      "how": "搜索范围包括文件名、AI 描述、标签、识别出的文字、类别和地点。"
+    },
+    "bgremove": {
+      "title": "去除背景",
+      "short": "抠出人物和物体——透明、纯色或虚化背景。",
+      "how": "分割模型（U²-Net）逐像素判断是否属于前景。蒙版放大到原始尺寸，边缘柔化后作为 Alpha 通道应用。完全在本机运行，也可选用 ComfyUI、Replicate 或 fal.ai。"
+    },
+    "upscale": {
+      "title": "AI 放大",
+      "short": "将照片放大 2–4 倍并重建细节。",
+      "how": "Real-ESRGAN 重建边缘和纹理，而不是简单拉伸像素。大照片按重叠分块处理以节省内存——每完成一块都会实时显示。经典模式（类 Lanczos + 锐化）即时完成。"
+    },
+    "img2video": {
+      "title": "图片转视频",
+      "short": "把照片变成短片——镜头运动或生成式 AI。",
+      "how": "本地模式会实时录制平滑的镜头运动（Ken Burns 效果）。使用 ComfyUI（Stable Video Diffusion）、Replicate 或 fal.ai 时，视频模型会根据照片和你的描述生成真实动态。"
+    },
+    "editor": {
+      "title": "AI 图像编辑器",
+      "short": "用文字编辑照片——自由选择 AI。",
+      "how": "描述修改内容（如“让天空更有戏剧感”），自由选择引擎和服务商（本地 ComfyUI、OpenAI、Replicate、fal.ai），并对比前后效果。另有本机快捷操作和经典调整。每一步都可撤销。"
+    },
+    "cover": {
+      "title": "视频封面",
+      "short": "找出最佳画面作为封面——本地或借助 AI。",
+      "how": "从每个视频中抽取候选画面，按清晰度、曝光、对比度和人脸评分；或由视觉模型从编号的缩略图拼板中挑选。封面以 JPG 保存在视频旁，也可另存一个内嵌封面的副本。"
+    },
+    "videoeditor": {
+      "title": "视频编辑器 (无AI)",
+      "short": "6轨道视频编辑器，支持剪切、转场、叠加图层及浏览器直接导出。",
+      "how": "完全在浏览器端运行的6轨道视频编辑器（2个视频轨、1个图像轨、1个文字轨、2个音频轨），支持转场、缩放、修剪及Canvas视频导出（无AI）。"
+    }
+  },
+  "phase": {
+    "start": "正在启动",
+    "walk": "列出文件",
+    "index": "建立索引",
+    "analyze": "计算指纹",
+    "done": "收尾",
+    "exact": "比较字节",
+    "compare": "比较指纹",
+    "webview": "在系统视图中解码",
+    "aiVerify": "AI 检查临界情况",
+    "describe": "AI 描述",
+    "geocode": "查询地点",
+    "categorize": "分配类别",
+    "faces": "检测人脸",
+    "cluster": "人物分组",
+    "speech": "识别语音中的名字",
+    "timeline": "生成时间轴",
+    "cut": "剪切",
+    "record": "录制",
+    "plan": "规划",
+    "render": "渲染",
+    "check": "检查",
+    "repair": "修复",
+    "facesModels": "准备人脸模型",
+    "bgremove": "正在去除背景",
+    "upscale": "正在放大",
+    "img2video": "正在生成视频",
+    "mask": "蒙版",
+    "aiEdit": "AI 编辑",
+    "enhance": "正在增强",
+    "cover": "正在评估画面",
+    "aiCover": "AI 正在选择封面",
+    "coverSave": "正在保存封面",
+    "pull": "正在下载模型",
+    "download": "下载"
+  },
+  "job": {
+    "working": "处理中",
+    "cancelled": "已取消——此前的进度已保存，下次会自动跳过。",
+    "eta": "约剩 {time}",
+    "tile": "第 {d}/{n} 块"
+  },
+  "mode": {
+    "title": "AI 模式",
+    "configure": "连接",
+    "local": "本地 AI",
+    "remote": "远程 AI",
+    "double": "Double-Power",
+    "localDesc": "所有 AI 工作都在本设备或你自己的网络中完成（Ollama、LM Studio、MLX、llama.cpp 等），数据不会离开你的网络。",
+    "remoteDesc": "由你选择的云端模型使用你自己的 API 密钥完成 AI 工作。只发送缩小的图片和简短文字——详见各工具中的数据流面板。",
+    "doubleDesc": "本地与远程 AI 协同工作：免费的本地模型查看每张图片，远程模型只接收用于推理的简短文字摘要（类别、规划）。本地结果不确定时可选择升级处理。",
+    "noLocal": "未连接本地 AI",
+    "noRemote": "未连接远程 AI",
+    "connectNow": "连接 AI",
+    "off": "无AI（纯算法）",
+    "offDesc": "已禁用所有AI模型。AIOMM完全采用本地经典算法（文件管理、哈希比对、元数据清理、视频剪辑），无网络调用。"
+  },
+  "simple": {
+    "title": "简单模式",
+    "help": "所有工具使用同一套均衡设置。你只需选择模型，角色会自动分配。",
+    "warnTitle": "开启简单模式？",
+    "warnBody": "所有手动设置都会被覆盖：均衡配置、工具的简单预设，以及每项工具的单独覆盖。每项工具都会使用其推荐设置，例如“删除重复项”和“整理媒体”。",
+    "enable": "覆盖并继续",
+    "on": "简单模式已开启",
+    "rolesAuto": "角色会根据每个连接的运行位置自动分配。",
+    "leave": "关闭简单模式后，可以自己选择角色和各项数值。"
+  },
+  "flow": {
+    "title": "发送了什么、发送到哪里？",
+    "stage": {
+      "vision": "图像理解",
+      "reason": "推理（文字）",
+      "verify": "重复检查",
+      "stt": "语音识别"
+    },
+    "reach": {
+      "device": "本设备",
+      "lan": "局域网",
+      "internet": "互联网"
+    },
+    "send": {
+      "thumb": "照片的临时缩小 JPEG 副本——原文件保持不变",
+      "sheet": "视频：一张包含少量帧的联系表（绝不发送视频本身）",
+      "filename": "文件名作为附加上下文",
+      "noNames": "不含文件名、路径或 GPS",
+      "pairThumb": "两个候选项并排的一张图片",
+      "captions": "简短的文字描述和标签（不含像素）",
+      "categoryList": "你的类别列表",
+      "audio": "音轨（16 kHz 单声道 WAV）",
+      "transcript": "转写文字",
+      "prompt": "你的剪辑需求"
+    },
+    "noProvider": "配置 AI",
+    "blockedNetwork": "权限中已关闭网络访问——请求将被拒绝。",
+    "openLog": "传输日志",
+    "permissions": "权限"
+  },
+  "bridge": {
+    "global": "全局",
+    "followsGlobal": "沿用全局设置——点击打开",
+    "override": "本工具自定义",
+    "customize": "自定义",
+    "reset": "使用全局",
+    "toolSettings": "本工具设置",
+    "explain": "标记为“全局”的设置沿用你的全局设置。选择“自定义”可仅在本工具中使用不同的值；“使用全局”会重新关联。",
+    "openGlobal": "打开全局设置",
+    "globalExplain": "全局设置是所有工具的默认值。每个工具都可在自己的设置面板中覆盖个别值——这些覆盖会在那里标出。"
+  },
+  "sources": {
+    "title": "文件和文件夹",
+    "addFolders": "添加文件夹",
+    "addFiles": "添加文件",
+    "browse": "浏览",
+    "clear": "清空",
+    "empty": "尚无来源。添加文件夹或文件，或将其拖放到此处。",
+    "emptyMobile": "尚无来源。请添加文件夹或文件。",
+    "pickFolders": "选择文件夹",
+    "pickFiles": "选择文件",
+    "media": "媒体",
+    "none": "请至少选择一个文件夹或文件。",
+    "samples": "使用示例文件",
+    "samplesHint": "AIOMM 自带的照片、视频和文档，供你试用——你自己的文件不会被改动。",
+    "samplesLoaded": "已加载 {n} 个示例文件——现在就开始吧。",
+    "samplesFailed": "无法加载示例文件：{error}"
+  },
+  "browser": {
+    "title": "选择",
+    "locations": "位置",
+    "thisFolder": "选择此文件夹",
+    "empty": "空文件夹",
+    "selected": "已选 {n} 项",
+    "root": {
+      "internal": "内部存储",
+      "sdcard": "SD 卡 / USB",
+      "documents": "AIOMM 文档",
+      "home": "主目录",
+      "pictures": "图片",
+      "videos": "视频",
+      "downloads": "下载",
+      "desktop": "桌面",
+      "drive": "驱动器"
+    }
+  },
+  "dup": {
+    "run": "查找重复项",
+    "searching": "正在查找重复项",
+    "groups": "组",
+    "reclaimable": "可释放",
+    "compared": "个文件已比较",
+    "filter": {
+      "all": "全部",
+      "image": "照片",
+      "video": "视频"
+    },
+    "missing": "{n} 个文件无法解码，已跳过。",
+    "selected": "已选 {n} 项 · {size}",
+    "selectSuggested": "选择建议项",
+    "move": "移动",
+    "trash": "移到回收站",
+    "none": "未发现重复项。",
+    "exact": "完全相同",
+    "similar": "相似",
+    "aiConfirmed": "AI 已确认",
+    "saves": "可释放 {size}",
+    "keep": "保留",
+    "markRemove": "移除此文件",
+    "confirmTrashTitle": "将 {n} 个文件移到回收站？",
+    "confirmTrashBody": "将释放 {size}。文件进入回收站，可以恢复，也可在此直接撤销。",
+    "confirmMoveTitle": "移动 {n} 个文件？",
+    "confirmMoveBody": "{size} 将移到所选文件夹，可撤销。",
+    "moveTarget": "重复项的目标文件夹",
+    "moveDesktopOnly": "移动到文件夹仅在桌面端可用；此处请使用“移到回收站”。",
+    "similarity": "Similarity & mode",
+    "simple": "Simple",
+    "advanced": "Advanced",
+    "exactOnly": "Exact matches only",
+    "rotation": "Rotation invariant",
+    "imageDistance": "Image distance",
+    "videoDistance": "Video distance",
+    "aspectTol": "Aspect ratio tolerance",
+    "colorTol": "Color tolerance",
+    "keepOne": "每组至少保留一个文件。"
+  },
+  "sort": {
+    "steps": "步骤",
+    "step1": "为媒体建立索引",
+    "step2": "用 AI 识别图像内容",
+    "step3": "类别",
+    "step4": "预览并应用",
+    "load": "建立索引",
+    "analyse": "识别内容",
+    "analyseTitle": "用 AI 描述 {n} 个文件？",
+    "analyseBody": "提供方：{provider}。分析时仅在内存中生成一份缩小到 {side} 像素的临时副本（视频为一张联系表）。你的原始文件不会被修改或覆盖。",
+    "allAnalysed": "所有内容均已描述。",
+    "propose": "建议 {n} 个类别",
+    "categorize": "分配类别",
+    "noCategories": "尚无类别。",
+    "skipped": "{n} 个文件没有描述，已跳过。",
+    "target": "目标文件夹",
+    "chooseTarget": "请先选择目标文件夹。",
+    "preview": "预览",
+    "templateIs": "文件夹模板：",
+    "planTitle": "{n} 个文件，分布在 {folders} 个文件夹",
+    "doMove": "移动",
+    "doCopy": "复制",
+    "applyTitle": "整理 {n} 个文件？",
+    "applyMove": "文件将移动到 {target}，可撤销。",
+    "applyCopy": "文件将复制到 {target}；原文件保持不变。",
+    "folder": "文件夹",
+    "files": "文件",
+    "itemsTable": "文件与描述",
+    "caption": "描述",
+    "category": "类别",
+    "noVisionModel": "“{provider}”未设置视觉模型。请在 AI → 连接 中选择能理解图片的模型，否则无法识别图像内容。"
+  },
+  "persons": {
+    "run": "识别人物",
+    "merge": "合并 {n} 个",
+    "speechResults": "语音中的名字",
+    "named": "已自动命名",
+    "reason": {
+      "ambiguous": "画面中有多张人脸——未分配",
+      "already_named": "该人物已有名字"
+    },
+    "name": "名字",
+    "unnamed": "未命名人物",
+    "counts": "{faces} · {media}",
+    "facesN": "{n} 张面孔",
+    "facesN_one": "{n} 张人脸",
+    "filesN": "{n} 个文件",
+    "fromVoice": "来自语音",
+    "selectMerge": "选择以合并",
+    "show": "显示",
+    "empty": "尚无人物。请选择文件夹并开始识别。",
+    "onDevice": "人脸识别完全在本设备上运行，不会为此上传任何照片。",
+    "preparing": "正在准备人脸模型（仅需一次，首次可能需要 30 秒左右）……",
+    "failedFiles": "{n} 个文件无法分析——例如 {error}",
+    "chooseModelDir": "选择模型文件夹",
+    "noModelDir": "未选择文件夹——将使用内置模型",
+    "title": "Persons",
+    "person": "Person",
+    "skippedFormat": "已跳过 {n} 个文件——浏览器无法读取其格式（例如 {example}）。",
+    "assignOther": "分配给其他人",
+    "assignTitle": "分配 {n} 张面孔",
+    "newPerson": "+ 新建人物",
+    "newName": "新人物的名字",
+    "assign": "分配",
+    "searchPerson": "搜索人物",
+    "unnamedN": "未命名人物 #{n}",
+    "noMatch": "未找到人物",
+    "noPerson": "不分配给任何人",
+    "assignedN": "已分配 {n} 张面孔",
+    "faceAria": "面孔",
+    "faceHint": "点按选择，长按或右键查看更多",
+    "facesSelected": "已选择 {n} 张面孔"
+  },
+  "intro": {
+    "legalShort": "法律提示：仅编辑你拥有相应权利的视频。剪辑他人内容（例如 YouTube 视频）前，请先获得权利人的许可。",
+    "legalTitle": "使用权",
+    "legalBody": "剪辑会改变作品。请确保你是作者或已获得权利人许可（例如 YouTube 视频）。AIOMM 只会生成新文件；原文件保持不变。",
+    "legalAck": "我拥有必要的使用权，或已获得作者许可。",
+    "detect": "检测片头",
+    "cut": "剪辑 {n} 个视频",
+    "start": "开始",
+    "end": "结束",
+    "confidence": "置信度",
+    "notFound": "未找到",
+    "include": "包含",
+    "preview": "预览",
+    "previewHint": "播放从剪切点 {end} 秒前稍早处开始。",
+    "realtimeHint": "没有 ffmpeg 时将实时剪辑"
+  },
+  "montage": {
+    "prompt": "视频应该展示什么？",
+    "placeholder": "例如：“我们的海边暑假，欢快，大约一分钟”",
+    "needPrompt": "请先描述视频。",
+    "tipAnalyse": "提示：先在“整理媒体”中用 AI 描述媒体——剪辑效果会更好。",
+    "plan": "生成方案",
+    "title": "标题",
+    "music": "选择音乐",
+    "render": "渲染视频",
+    "ffmpeg": "使用 ffmpeg 渲染",
+    "realtime": "实时渲染（系统）",
+    "sampleBrief": "一段欢快的 30 秒假期回顾：海滩、山峦和城市，节奏明快的剪辑，最后是分形视频。"
+  },
+  "maint": {
+    "check": "检查文件",
+    "repairAll": "全部修复",
+    "repairGroup": "修复该组",
+    "repair": "修复",
+    "allGood": "未发现问题。",
+    "ffmpegHint": "视频检查和修复需要 ffmpeg",
+    "action": "操作",
+    "skip": "跳过",
+    "confirmTitle": "执行 {n} 项修复？",
+    "confirmKeep": "修复后的副本写在原文件旁边；保留原文件。",
+    "confirmReplace": "写入修复后的副本，并将原文件移到回收站。",
+    "issue": {
+      "empty": "空文件",
+      "extension": "扩展名错误",
+      "truncated": "图片被截断",
+      "decode": "无法读取的图片",
+      "video": "损坏的视频",
+      "noDate": "无拍摄日期",
+      "dateMismatch": "文件日期与拍摄日期不符",
+      "noExifDate": "日期仅在文件名中",
+      "gps": "包含 GPS 位置"
+    },
+    "issueHelp": {
+      "empty": "文件为 0 字节，不含任何数据。",
+      "extension": "内容（魔数字节）与扩展名不符——部分应用会拒绝此类文件。",
+      "truncated": "缺少 JPEG 结束标记——通常是复制或下载中断所致。",
+      "decode": "解码器读取图片时报告错误。",
+      "video": "ffmpeg 报告容器或数据流中存在错误。",
+      "noDate": "EXIF 和文件名中都没有拍摄日期。",
+      "dateMismatch": "文件修改时间与拍摄日期不同——图库会排序错误。",
+      "noExifDate": "可以根据文件名将拍摄日期写入 EXIF。",
+      "gps": "该文件会暴露拍摄地点。"
+    },
+    "fix": {
+      "trash": "移到回收站",
+      "fixExtension": "更正扩展名",
+      "reencodeImage": "重新编码可读部分",
+      "remuxVideo": "无损重新封装",
+      "reencodeVideo": "重新编码视频",
+      "setDateFromMtime": "使用文件日期",
+      "setMtime": "将文件日期设为拍摄日期",
+      "writeExifDate": "写入 EXIF 日期",
+      "stripGps": "移除 GPS"
+    }
+  },
+  "quality": {
+    "run": "查找质量欠佳的照片",
+    "trashBody": "所选照片将移到回收站，可以恢复。",
+    "none": "未发现质量欠佳的照片。",
+    "sharpness": "清晰度",
+    "reason": {
+      "blurry": "模糊",
+      "dark": "偏暗",
+      "bright": "过曝",
+      "small": "过小"
+    }
+  },
+  "rename": {
+    "tokens": "占位符",
+    "preview": "预览",
+    "apply": "重命名 {n} 个",
+    "before": "之前",
+    "after": "之后",
+    "confirmTitle": "重命名 {n} 个文件？",
+    "andMore": "以及另外 {n} 个",
+    "conflicts": "{n} 个名称已存在，将被跳过",
+    "confirmApply": "重命名",
+    "doneN": "已重命名 {n} 个文件",
+    "failedN": "{n} 个失败",
+    "skippedExists": "已跳过 – 名称已存在",
+    "emptyTitle": "未找到文件",
+    "emptyText": "请选择其他文件夹或调整筛选条件。",
+    "chooseFolder": "选择文件夹",
+    "previewLimitAll": "预览显示 {total} 个文件中的 {shown} 个。全部 {total} 个都会被重命名。",
+    "previewLimitSome": "预览显示 {total} 个文件中的 {shown} 个。所有 {n} 个有新名称的文件都会被重命名，包括未显示的文件。",
+    "previewLimitNone": "预览显示 {total} 个文件中的 {shown} 个。没有文件会获得新名称。"
+  },
+  "privacy": {
+    "scan": "读取元数据",
+    "strip": "清理 {n} 个",
+    "onlyGps": "仅含 GPS 的文件",
+    "camera": "相机",
+    "date": "日期",
+    "none": "没有匹配的文件。",
+    "done": "已清理 {n} 个文件，节省 {size}",
+    "lens": "Lens",
+    "noneSelected": "No files selected",
+    "software": "Software / Creator",
+    "copyright": "Copyright",
+    "details": "Metadata Details",
+    "inspect": "View details",
+    "creator": "Creator / Author",
+    "aperture": "Aperture",
+    "exposure": "Exposure",
+    "focalLength": "Focal length",
+    "confirmOverwriteTitle": "覆盖 {n} 个原始文件？",
+    "confirmOverwriteBody": "元数据将直接在原始文件中删除。此操作无法撤消。"
+  },
+  "storage": {
+    "run": "分析",
+    "files": "个文件",
+    "total": "总计",
+    "noDate": "无日期",
+    "gps": "含 GPS",
+    "byKind": "按类型",
+    "byYear": "按年份",
+    "byExt": "按格式",
+    "largest": "最大的文件"
+  },
+  "library": {
+    "search": "搜索描述、标签、文字、地点…",
+    "empty": "没有找到内容。",
+    "personFilter": "人物",
+    "size": "大小",
+    "place": "地点",
+    "ocr": "图中文字",
+    "changeCategory": "更改类别",
+    "changeCategoryN": "更改 {n} 个文件的类别",
+    "categorySearch": "搜索或输入新类别",
+    "newCategory": "将“{name}”作为新类别",
+    "removeCategory": "移除类别",
+    "categorySetN": "已更改 {n} 个文件的类别",
+    "select": "选择",
+    "selectedN": "已选择 {n} 项",
+    "noCategory": "无类别",
+    "manual": "手动"
+  },
+  "settings": {
+    "sections": "分区",
+    "history": "更改历史",
+    "noHistory": "尚无更改。",
+    "section": {
+      "general": "外观与语言",
+      "scan": "扫描",
+      "video": "视频解码",
+      "ai": "AI 效率",
+      "double": "Double-Power 模式",
+      "files": "文件与回收站",
+      "data": "本地数据"
+    },
+    "ffmpegFound": "已找到 ffmpeg：{v}",
+    "ffmpegMissing": "未找到 ffmpeg。视频由系统网页视图解码。如需更多格式、修复和快速渲染，请安装 ffmpeg（Windows：winget install ffmpeg · macOS：brew install ffmpeg）。",
+    "ffmpegMobile": "在移动设备上由系统解码视频；剪辑与片头剪除以实时方式进行。"
+  },
+  "data": {
+    "where": "所有数据都保存在本设备的：{dir}",
+    "prune": "移除缺失的文件",
+    "pruneBody": "删除已不存在文件的索引条目。",
+    "clearCache": "清空 AI 缓存",
+    "clearCacheBody": "删除缓存的 AI 回答；分析将重新请求。",
+    "clearAll": "删除所有本地数据",
+    "clearAllBody": "删除索引、人物、AI 缓存和传输日志。你的媒体文件不受影响。",
+    "resetSettings": "重置设置",
+    "resetSettingsBody": "所有设置恢复默认值；保留 AI 连接。",
+    "replayOnboarding": "再次显示引导"
+  },
+  "ai": {
+    "discover": "查找本地 AI",
+    "discoverTitle": "自动发现",
+    "discoverHelp": "探测本设备上的常用端口（Ollama 11434、LM Studio 1234、llama.cpp/MLX 8080、vLLM 8000、Jan 1337 等）。也可选择搜索局域网。",
+    "discoverLan": "同时搜索局域网",
+    "foundN": "找到 {n} 个 AI 服务器",
+    "foundNone": "未找到 AI 服务器。请启动 Ollama、LM Studio 或 MLX 服务器后重试。",
+    "models": "个模型",
+    "added": "已添加",
+    "hardwareTitle": "针对本设备的建议",
+    "hardware": {
+      "apple-silicon": "检测到 Apple Silicon：MLX 模型（例如通过 LM Studio 的 MLX 引擎或 mlx_lm / mlx-vlm 服务器）能最好地利用统一内存和 GPU。建议起步：3–8B 的视觉模型，如 4 位 MLX 格式的 Qwen2.5-VL 或 Gemma 3。",
+      "arm64": "检测到 ARM64：请通过 Ollama 或 llama.cpp（ARM 版本）使用 GGUF 模型。小型 4 位量化视觉模型（2–4B）在 CPU/NPU 上运行良好。",
+      "x86_64": "检测到 x86-64：使用 Ollama、LM Studio 或 llama.cpp 运行 GGUF 模型；有 NVIDIA/AMD 显卡时请使用 CUDA/ROCm/Vulkan 版本。MLX 仅适用于 Apple Silicon。",
+      "mobile": "手机和平板很少能自行运行大型模型。使用电脑上的 AI：1）在电脑上将 Ollama 开放到网络（OLLAMA_HOST=0.0.0.0，或在 Ollama 应用中开启“Expose Ollama to the network”），或在 LM Studio 中开启“Serve on Local Network”。2）手机与电脑连接同一 Wi-Fi。3）在此开启“同时搜索局域网”，并授予网络访问和局域网搜索权限。也可以使用远程提供方。"
+    },
+    "providers": "连接",
+    "addProvider": "添加连接",
+    "ownKey": "自有 API 密钥",
+    "subscriptionsHelp": "使用你自己的账户：输入你自己订阅的 API 密钥（OpenAI、Anthropic、Google、Mistral、OpenRouter、Groq、Azure 或任何兼容 OpenAI 的服务）。密钥保存在系统钥匙串中，不会再次显示。",
+    "name": "名称",
+    "protocol": "协议",
+    "baseUrl": "基础 URL",
+    "apiKey": "API 密钥",
+    "keyStored": "密钥已保存——输入新密钥以替换",
+    "saveKey": "保存密钥",
+    "removeKey": "移除密钥",
+    "keySaved": "密钥已安全保存。",
+    "keyHelp": "保存在系统钥匙串中（Android：应用私有存储）。",
+    "keyNeeded": "需要密钥。",
+    "model": "文本模型",
+    "visionModel": "视觉模型",
+    "sttModel": "语音模型",
+    "imageDetail": "图像细节",
+    "priceIn": "输入价格",
+    "priceOut": "输出价格",
+    "jsonMode": "强制 JSON 回答",
+    "loadModels": "加载模型",
+    "test": "测试",
+    "testOk": "正常：{model} 在 {ms} 毫秒内回复（“{reply}”）",
+    "removeTitle": "移除 {name}？",
+    "removeBody": "将删除该连接及其保存的密钥。",
+    "noProviders": "尚无连接。请使用自动发现或手动添加。",
+    "manualTitle": "按地址添加服务器",
+    "manualHelp": "填写自动发现没有找到的服务器的主机、端口和协议。检查使用与自动发现相同的探测，当地址不在本机时会请求权限。",
+    "preset": "{name} 预设 ({port})",
+    "presetLoaded": "已加载 {name} 预设（端口 {port}）",
+    "host": "主机",
+    "port": "端口",
+    "checkConnection": "检查连接",
+    "checkOk": "{name} 已响应（{n} 个模型）并已添加。",
+    "alreadyAdded": "该服务器已经添加。",
+    "manualInvalid": "请输入主机和 1 到 65535 之间的端口。",
+    "manualPerm": "该地址不在本机。检查需要网络权限；互联网地址还需要远程 AI 权限。",
+    "kind": {
+      "openai": "兼容 OpenAI",
+      "ollama": "Ollama",
+      "anthropic": "Anthropic",
+      "whispercpp": "whisper.cpp",
+      "comfyui": "ComfyUI（图像/视频）",
+      "replicate": "Replicate",
+      "fal": "fal.ai",
+      "ondevice": "本机（MediaPipe）"
+    },
+    "roles": "角色",
+    "role": {
+      "localProvider": "本地 AI",
+      "remoteProvider": "远程 AI",
+      "sttProvider": "语音识别",
+      "localProvider2": "第二个本地 AI（双动力）"
+    },
+    "rolesHelp": "AI 模式决定使用哪个角色：本地模式使用“本地 AI”，远程模式使用“远程 AI”，Double-Power 两者结合。",
+    "efficiencyTitle": "Token 效率",
+    "efficiency1": "图片在发送前会被缩小；“低”细节每张图片只需少量固定费用。",
+    "efficiency2": "视频以一张包含少量帧的联系表发送，而非多张图片。",
+    "efficiency3": "分类和规划只发送简短文字摘要，返回类别编号而非文字。",
+    "efficiency4": "多个条目合并在一次请求中；提示简短，回答使用紧凑的 JSON 键。",
+    "efficiency5": "每个回答按内容缓存——同样的问题绝不问两次。",
+    "efficiency6": "每个任务都有 Token 预算，防止费用失控；开始前会显示估算。",
+    "usage": "AI：{req} 次请求 · 输入 {tin} 个 token · 输出 {tout} 个 · 缓存命中 {cached} 次",
+    "estimate": "估算：{req} 次请求 · 约 {tin} 个输入 token · 约 {tout} 个输出 · {cost}",
+    "free": "免费（本地）",
+    "budgetReached": "本任务的 Token 预算已用完——已停止。",
+    "profile": {
+      "title": "配置档",
+      "extreme": "极速",
+      "fast": "快速",
+      "balanced": "均衡",
+      "thorough": "精细",
+      "manual": "手动",
+      "manualTitle": "手动设置",
+      "extremeDesc": "最少 token：256 像素图片、每张联系表 2 帧、大批次、不读取文字和地标。适合超大媒体库或较慢的模型。",
+      "fastDesc": "较少 token 且识别良好：384 像素、每张联系表 3 帧、不识别文字。",
+      "balancedDesc": "推荐：512 像素、每张联系表 4 帧，开启文字与地标识别。",
+      "thoroughDesc": "最高准确度：1024 像素、每张联系表 9 帧、小批次、每个视频 24 帧——token 和时间明显增加。",
+      "manualDesc": "你已自行调整了单项数值。选择一个级别即可恢复其数值。",
+      "fastEnd": "快速",
+      "qualityEnd": "质量",
+      "advanced": "高级——调整每个数值",
+      "custom": "已自定义"
+    },
+    "rememberKeys": "在此浏览器中记住 API 密钥",
+    "rememberKeysHint": "关闭：密钥仅保留到关闭此标签页。开启：密钥保存在此浏览器的存储中，本网站的其他页面也可能读取。"
+  },
+  "perm": {
+    "title": "权限",
+    "intro": "AIOMM 启动时所有权限均为关闭。每项权限只允许其描述的内容——并由应用核心强制执行，而不仅是界面。",
+    "requestTitle": "需要权限",
+    "grant": "允许",
+    "denied": "未授予权限。",
+    "network": {
+      "label": "网络访问",
+      "help": "所有超出本设备的连接（局域网或互联网）的总开关。本设备上的本地 AI 无需此权限。"
+    },
+    "remoteAi": {
+      "label": "远程 AI 服务",
+      "help": "允许向互联网上的 AI 服务发送请求（使用你自己的密钥）。"
+    },
+    "lanDiscovery": {
+      "label": "在局域网中查找 AI",
+      "help": "在你的 /24 局域网中探测设备的常用 AI 端口。不发送任何数据，只进行连接尝试。"
+    },
+    "sendImages": {
+      "label": "发送缩小的图片",
+      "help": "允许向非本地 AI 发送缩小的 JPEG 预览或联系表。关闭时只发送文字。"
+    },
+    "sendAudio": {
+      "label": "发送音频用于语音识别",
+      "help": "允许将视频音轨（16 kHz 单声道）发送给非本地语音服务。"
+    },
+    "sendFilenames": {
+      "label": "发送文件名",
+      "help": "允许在远程请求中包含文件名和文件夹名作为上下文。"
+    },
+    "sendGps": {
+      "label": "发送位置",
+      "help": "允许发送 GPS 坐标（精确到约 100 米）用于查询地点或作为 AI 上下文。"
+    },
+    "internetLookup": {
+      "label": "联网查询",
+      "help": "允许使用 OpenStreetMap（地点）和维基百科（知名人物与地标）来改进 AI 结果。"
+    },
+    "modifyFiles": {
+      "label": "修改文件",
+      "help": "允许移动、重命名、修复以及写入文件和元数据。"
+    },
+    "deleteFiles": {
+      "label": "将文件移到回收站",
+      "help": "允许将文件移到回收站（绝不永久删除）。"
+    },
+    "android": {
+      "title": "Android 存储访问",
+      "text": "AIOMM 需要媒体访问权限来读取和整理照片与视频；要移动或重命名其他应用的文件，需要“所有文件访问权限”。",
+      "media": "允许访问媒体",
+      "allFiles": "允许访问所有文件",
+      "allFilesOn": "所有文件访问权限：已授予",
+      "allFilesOff": "所有文件访问权限：尚未授予"
+    },
+    "storedTitle": "AIOMM 存储的内容",
+    "what": "数据",
+    "whereKept": "位置",
+    "leaves": "会离开设备吗？",
+    "stored": {
+      "index": {
+        "what": "媒体索引",
+        "detail": "路径、大小、日期、指纹、AI 描述",
+        "where": "本地 SQLite 数据库",
+        "leaves": "从不"
+      },
+      "faces": {
+        "what": "人脸描述符",
+        "detail": "每张人脸 128 个数值，以及你设置的名字",
+        "where": "本地数据库",
+        "leaves": "从不"
+      },
+      "aiCache": {
+        "what": "AI 回答",
+        "detail": "缓存的回答，避免重复请求",
+        "where": "本地数据库",
+        "leaves": "从不"
+      },
+      "log": {
+        "what": "传输日志",
+        "detail": "向哪个 AI 服务发送了什么（已脱敏）",
+        "where": "本地数据库",
+        "leaves": "从不"
+      },
+      "settings": {
+        "what": "设置",
+        "detail": "你的偏好和连接",
+        "where": "settings.json",
+        "leaves": "从不"
+      },
+      "keys": {
+        "what": "API 密钥",
+        "detail": "你自己 AI 订阅的密钥",
+        "where": "系统钥匙串 / 应用私有存储",
+        "leaves": "仅发送给对应的提供方"
+      },
+      "journal": {
+        "what": "更改日志",
+        "detail": "用于撤销的文件操作记录",
+        "where": "本地数据库",
+        "leaves": "从不"
+      }
+    },
+    "needed": "此操作需要以下权限——可直接在此开启：",
+    "allGranted": "所需权限均已授予"
+  },
+  "log": {
+    "intro": "每次对 AI 或查询服务的请求都会在此列出，并附带已脱敏的发送内容副本（文字已截短，图片仅显示尺寸）。",
+    "requests": "次请求",
+    "remote": "发往互联网",
+    "sent": "已发送",
+    "tokens": "token",
+    "failed": "失败",
+    "images": "张图片",
+    "empty": "尚未发送任何内容。"
+  },
+  "tour": {
+    "title": "导览",
+    "start": "讲解本页",
+    "step": "第 {n} 步，共 {total} 步",
+    "next": "下一步",
+    "back": "上一步",
+    "skip": "跳过",
+    "done": "知道了",
+    "home": {
+      "mode": {
+        "title": "选择 AI 模式",
+        "text": "本地模式将一切保留在你的设备上；远程模式使用你的密钥调用云端模型；Double-Power 两者结合。可随时切换。"
+      },
+      "tiles": {
+        "title": "所有工具一览",
+        "text": "每张卡片打开一个工具。每个工具都会说明其工作原理，并有自己的设置。"
+      },
+      "library-stats": {
+        "title": "你的媒体库",
+        "text": "AIOMM 在本地为媒体建立索引。再次扫描是增量的，速度很快。"
+      },
+      "nav": {
+        "title": "导航",
+        "text": "在此切换首页、媒体库、人物、AI 连接和设置。"
+      },
+      "studio": {
+        "title": "AI 工作室",
+        "text": "抠图、放大、用文字编辑、生成视频、查找视频封面——本地运行或使用你选择的 AI。"
+      }
+    },
+    "duplicates": {
+      "tool-settings": {
+        "title": "微调检测",
+        "text": "可在此调整阈值、容差和保留规则。每个选项都会解释其技术原理。"
+      },
+      "sources": {
+        "title": "选择要检查的内容",
+        "text": "可添加任意数量的文件夹或文件。所选内容在各工具间共享。"
+      },
+      "dataflow": {
+        "title": "透明的 AI 使用",
+        "text": "精确显示哪些数据发往哪个 AI——仅在启用 AI 检查时。"
+      },
+      "run": {
+        "title": "开始查找",
+        "text": "索引是增量的；未更改的文件下次会被跳过。"
+      },
+      "results": {
+        "title": "查看结果",
+        "text": "建议保留的文件已标出。点击缩略图可改为保留该文件。一切均可撤销。"
+      }
+    },
+    "sort": {
+      "tool-settings": {
+        "title": "你的整理规则",
+        "text": "选择自动或自定义类别、类别数量（粒度）以及文件夹模板。"
+      },
+      "sources": {
+        "title": "选择媒体",
+        "text": "照片和视频可以一起整理。"
+      },
+      "dataflow": {
+        "title": "数据流",
+        "text": "在 Double-Power 模式下，本地模型描述图片；远程模型只接收文字。"
+      },
+      "categories": {
+        "title": "类别",
+        "text": "让 AI 建议类别，编辑后再分配。"
+      },
+      "run": {
+        "title": "逐步进行",
+        "text": "索引、描述、分类、预览和应用——每一步都可见且可撤销。"
+      }
+    },
+    "persons": {
+      "tool-settings": {
+        "title": "识别设置",
+        "text": "检测器、灵敏度以及人脸分组的严格程度。"
+      },
+      "sources": {
+        "title": "选择媒体",
+        "text": "照片和视频都在本设备上分析。"
+      },
+      "dataflow": {
+        "title": "语音中的名字",
+        "text": "仅在启用音频名字识别时使用。"
+      },
+      "run": {
+        "title": "开始",
+        "text": "检测并描述人脸，然后将其分组为人物。"
+      },
+      "people": {
+        "title": "为人物命名",
+        "text": "输入名字；选择多张卡片可将其合并。"
+      }
+    },
+    "intro": {
+      "legal": {
+        "title": "请注意",
+        "text": "仅剪辑你拥有权利的视频。"
+      },
+      "tool-settings": {
+        "title": "检测",
+        "text": "系列模式比较多个视频；单片模式寻找淡出到黑场。"
+      },
+      "sources": {
+        "title": "视频",
+        "text": "选择同一系列或同一频道的剧集。"
+      },
+      "run": {
+        "title": "检测",
+        "text": "剪辑前请检查并调整找到的片头时间。"
+      }
+    },
+    "montage": {
+      "prompt": {
+        "title": "描述你的视频",
+        "text": "氛围、主题、时长——用你自己的话描述。"
+      },
+      "tool-settings": {
+        "title": "格式",
+        "text": "时长、分辨率、转场和声音。"
+      },
+      "sources": {
+        "title": "素材",
+        "text": "AIOMM 从这里挑选合适的照片和片段。"
+      },
+      "dataflow": {
+        "title": "数据流",
+        "text": "只发送你的需求和简短描述——不发送图片。"
+      },
+      "run": {
+        "title": "规划",
+        "text": "检查并调整方案顺序，然后渲染。"
+      }
+    },
+    "maintenance": {
+      "tool-settings": {
+        "title": "检查项",
+        "text": "选择要运行的检查，以及是否替换原文件。"
+      },
+      "sources": {
+        "title": "文件",
+        "text": "选择要检查的文件夹。"
+      },
+      "run": {
+        "title": "检查",
+        "text": "问题会分组显示；为每个文件选择修复方式。"
+      }
+    },
+    "quality": {
+      "tool-settings": {
+        "title": "阈值",
+        "text": "设定什么算模糊、偏暗或过小。"
+      },
+      "sources": {
+        "title": "照片",
+        "text": "选择文件夹。"
+      },
+      "run": {
+        "title": "查找",
+        "text": "选择要移除的照片；未经确认不会执行任何操作。"
+      }
+    },
+    "rename": {
+      "tool-settings": {
+        "title": "模式",
+        "text": "用占位符组合名称。"
+      },
+      "sources": {
+        "title": "文件",
+        "text": "选择要重命名的内容。"
+      },
+      "run": {
+        "title": "预览",
+        "text": "应用前检查新名称。"
+      }
+    },
+    "privacy": {
+      "tool-settings": {
+        "title": "清理",
+        "text": "仅移除 GPS 或移除全部元数据，可生成副本或直接修改。"
+      },
+      "sources": {
+        "title": "照片",
+        "text": "选择要检查的照片。"
+      },
+      "run": {
+        "title": "检查",
+        "text": "含位置信息的文件优先列出。"
+      }
+    },
+    "storage": {
+      "sources": {
+        "title": "文件夹",
+        "text": "选择要分析的内容。"
+      },
+      "run": {
+        "title": "分析",
+        "text": "按类型、年份和格式统计。"
+      }
+    },
+    "library": {
+      "search": {
+        "title": "搜索",
+        "text": "搜索描述、标签、识别出的文字和地点。"
+      },
+      "filters": {
+        "title": "筛选",
+        "text": "按类型、类别或人物筛选。"
+      }
+    },
+    "settings": {
+      "mode": {
+        "title": "AI 模式",
+        "text": "在这里同样醒目可用。"
+      },
+      "sections": {
+        "title": "分区",
+        "text": "适用于所有工具的全局默认值，每个工具都可单独覆盖。"
+      }
+    },
+    "ai": {
+      "mode": {
+        "title": "模式",
+        "text": "本地、远程或 Double-Power。"
+      },
+      "discover": {
+        "title": "自动发现",
+        "text": "查找本设备上运行的 AI 服务器，经允许后也会搜索你的网络。"
+      },
+      "providers": {
+        "title": "连接",
+        "text": "任意模型：本地服务器、云提供方或任何兼容 OpenAI 的接口。"
+      },
+      "roles": {
+        "title": "角色",
+        "text": "指定哪个连接作为本地、远程和语音 AI。"
+      },
+      "efficiency": {
+        "title": "Token 效率",
+        "text": "AIOMM 如何降低 AI 成本，以及相应的调节选项。"
+      },
+      "advisor": {
+        "title": "模型推荐",
+        "text": "根据你的内存推荐适合的本地模型——可通过 Ollama 一键安装，或复制 MLX 启动命令。"
+      }
+    },
+    "permissions": {
+      "permissions": {
+        "title": "细粒度权限",
+        "text": "每个开关只允许一种访问。"
+      }
+    },
+    "transfers": {
+      "log": {
+        "title": "传输日志",
+        "text": "打开条目可查看已脱敏的发送内容。"
+      }
+    },
+    "bgremove": {
+      "tool-settings": {
+        "title": "简单、高级、自定义",
+        "text": "简单：选择质量档位。高级：所有参数。自定义：自有模型、ComfyUI 工作流和原始参数。"
+      },
+      "sources": {
+        "title": "选择照片",
+        "text": "文件夹或单个文件——原文件永远不会被修改。"
+      },
+      "run": {
+        "title": "开始",
+        "text": "实时显示当前图像和中间结果。即使取消，已完成的结果也会保留。"
+      }
+    },
+    "upscale": {
+      "tool-settings": {
+        "title": "简单、高级、自定义",
+        "text": "简单：选择质量档位。高级：所有参数。自定义：自有模型、ComfyUI 工作流和原始参数。"
+      },
+      "sources": {
+        "title": "选择照片",
+        "text": "文件夹或单个文件——原文件永远不会被修改。"
+      },
+      "run": {
+        "title": "开始",
+        "text": "实时显示当前图像和中间结果。即使取消，已完成的结果也会保留。"
+      }
+    },
+    "img2video": {
+      "tool-settings": {
+        "title": "简单、高级、自定义",
+        "text": "简单：选择质量档位。高级：所有参数。自定义：自有模型、ComfyUI 工作流和原始参数。"
+      },
+      "sources": {
+        "title": "选择照片",
+        "text": "文件夹或单个文件——原文件永远不会被修改。"
+      },
+      "run": {
+        "title": "开始",
+        "text": "实时显示当前图像和中间结果。即使取消，已完成的结果也会保留。"
+      }
+    },
+    "editor": {
+      "tool-settings": {
+        "title": "简单、高级、自定义",
+        "text": "简单：选择质量档位。高级：所有参数。自定义：自有模型、ComfyUI 工作流和原始参数。"
+      },
+      "sources": {
+        "title": "选择照片",
+        "text": "文件夹或单个文件——原文件永远不会被修改。"
+      }
+    },
+    "cover": {
+      "tool-settings": {
+        "title": "简单、高级、自定义",
+        "text": "简单：选择质量档位。高级：所有参数。自定义：自有模型、ComfyUI 工作流和原始参数。"
+      },
+      "sources": {
+        "title": "选择视频",
+        "text": "文件夹或单个视频——原文件永远不会被修改。"
+      },
+      "run": {
+        "title": "查找封面",
+        "text": "候选画面会被评分；保存前你可以改选其他画面。"
+      }
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "欢迎使用 All-in-One Media Manager",
+      "text": "你的开源照片与视频助手：查找重复项、整理、识别人物、剪辑与修复。",
+      "privacy": "默认保护隐私",
+      "privacyText": "在你允许之前一切都是关闭的，绝不会偷偷上传。",
+      "local": "本地 AI 优先",
+      "localText": "支持 Ollama、LM Studio、MLX、llama.cpp——也可使用你自己的云端密钥。",
+      "open": "开源",
+      "openText": "GPL-3.0-or-later——可自由使用、审查和改进。"
+    },
+    "language": {
+      "title": "选择语言"
+    },
+    "look": {
+      "title": "打造你的风格",
+      "text": "Material You 会根据一个基础色——或系统强调色——调整所有颜色。"
+    },
+    "ai": {
+      "title": "AI 应如何工作？",
+      "text": "选择一种模式，让 AIOMM 在本设备上查找 AI 服务器。"
+    },
+    "permissions": {
+      "title": "AIOMM 可以做什么？",
+      "text": "只授予你需要的权限。当工具需要更多权限时会询问你。"
+    },
+    "ready": {
+      "title": "一切就绪！",
+      "text": "每个页面都有“?”按钮，可逐步讲解该页面。"
+    },
+    "start": "开始"
+  },
+  "legal": {
+    "osmAttribution": "地名：© OpenStreetMap 贡献者（ODbL）。",
+    "faceApiAttribution": "人脸识别：@vladmandic/face-api（MIT）、TensorFlow.js（Apache-2.0）。",
+    "imprint": {
+      "title": "法律信息",
+      "placeholderNote": "AIOMM 的官方版本由 juliandigitalproducts 发布。发布或分发自行构建版本者，须将此引用替换为自己的法律声明。",
+      "body": "官方版本发布者的法律声明：\nhttps://juliandigitalproducts.de/impressum\n\nAIOMM 依据 GNU 通用公共许可证第 3 版或更高版本（GPL-3.0-or-later）免费提供，不附带任何担保。"
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "summary": {
+        "h": "简而言之",
+        "p": "AIOMM 在本地运行。没有账户、没有分析统计、没有广告、没有遥测。只有在你明确开启某项权限并使用需要它的功能时，数据才会离开你的设备。"
+      },
+      "controller": {
+        "h": "数据控制者",
+        "p": "应用本身不存在收集数据的控制者，因为开发者不会收到任何数据。如果你接入第三方 AI 或查询服务，其运营方须对你发送给他们的数据处理负责。"
+      },
+      "local": {
+        "h": "本地处理",
+        "p": "索引、指纹、重复检测、人脸识别、文件检查和修复都在你的设备上运行。结果存储在应用数据文件夹中的本地数据库里。"
+      },
+      "ai": {
+        "h": "AI 服务",
+        "p": "使用本地 AI 时，请求发往你设备或网络中的服务器。使用远程 AI 或 Double-Power 时，缩小的图片、联系表、简短文字或音频可能会通过你自己的 API 密钥发送给你配置的提供方——且仅在相应权限开启时。每次传输都会记录在传输日志中。"
+      },
+      "internet": {
+        "h": "联网查询",
+        "p": "启用后，取整后的坐标会发送至 OpenStreetMap Nominatim（OpenStreetMap 基金会，英国），搜索词会发送至维基百科（维基媒体基金会，美国），适用其各自的隐私政策。"
+      },
+      "permissions": {
+        "h": "权限",
+        "p": "所有权限默认关闭，可随时在“权限与数据”中更改。应用在核心层面强制执行这些权限。"
+      },
+      "storage": {
+        "h": "存储与删除",
+        "p": "本地数据会一直保留，直到你删除（设置 → 本地数据）。API 密钥保存在操作系统钥匙串中。卸载应用会删除其数据文件夹。"
+      },
+      "rights": {
+        "h": "你的权利",
+        "p": "由于开发者不会收到任何数据，访问或删除请求仅涉及你所选择的第三方服务，请直接联系他们。在本地，你可以自行查看、导出和删除所有内容。"
+      },
+      "changes": {
+        "h": "变更",
+        "p": "本政策适用于 1.0.0 版本。变更将记录在项目的更新日志中。"
+      }
+    },
+    "licenses": {
+      "title": "开源许可证",
+      "intro": "AIOMM 采用 GPL-3.0-or-later 许可证（第 7 条附加条款见下文）；v1.0.3 及之前的版本采用 MIT 许可证。本应用基于以下组件构建，感谢其作者：",
+      "component": "组件",
+      "license": "许可证",
+      "copyright": "版权"
+    },
+    "u2netAttribution": "本机抠图：U²-Net（Apache-2.0，© Xuebin Qin 等）配合 ONNX Runtime Web（MIT，© Microsoft）。",
+    "esrganAttribution": "本机放大：Real-ESRGAN general-x4v3（BSD-3-Clause，© Xintao Wang 等）配合 ONNX Runtime Web（MIT，© Microsoft）。"
+  },
+  "about": {
+    "tagline": "开源、注重隐私的媒体整理工具，支持本地与远程 AI。"
+  },
+  "opt": {
+    "2": "×2",
+    "3": "×3",
+    "4": "×4",
+    "auto": "自动",
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "pt": "Português",
+    "zh": "中文",
+    "ar": "العربية",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色",
+    "tonalSpot": "Tonal spot（默认）",
+    "vibrant": "鲜明",
+    "expressive": "富有表现力",
+    "neutral": "中性",
+    "fidelity": "保真",
+    "monochrome": "单色",
+    "ffmpeg": "ffmpeg",
+    "webview": "系统网页视图",
+    "local": "本地",
+    "remote": "远程",
+    "cascade": "级联（先本地后远程）",
+    "os": "系统回收站",
+    "app": "AIOMM 回收站文件夹",
+    "phash": "pHash（DCT，64 位）",
+    "phash16": "pHash（DCT，256 位）",
+    "dhash": "dHash（梯度）",
+    "ahash": "aHash（均值）",
+    "combined": "pHash + dHash",
+    "best": "最佳匹配（容忍剪辑）",
+    "aligned": "对齐位置",
+    "preferred": "位于首选文件夹",
+    "resolution": "分辨率最高",
+    "size": "文件最大",
+    "smallest": "文件最小",
+    "bitrate": "码率最高",
+    "sharpness": "最清晰",
+    "metadata": "元数据最多",
+    "oldest": "最早",
+    "newest": "最新",
+    "shortpath": "路径最短",
+    "custom": "自定义",
+    "none": "无",
+    "copy": "复制",
+    "move": "移动",
+    "ssd": "SSD MobileNet（精确）",
+    "tiny": "Tiny 检测器（快速）",
+    "series": "系列（比较多个视频）",
+    "single": "单个视频（淡出到黑场）",
+    "reencode": "重新编码（逐帧精确）",
+    "1920x1080": "1080p 横屏",
+    "1280x720": "720p 横屏",
+    "1080x1920": "竖屏 9:16",
+    "1080x1080": "方形 1:1",
+    "1440x1080": "4:3",
+    "3840x2160": "4K",
+    "original": "原声",
+    "music": "音乐文件",
+    "date": "按日期",
+    "name": "按名称",
+    "low": "低（最省钱）",
+    "high": "高",
+    "customModel": "自定义模型（文件夹）",
+    "onnx": "本机（U²-Net）",
+    "comfyui": "ComfyUI",
+    "replicate": "Replicate",
+    "fal": "fal.ai",
+    "openai": "OpenAI Images",
+    "esrgan": "本机（Real-ESRGAN）",
+    "classic": "经典（即时）",
+    "kenburns": "镜头运动（本地）",
+    "tta": "双重检查（镜像）",
+    "transparent": "透明",
+    "color": "纯色",
+    "blur": "虚化原图",
+    "png": "PNG",
+    "webp": "WebP",
+    "jpg": "JPG",
+    "zoomIn": "推近",
+    "zoomOut": "拉远",
+    "panLeft": "向左平移",
+    "panRight": "向右平移",
+    "panUp": "向上平移",
+    "panDown": "向下平移",
+    "source": "与照片相同",
+    "linear": "匀速",
+    "ease": "平滑（缓入缓出）",
+    "sharpen": "锐化",
+    "ai": "AI",
+    "1024x1024": "1024 × 1024",
+    "1536x1024": "1536 × 1024（横向）",
+    "1024x1536": "1024 × 1536（纵向）",
+    "local2": "第二个本地 AI",
+    "both": "两个本地 AI（分摊工作）"
+  },
+  "set": {
+    "general_language": {
+      "label": "语言",
+      "help": "界面语言。“自动”跟随操作系统。阿拉伯语会将布局切换为从右到左。"
+    },
+    "general_theme": {
+      "label": "主题",
+      "help": "浅色、深色或跟随系统。会针对所选亮度重新计算颜色角色。"
+    },
+    "general_seed": {
+      "label": "基础色",
+      "help": "Material You 在 HCT 色彩空间中由这一种颜色推导出所有色调调色板（主色、次色、第三色、中性色）。"
+    },
+    "general_schemeVariant": {
+      "label": "配色风格",
+      "help": "选择 Material 动态配色算法：基础色的色相和彩度在各角色中的使用程度。"
+    },
+    "general_contrast": {
+      "label": "对比度",
+      "help": "调整所有颜色角色的色调：−1 = 降低，0 = 标准，1 = 高对比度（更易阅读）。"
+    },
+    "general_useSystemAccent": {
+      "label": "使用系统强调色",
+      "help": "读取操作系统的强调色（CSS AccentColor）作为基础色——类似 Android 基于壁纸的动态配色。"
+    },
+    "general_reduceMotion": {
+      "label": "减少动画",
+      "help": "关闭过渡和动画效果。"
+    },
+    "general_explanations": {
+      "label": "显示说明",
+      "help": "在每项设置下方显示这些技术说明。"
+    },
+    "scan_recursive": {
+      "label": "包含子文件夹",
+      "help": "递归遍历目录树。关闭 = 仅包含所选文件夹中直接存放的文件。"
+    },
+    "scan_includeHidden": {
+      "label": "包含隐藏文件",
+      "help": "同时扫描名称以点开头的文件和文件夹。"
+    },
+    "scan_followSymlinks": {
+      "label": "跟随符号链接",
+      "help": "跟随指向其他文件夹的链接。可能重复访问文件或形成循环——循环会被检测到。"
+    },
+    "scan_minSizeKb": {
+      "label": "最小文件大小",
+      "help": "忽略小于此大小的文件，例如缩略图或图标。0 = 不限。"
+    },
+    "scan_maxSizeMb": {
+      "label": "最大文件大小",
+      "help": "忽略大于此大小的文件。0 = 不限。"
+    },
+    "scan_exclude": {
+      "label": "排除项",
+      "help": "路径中包含这些文字之一（不区分大小写）时跳过，例如 NAS 缩略图文件夹 @eaDir。"
+    },
+    "scan_threads": {
+      "label": "并行线程",
+      "help": "用于解码和计算哈希的 CPU 线程数。0 = 每个 CPU 核心一个。"
+    },
+    "video_decoder": {
+      "label": "视频解码器",
+      "help": "ffmpeg 几乎能解码所有格式且速度最快。系统网页视图使用操作系统的解码器（视平台支持 H.264/HEVC/VP9）。“自动”在已安装时优先使用 ffmpeg。"
+    },
+    "video_ffmpegPath": {
+      "label": "ffmpeg 路径",
+      "help": "ffmpeg 安装的文件夹或文件。留空 = 在 PATH 和常见位置中查找。"
+    },
+    "video_frames": {
+      "label": "每个视频的帧数",
+      "help": "均匀分布的帧数，其感知哈希构成视频指纹。越多越精确，但越慢。"
+    },
+    "video_skipStart": {
+      "label": "跳过开头",
+      "help": "在开头跳过的时长百分比，避免片头和黑帧主导指纹。"
+    },
+    "video_skipEnd": {
+      "label": "跳过结尾",
+      "help": "在结尾跳过的时长百分比（片尾字幕、结束画面）。"
+    },
+    "ai_imageMaxSide": {
+      "label": "发送给 AI 的图片尺寸",
+      "help": "发送给 AI 的图片最长边像素。费用和时间随像素数增长；分类用 384–768 像素即可。"
+    },
+    "ai_jpegQuality": {
+      "label": "AI 图片 JPEG 质量",
+      "help": "AI 图片的压缩程度。越低字节越少；模型几乎察觉不到 60–75 之间的差异。"
+    },
+    "ai_sheetFrames": {
+      "label": "联系表帧数",
+      "help": "视频以包含这么多帧的一张网格图发送。一张图代替多张可节省 token。"
+    },
+    "ai_batchSize": {
+      "label": "批大小",
+      "help": "一次文字请求中分类的条目数。批次越大越能分摊指令 token；过大可能降低准确度。"
+    },
+    "ai_cache": {
+      "label": "缓存 AI 回答",
+      "help": "以“模型 + 提示 + 图片”的哈希保存每个回答。相同请求在本地免费作答。"
+    },
+    "ai_maxTokensPerJob": {
+      "label": "每个任务的 Token 预算",
+      "help": "当输入 + 输出 token 超过此值时任务停止。0 = 不限。"
+    },
+    "ai_language": {
+      "label": "AI 结果语言",
+      "help": "描述、标签和类别所用的语言。“自动”使用界面语言。"
+    },
+    "ai_double_vision": {
+      "label": "图像分析由",
+      "help": "在 Double-Power 模式下由哪一端查看像素。本地免费且私密。"
+    },
+    "ai_double_reason": {
+      "label": "推理由",
+      "help": "由哪一端进行文字推理（类别、规划、名字）。远程模型通常更擅长，且只接收文字。"
+    },
+    "ai_double_verify": {
+      "label": "重复检查由",
+      "help": "级联模式先询问本地模型，仅当本地模型不确定时再询问远程模型。"
+    },
+    "ai_double_escalateBelow": {
+      "label": "升级阈值",
+      "help": "本地结果的自报置信度低于此值时，转交远程模型处理。"
+    },
+    "ai_double_escalateImages": {
+      "label": "允许带图升级",
+      "help": "开启后，不确定的图像描述将由远程模型连同图片重新处理。关闭 = 远程模型永远看不到像素。"
+    },
+    "trash_mode": {
+      "label": "回收站",
+      "help": "系统回收站（可从操作系统恢复）或 AIOMM 自己的回收站文件夹（移动端使用；可通过撤销恢复）。"
+    },
+    "duplicates_images": {
+      "label": "检查照片",
+      "help": "包含图片（JPEG、PNG、WebP、HEIC 等）。"
+    },
+    "duplicates_videos": {
+      "label": "检查视频",
+      "help": "包含视频（MP4、MOV、MKV 等）。"
+    },
+    "duplicates_exactOnly": {
+      "label": "仅限字节完全相同",
+      "help": "仅限大小相同且完整内容 BLAKE3 哈希相同的文件。不进行感知比较。"
+    },
+    "duplicates_algorithm": {
+      "label": "哈希算法",
+      "help": "pHash：对 32×32 亮度图做 DCT，将低频与中位数比较——对压缩和缩放鲁棒。dHash：亮度梯度——快速，对裁剪敏感。aHash：与均值比较——最快，最不鲁棒。"
+    },
+    "duplicates_imageMaxDistance": {
+      "label": "最大差异（照片）",
+      "help": "汉明距离 = 64 位中不同的位数。0 = 结构相同；4–8 = 重新压缩或缩放的副本；超过 12 = 有误判风险。"
+    },
+    "duplicates_rotationInvariant": {
+      "label": "识别旋转/镜像副本",
+      "help": "将哈希与全部 8 种旋转和镜像进行比较。稍慢。"
+    },
+    "duplicates_aspectTolerance": {
+      "label": "宽高比容差",
+      "help": "宽/高的最大相对差异。避免把裁剪图与完整照片匹配。"
+    },
+    "duplicates_colorTolerance": {
+      "label": "颜色容差",
+      "help": "平均 RGB 颜色的最大欧氏距离（0–441）。例如区分彩色照片与其黑白版本。0 = 忽略颜色。"
+    },
+    "duplicates_sizeTolerancePct": {
+      "label": "文件大小容差（照片）",
+      "help": "仅匹配大小差异不超过此百分比的文件。0 = 忽略大小。"
+    },
+    "duplicates_videoMaxDistance": {
+      "label": "单帧最大差异（视频）",
+      "help": "每个比较帧的汉明距离（满分 64）。以其他码率重新编码通常为 2–8。"
+    },
+    "duplicates_videoMinMatch": {
+      "label": "匹配帧比例",
+      "help": "必须在最大差异内的帧所占比例。70% 可容忍少量变化的帧（如水印、剪辑）。"
+    },
+    "duplicates_durationToleranceS": {
+      "label": "时长容差（秒）",
+      "help": "时长差异超过此值（且超过百分比容差）的视频不会被比较。"
+    },
+    "duplicates_durationTolerancePct": {
+      "label": "时长容差（百分比）",
+      "help": "相对时长容差；取两者中较大的一个。"
+    },
+    "duplicates_videoSizeTolerancePct": {
+      "label": "文件大小容差（视频）",
+      "help": "例如 5% 可接受因码率更高而大 5% 的副本。0 = 完全忽略大小（推荐）。"
+    },
+    "duplicates_alignment": {
+      "label": "帧比较方式",
+      "help": "最佳匹配将每帧与另一视频的所有帧比较——可容忍开头被剪。对齐方式按 1 对 1、2 对 2 比较——更严格更快。"
+    },
+    "duplicates_ignoreFlatFrames": {
+      "label": "忽略单色帧",
+      "help": "黑色、白色或纯色帧看起来都一样，会造成误匹配，因此被排除。"
+    },
+    "duplicates_flatThreshold": {
+      "label": "单色阈值",
+      "help": "亮度标准差低于此值的帧视为单色帧。"
+    },
+    "duplicates_aiVerify": {
+      "label": "AI 检查临界情况",
+      "help": "略高于阈值的配对以一张并排图片交给视觉模型，由其判定“相同 / 不同”。"
+    },
+    "duplicates_aiBand": {
+      "label": "AI 判定带宽",
+      "help": "超过阈值多少位仍算临界情况并发送给 AI。"
+    },
+    "duplicates_keepRules": {
+      "label": "保留哪个文件",
+      "help": "按顺序应用规则；第一条能区分的规则决定结果。例如：最高分辨率，其次最大文件，再次最早。"
+    },
+    "duplicates_preferredFolders": {
+      "label": "首选文件夹",
+      "help": "启用“位于首选文件夹”规则时，优先保留这些文件夹中的文件。"
+    },
+    "duplicates_frames": {
+      "label": "每个视频的帧数",
+      "help": "为本工具覆盖全局值。"
+    },
+    "duplicates_skipStart": {
+      "label": "跳过开头",
+      "help": "为本工具覆盖全局值。"
+    },
+    "duplicates_skipEnd": {
+      "label": "跳过结尾",
+      "help": "为本工具覆盖全局值。"
+    },
+    "duplicates_recursive": {
+      "label": "包含子文件夹",
+      "help": "为本工具覆盖全局值。"
+    },
+    "sort_useAi": {
+      "label": "使用 AI",
+      "help": "关闭 = 仅按 {year}、{camera} 或 {place} 等元数据占位符整理。"
+    },
+    "sort_categoriesMode": {
+      "label": "类别",
+      "help": "自动：AI 根据你的媒体建议类别。自定义：使用你的列表。无：仅按文件夹模板。"
+    },
+    "sort_categoryCount": {
+      "label": "粒度",
+      "help": "AI 应建议的类别数量——5 个较粗，40 个以上非常细。"
+    },
+    "sort_customCategories": {
+      "label": "自定义类别",
+      "help": "AI 将每个文件分配到其中恰好一个类别。"
+    },
+    "sort_hint": {
+      "label": "类别偏好",
+      "help": "建议类别时的可选提示，例如“按场合”或“宠物单独分类”。"
+    },
+    "sort_allowOther": {
+      "label": "允许“未分类”",
+      "help": "不适合任何类别的条目放入备用文件夹，而不是强行归类。"
+    },
+    "sort_template": {
+      "label": "文件夹模板",
+      "help": "目标下的文件夹结构，用 / 分隔。占位符：{category} {year} {month} {day} {place} {country} {camera} {person} {kind} {orientation}。"
+    },
+    "sort_keepName": {
+      "label": "保留文件名",
+      "help": "关闭 = 文件重命名为 日期_时间_名称。"
+    },
+    "sort_mode": {
+      "label": "复制或移动",
+      "help": "复制会保留原文件；移动则就地重新组织。两者都会记录并可撤销。"
+    },
+    "sort_unknown": {
+      "label": "备用名称",
+      "help": "占位符没有值时使用（例如未知地点）。"
+    },
+    "sort_ocr": {
+      "label": "读取图中文字",
+      "help": "视觉模型还会返回清晰可读的文字（标牌、文档），之后可搜索。"
+    },
+    "sort_landmarks": {
+      "label": "识别地标",
+      "help": "让模型识别知名地点。结合联网查询可核实名称。"
+    },
+    "sort_maxTags": {
+      "label": "最多标签数",
+      "help": "每个文件的关键词数量。越少输出 token 越少。"
+    },
+    "sort_includeFilename": {
+      "label": "以文件名作上下文",
+      "help": "文件名常含线索（如“婚礼_安娜”）。仅在获得许可时才会发送给远程服务。"
+    },
+    "sort_geocode": {
+      "label": "在线查询地点",
+      "help": "通过 OpenStreetMap 将 GPS 坐标转换为地名（需要联网查询和位置权限）。"
+    },
+    "sort_imageMaxSide": {
+      "label": "发送给 AI 的图片尺寸",
+      "help": "为本工具覆盖全局值。"
+    },
+    "sort_sheetFrames": {
+      "label": "联系表帧数",
+      "help": "为本工具覆盖全局值。"
+    },
+    "sort_batchSize": {
+      "label": "批大小",
+      "help": "为本工具覆盖全局值。"
+    },
+    "sort_recursive": {
+      "label": "包含子文件夹",
+      "help": "为本工具覆盖全局值。"
+    },
+    "persons_detector": {
+      "label": "人脸检测器",
+      "help": "SSD MobileNet v1 能更可靠地找到小的和倾斜的人脸；Tiny Face Detector 速度快数倍。“自定义模型”从你选择的文件夹加载 face-api 兼容权重。"
+    },
+    "persons_minScore": {
+      "label": "检测置信度",
+      "help": "检测器的最低分数（0–1）。越高误检越少，但漏检越多。"
+    },
+    "persons_inputSize": {
+      "label": "检测器输入尺寸",
+      "help": "Tiny 检测器的工作分辨率（32 的倍数）。越大越能找到小人脸，但更慢。"
+    },
+    "persons_threshold": {
+      "label": "同一人距离",
+      "help": "128 维人脸描述符之间的欧氏距离低于此值时视为同一人。0.6 为经典值；越低越严格。"
+    },
+    "persons_minFaces": {
+      "label": "每人最少人脸数",
+      "help": "人脸数少于此值的分组不显示为人物（过滤路人）。"
+    },
+    "persons_minFacePx": {
+      "label": "最小人脸尺寸",
+      "help": "忽略更小的人脸——其描述符不可靠。"
+    },
+    "persons_videoFrames": {
+      "label": "每个视频的帧数",
+      "help": "在多少帧中查找人脸。"
+    },
+    "persons_keepNamed": {
+      "label": "保留已命名人物",
+      "help": "重新分组时已命名人物保持不变；新人脸会与其匹配。"
+    },
+    "persons_speechNames": {
+      "label": "从语音识别名字",
+      "help": "转写视频音频，并将自我介绍的名字（“我是安娜”）与当时出现的人脸关联。"
+    },
+    "persons_useLlmNames": {
+      "label": "使用 AI 识别名字",
+      "help": "除语言模式外，由文本模型从转写中提取名字（只发送文字）。"
+    },
+    "persons_speechWindow": {
+      "label": "时间窗口",
+      "help": "在说出名字前后 ± 这么多秒内出现的人脸为候选。"
+    },
+    "persons_maxAudioSeconds": {
+      "label": "最长音频时长",
+      "help": "长视频只转写开头部分——节省时间和费用。"
+    },
+    "persons_overwriteNames": {
+      "label": "覆盖名字",
+      "help": "语音识别出的名字替换已有名字。关闭 = 只为未命名人物命名。"
+    },
+    "persons_recursive": {
+      "label": "包含子文件夹",
+      "help": "为本工具覆盖全局值。"
+    },
+    "intro_mode": {
+      "label": "检测模式",
+      "help": "系列：查找多个视频共有的片段（最可靠）。单个：在首次淡出到黑场处结束片头。"
+    },
+    "intro_window": {
+      "label": "搜索窗口",
+      "help": "仅分析每个视频的前 N 秒。"
+    },
+    "intro_interval": {
+      "label": "采样间隔",
+      "help": "每 N 秒生成一个指纹。越小剪切点越精确，分析越久。"
+    },
+    "intro_maxDistance": {
+      "label": "单帧最大差异",
+      "help": "两帧被视为相同的最大汉明距离（满分 64）。"
+    },
+    "intro_minIntro": {
+      "label": "最短片头时长",
+      "help": "忽略更短的共同片段（例如短暂的标志闪现）。"
+    },
+    "intro_maxIntro": {
+      "label": "最长片头时长",
+      "help": "更长的共同片段不视为片头。"
+    },
+    "intro_minSupport": {
+      "label": "所需一致率",
+      "help": "在其他视频中必须找到同一片段的比例。"
+    },
+    "intro_blackLuma": {
+      "label": "黑场阈值",
+      "help": "平均亮度（0–255）低于此值的单色帧视为黑场。"
+    },
+    "intro_cutMode": {
+      "label": "剪切方式",
+      "help": "无损：不重新编码直接复制数据流（剪切点落在最近的关键帧）。重新编码：逐帧精确，但更慢且有损。"
+    },
+    "intro_crf": {
+      "label": "质量（CRF）",
+      "help": "x264 恒定质量因子：18 视觉无损，23 为默认，越高文件越小、质量越差。"
+    },
+    "intro_suffix": {
+      "label": "文件名后缀",
+      "help": "附加到新文件名上。绝不覆盖原文件。"
+    },
+    "montage_targetSeconds": {
+      "label": "目标时长",
+      "help": "期望的总时长；方案会填充到大约此时长。"
+    },
+    "montage_imageSeconds": {
+      "label": "每张照片时长",
+      "help": "每张静态图片显示多长时间（带轻微缩放）。"
+    },
+    "montage_clipMaxSeconds": {
+      "label": "最长片段",
+      "help": "从单个视频截取的最长片段。"
+    },
+    "montage_useAi": {
+      "label": "AI 挑选",
+      "help": "开启：AI 根据文字描述挑选并排序片段。关闭：仅按关键词排序。"
+    },
+    "montage_maxCandidates": {
+      "label": "提供给 AI 的候选数",
+      "help": "媒体库先在本地预排序；只将这么多最佳结果以文字行形式发送。"
+    },
+    "montage_chronological": {
+      "label": "按时间顺序",
+      "help": "按拍摄日期而非 AI 的叙事顺序排列所选内容。"
+    },
+    "montage_format": {
+      "label": "格式",
+      "help": "输出分辨率；素材会加边框以适配。"
+    },
+    "montage_fps": {
+      "label": "帧率",
+      "help": "输出视频每秒帧数。"
+    },
+    "montage_transition": {
+      "label": "交叉淡化",
+      "help": "片段之间交叉淡化的时长。0 = 硬切。"
+    },
+    "montage_audio": {
+      "label": "声音",
+      "help": "片段原声、音乐文件或静音。"
+    },
+    "montage_crf": {
+      "label": "质量（CRF）",
+      "help": "输出的 x264 质量因子：越低质量越好、文件越大。"
+    },
+    "montage_renderer": {
+      "label": "渲染器",
+      "help": "ffmpeg 渲染速度快于实时；系统渲染器实时播放方案并录制。"
+    },
+    "maintenance_decode": {
+      "label": "解码测试",
+      "help": "完整解码每张图片（并探测视频）以发现损坏文件。"
+    },
+    "maintenance_extension": {
+      "label": "检查文件类型",
+      "help": "将文件开头的魔数字节与扩展名进行比较。"
+    },
+    "maintenance_empty": {
+      "label": "查找空文件",
+      "help": "报告 0 字节的文件。"
+    },
+    "maintenance_dates": {
+      "label": "检查日期",
+      "help": "缺失的拍摄日期，以及与拍摄日期不同的文件日期。"
+    },
+    "maintenance_gps": {
+      "label": "报告 GPS",
+      "help": "列出包含位置信息的文件。"
+    },
+    "maintenance_deepVideo": {
+      "label": "深度视频检查",
+      "help": "用 ffmpeg 完整解码每个视频——能发现隐藏的数据流错误，但耗时与完整解码相同。"
+    },
+    "maintenance_dateToleranceH": {
+      "label": "日期容差",
+      "help": "文件日期与拍摄日期允许相差的小时数（时区）。"
+    },
+    "maintenance_replaceOriginals": {
+      "label": "替换原文件",
+      "help": "修复成功后原文件移到回收站。关闭 = 两者都保留。"
+    },
+    "maintenance_suffix": {
+      "label": "修复文件后缀",
+      "help": "附加到修复副本的文件名上。"
+    },
+    "maintenance_xmp": {
+      "label": "写入 XMP 附属文件",
+      "help": "将描述、关键词、人物和地点写入媒体旁边的标准 .xmp 文件（Lightroom、darktable、digiKam 可读取）。"
+    },
+    "quality_sharpnessMax": {
+      "label": "模糊阈值",
+      "help": "在 ≤512 像素副本上计算的拉普拉斯方差。低于此值视为模糊；清晰照片通常高于 100。"
+    },
+    "quality_darkMax": {
+      "label": "偏暗阈值",
+      "help": "平均亮度（0–255）低于此值的照片视为过暗。"
+    },
+    "quality_brightMin": {
+      "label": "过曝阈值",
+      "help": "平均亮度高于此值的照片视为过曝。"
+    },
+    "quality_minMegapixels": {
+      "label": "最低分辨率",
+      "help": "列出低于此百万像素的照片（例如缩略图、聊天软件副本）。0 = 关闭。"
+    },
+    "rename_pattern": {
+      "label": "命名模式",
+      "help": "为每个文件替换占位符；保留扩展名。文件名中不允许的字符会被替换。"
+    },
+    "rename_start": {
+      "label": "计数起始值",
+      "help": "{counter} 的第一个值。"
+    },
+    "rename_pad": {
+      "label": "计数位数",
+      "help": "{counter} 用零补足到此宽度（4 → 0001）。"
+    },
+    "rename_order": {
+      "label": "计数顺序",
+      "help": "分配计数的顺序。"
+    },
+    "rename_unknown": {
+      "label": "备用文字",
+      "help": "占位符没有值时使用。"
+    },
+    "privacy_gpsOnly": {
+      "label": "仅移除 GPS",
+      "help": "仅移除 EXIF 中的 GPS 块；保留相机、日期等。"
+    },
+    "privacy_keepIcc": {
+      "label": "保留色彩配置文件",
+      "help": "ICC 配置文件用于正确显示颜色，不含个人数据。"
+    },
+    "privacy_asCopy": {
+      "label": "清理副本",
+      "help": "在原文件旁写入 名称_clean.ext，而不修改原文件。"
+    },
+    "persons_modelDir": {
+      "label": "自定义模型文件夹",
+      "help": "包含 face-api 兼容权重的文件夹（*-weights_manifest.json 与 .bin 文件，例如 ssd_mobilenetv1_model、face_recognition_model、face_landmark_68_model）。只替换文件夹中已有的网络，缺少的使用内置模型。其他架构（YOLO、InsightFace 等）不兼容，因为人脸的 128 维描述必须保持一致。"
+    },
+    "bgremove_engine": {
+      "label": "引擎",
+      "help": "计算在哪里进行。“本机”使用应用内置模型（私密、离线）。ComfyUI 在本机或局域网中使用你的模型运行；Replicate 和 fal.ai 是需要自有账户的云服务。"
+    },
+    "bgremove_provider": {
+      "label": "服务商",
+      "help": "为所选引擎配置的服务器或账户（AI 页面 → 服务商）。API 密钥存储在系统钥匙串中。"
+    },
+    "bgremove_format": {
+      "label": "文件格式",
+      "help": "PNG 无损并保留透明度；WebP 体积小得多；JPG 兼容性最好但不支持透明（变为白色）。"
+    },
+    "bgremove_suffix": {
+      "label": "文件名后缀",
+      "help": "附加在文件名后。若文件已存在会自动编号——不会覆盖任何文件。"
+    },
+    "bgremove_onnxModel": {
+      "label": "自有 ONNX 模型",
+      "help": "指向你自己的 .onnx 文件路径，输入/输出格式需与内置模型相同。留空 = 内置模型。也可以填写 https 地址——网页版同样可用。"
+    },
+    "bgremove_model": {
+      "label": "模型 ID",
+      "help": "服务商的模型，例如“owner/name”或“owner/name:version”（Replicate）、“fal-ai/…”（fal.ai）、“gpt-image-1”（OpenAI）。留空 = 默认模型。"
+    },
+    "bgremove_imageField": {
+      "label": "图像输入字段",
+      "help": "以 data URI 接收照片的输入字段名（视模型而定，如“image”“image_url”“input_image”…）。留空 = 与默认模型匹配。"
+    },
+    "bgremove_extra": {
+      "label": "附加参数（JSON）",
+      "help": "合并到模型输入或工作流占位符中的 JSON 对象，例如 {\"num_inference_steps\": 30}。"
+    },
+    "bgremove_workflow": {
+      "label": "ComfyUI 工作流（API JSON）",
+      "help": "你自己的 API 格式工作流。{{image}}、{{prompt}}、{{seed}} 等占位符会被替换；使用第一个图像/视频输出。留空 = 内置工作流。"
+    },
+    "upscale_engine": {
+      "label": "引擎",
+      "help": "计算在哪里进行。“本机”使用应用内置模型（私密、离线）。ComfyUI 在本机或局域网中使用你的模型运行；Replicate 和 fal.ai 是需要自有账户的云服务。"
+    },
+    "upscale_provider": {
+      "label": "服务商",
+      "help": "为所选引擎配置的服务器或账户（AI 页面 → 服务商）。API 密钥存储在系统钥匙串中。"
+    },
+    "upscale_format": {
+      "label": "文件格式",
+      "help": "PNG 无损并保留透明度；WebP 体积小得多；JPG 兼容性最好但不支持透明（变为白色）。"
+    },
+    "upscale_suffix": {
+      "label": "文件名后缀",
+      "help": "附加在文件名后。若文件已存在会自动编号——不会覆盖任何文件。"
+    },
+    "upscale_onnxModel": {
+      "label": "自有 ONNX 模型",
+      "help": "指向你自己的 .onnx 文件路径，输入/输出格式需与内置模型相同。留空 = 内置模型。也可以填写 https 地址——网页版同样可用。"
+    },
+    "upscale_model": {
+      "label": "模型 ID",
+      "help": "服务商的模型，例如“owner/name”或“owner/name:version”（Replicate）、“fal-ai/…”（fal.ai）、“gpt-image-1”（OpenAI）。留空 = 默认模型。"
+    },
+    "upscale_imageField": {
+      "label": "图像输入字段",
+      "help": "以 data URI 接收照片的输入字段名（视模型而定，如“image”“image_url”“input_image”…）。留空 = 与默认模型匹配。"
+    },
+    "upscale_extra": {
+      "label": "附加参数（JSON）",
+      "help": "合并到模型输入或工作流占位符中的 JSON 对象，例如 {\"num_inference_steps\": 30}。"
+    },
+    "upscale_workflow": {
+      "label": "ComfyUI 工作流（API JSON）",
+      "help": "你自己的 API 格式工作流。{{image}}、{{prompt}}、{{seed}} 等占位符会被替换；使用第一个图像/视频输出。留空 = 内置工作流。"
+    },
+    "img2video_engine": {
+      "label": "引擎",
+      "help": "计算在哪里进行。“本机”使用应用内置模型（私密、离线）。ComfyUI 在本机或局域网中使用你的模型运行；Replicate 和 fal.ai 是需要自有账户的云服务。"
+    },
+    "img2video_provider": {
+      "label": "服务商",
+      "help": "为所选引擎配置的服务器或账户（AI 页面 → 服务商）。API 密钥存储在系统钥匙串中。"
+    },
+    "img2video_suffix": {
+      "label": "文件名后缀",
+      "help": "附加在文件名后。若文件已存在会自动编号——不会覆盖任何文件。"
+    },
+    "img2video_model": {
+      "label": "模型 ID",
+      "help": "服务商的模型，例如“owner/name”或“owner/name:version”（Replicate）、“fal-ai/…”（fal.ai）、“gpt-image-1”（OpenAI）。留空 = 默认模型。"
+    },
+    "img2video_imageField": {
+      "label": "图像输入字段",
+      "help": "以 data URI 接收照片的输入字段名（视模型而定，如“image”“image_url”“input_image”…）。留空 = 与默认模型匹配。"
+    },
+    "img2video_extra": {
+      "label": "附加参数（JSON）",
+      "help": "合并到模型输入或工作流占位符中的 JSON 对象，例如 {\"num_inference_steps\": 30}。"
+    },
+    "img2video_workflow": {
+      "label": "ComfyUI 工作流（API JSON）",
+      "help": "你自己的 API 格式工作流。{{image}}、{{prompt}}、{{seed}} 等占位符会被替换；使用第一个图像/视频输出。留空 = 内置工作流。"
+    },
+    "editor_engine": {
+      "label": "引擎",
+      "help": "计算在哪里进行。“本机”使用应用内置模型（私密、离线）。ComfyUI 在本机或局域网中使用你的模型运行；Replicate 和 fal.ai 是需要自有账户的云服务。"
+    },
+    "editor_provider": {
+      "label": "服务商",
+      "help": "为所选引擎配置的服务器或账户（AI 页面 → 服务商）。API 密钥存储在系统钥匙串中。"
+    },
+    "editor_format": {
+      "label": "文件格式",
+      "help": "PNG 无损并保留透明度；WebP 体积小得多；JPG 兼容性最好但不支持透明（变为白色）。"
+    },
+    "editor_suffix": {
+      "label": "文件名后缀",
+      "help": "附加在文件名后。若文件已存在会自动编号——不会覆盖任何文件。"
+    },
+    "editor_model": {
+      "label": "模型 ID",
+      "help": "服务商的模型，例如“owner/name”或“owner/name:version”（Replicate）、“fal-ai/…”（fal.ai）、“gpt-image-1”（OpenAI）。留空 = 默认模型。"
+    },
+    "editor_imageField": {
+      "label": "图像输入字段",
+      "help": "以 data URI 接收照片的输入字段名（视模型而定，如“image”“image_url”“input_image”…）。留空 = 与默认模型匹配。"
+    },
+    "editor_extra": {
+      "label": "附加参数（JSON）",
+      "help": "合并到模型输入或工作流占位符中的 JSON 对象，例如 {\"num_inference_steps\": 30}。"
+    },
+    "editor_workflow": {
+      "label": "ComfyUI 工作流（API JSON）",
+      "help": "你自己的 API 格式工作流。{{image}}、{{prompt}}、{{seed}} 等占位符会被替换；使用第一个图像/视频输出。留空 = 内置工作流。"
+    },
+    "bgremove_refine": {
+      "label": "边缘质量",
+      "help": "“双重检查”还会计算镜像照片的蒙版并取平均（测试时增强）：头发和边缘更干净，计算时间加倍。"
+    },
+    "bgremove_threshold": {
+      "label": "蒙版阈值",
+      "help": "前景概率低于此值的像素完全透明；高于此值时拉伸过渡。值越高越能去除光晕，但可能损失细节。"
+    },
+    "bgremove_feather": {
+      "label": "柔和边缘",
+      "help": "蒙版边缘的模糊半径（像素）。0 = 硬边缘；1–3 看起来自然。"
+    },
+    "bgremove_background": {
+      "label": "新背景",
+      "help": "透明（用于合成）、纯色或强烈虚化的原图（人像效果）。"
+    },
+    "bgremove_bgColor": {
+      "label": "背景颜色",
+      "help": "抠出主体后面的颜色。"
+    },
+    "upscale_factor": {
+      "label": "放大倍数",
+      "help": "结果放大多少（宽和高）。Real-ESRGAN 内部按 ×4 计算，再高质量缩放到所选倍数。"
+    },
+    "upscale_maxInput": {
+      "label": "最大输入尺寸",
+      "help": "更大的照片在 AI 放大前会缩小到此边长（仅分析副本）。节省时间和内存；原图保持不变。"
+    },
+    "upscale_tile": {
+      "label": "分块大小",
+      "help": "图像按此大小分块处理（带重叠）。越大略快，但需要更多显存。"
+    },
+    "upscale_sharpen": {
+      "label": "锐化",
+      "help": "放大后的 USM 锐化。0 = 关闭；0.2–0.6 突出细节，过多会产生光晕。"
+    },
+    "upscale_quality": {
+      "label": "压缩质量",
+      "help": "JPG 和 WebP 的质量（100 = 最佳质量、文件最大）。"
+    },
+    "img2video_prompt": {
+      "label": "运动描述",
+      "help": "视频中应发生的内容，例如“海浪轻轻拍打沙滩，镜头缓慢前推”。只发送给所选视频模型。"
+    },
+    "img2video_motion": {
+      "label": "镜头运动",
+      "help": "本地镜头运动的方向。“自动”对全景照片平移，其余推近。"
+    },
+    "img2video_seconds": {
+      "label": "时长",
+      "help": "每个片段的时长。本地录制按实时进行。"
+    },
+    "img2video_intensity": {
+      "label": "运动幅度",
+      "help": "推拉或平移的幅度（占图像尺寸的比例）。0.1–0.2 较为平稳。"
+    },
+    "img2video_format": {
+      "label": "分辨率",
+      "help": "输出尺寸；“与照片相同”保持宽高比（最大 1920 px）。"
+    },
+    "img2video_fps": {
+      "label": "帧率",
+      "help": "越高越流畅，但文件更大，生成式模型计算更久。"
+    },
+    "img2video_bitrate": {
+      "label": "码率",
+      "help": "录制的数据速率（Mbit/s）。越高质量越好，文件越大。"
+    },
+    "img2video_easing": {
+      "label": "运动曲线",
+      "help": "匀速，或平滑加速和减速。"
+    },
+    "img2video_motionBucket": {
+      "label": "运动量（SVD）",
+      "help": "Stable Video Diffusion 的 motion_bucket_id：1 = 几乎不动，255 = 运动很多。"
+    },
+    "editor_strength": {
+      "label": "修改强度",
+      "help": "图生图的去噪强度：0.3 = 轻微，接近原图；0.8 = 大幅重绘。"
+    },
+    "editor_steps": {
+      "label": "步数",
+      "help": "扩散模型的采样步数。越多细节越精细，耗时越长。"
+    },
+    "editor_cfg": {
+      "label": "提示词遵循度（CFG）",
+      "help": "模型遵循文字的严格程度。5–7 较均衡；过高会显得过饱和。"
+    },
+    "editor_negative": {
+      "label": "反向提示词",
+      "help": "需要避免的内容（仅 ComfyUI）。"
+    },
+    "editor_size": {
+      "label": "输出尺寸（OpenAI）",
+      "help": "OpenAI 编辑的图像尺寸；“自动”按照片匹配。"
+    },
+    "editor_maxSide": {
+      "label": "工作尺寸",
+      "help": "编辑时照片限制到此边长（仅工作副本）。越大细节越多，但更慢、更贵。"
+    },
+    "editor_checkpoint": {
+      "label": "检查点（ComfyUI）",
+      "help": "ComfyUI 的 models/checkpoints 文件夹中的图像模型文件名，例如 sd_xl_base_1.0.safetensors。"
+    },
+    "cover_picker": {
+      "label": "选择方式",
+      "help": "本地：在设备上测量清晰度、曝光、对比度和人脸。AI：视觉模型从编号的缩略图拼板中挑选（每个视频一张图）。"
+    },
+    "cover_candidates": {
+      "label": "候选数量",
+      "help": "每个视频检查多少个画面。"
+    },
+    "cover_hint": {
+      "label": "对 AI 的要求",
+      "help": "可选，例如“最好有人物”或“风景全景”。"
+    },
+    "cover_faces": {
+      "label": "优先人脸",
+      "help": "在本机检测人脸，并给有人物的画面更高评分。"
+    },
+    "cover_enhance": {
+      "label": "增强",
+      "help": "锐化（即时）、Real-ESRGAN（更多细节，本地）或使用 AI 图像编辑器引擎进行 AI 编辑。"
+    },
+    "cover_prompt": {
+      "label": "增强指令",
+      "help": "选择“AI”时发送给图像编辑；强度刻意设得很低，以保持内容不变。"
+    },
+    "cover_embed": {
+      "label": "嵌入视频",
+      "help": "有 ffmpeg 时还会创建一个内嵌封面的副本（MP4/MOV/M4V）；原文件不变。没有 ffmpeg 时只保存 JPG。"
+    },
+    "cover_quality": {
+      "label": "JPG 质量",
+      "help": "所保存封面的质量。"
+    },
+    "cover_suffix": {
+      "label": "副本后缀",
+      "help": "内嵌封面的视频副本的文件名结尾。"
+    },
+    "cover_skipStart": {
+      "label": "跳过开头",
+      "help": "忽略开头的百分比（片头标志、黑场）。"
+    },
+    "cover_skipEnd": {
+      "label": "跳过结尾",
+      "help": "忽略结尾的百分比（片尾字幕）。"
+    },
+    "general_confirmResults": {
+      "label": "保存前检查结果",
+      "help": "生成文件的工具会先显示每个结果，并提供“保留”和“舍弃”。关闭后结果会立即保存。"
+    },
+    "ai_double_parallel": {
+      "label": "并行请求（两个本地 AI）",
+      "help": "当某阶段使用两个本地 AI 时同时运行的请求数。2 = 每台服务器一个；更多适用于可同时处理多个请求的服务器（OLLAMA_NUM_PARALLEL）。"
+    },
+    "duplicates_ultraFast": {
+      "label": "极速模式",
+      "help": "只比较指纹共享同一分块的照片和时长相近的视频，新视频使用更少的帧。超大媒体库的比较时间大幅缩短。"
+    },
+    "sort_ultraFast": {
+      "label": "极速模式",
+      "help": "几乎相同的照片（连拍、重新保存的副本）只让 AI 描述一次，结果复制到整组。"
+    },
+    "persons_ultraFast": {
+      "label": "极速模式",
+      "help": "先进行粗略、极快的人脸检查，只有包含人脸的照片和视频帧才交给完整识别模型。"
+    },
+    "intro_ultraFast": {
+      "label": "极速模式",
+      "help": "片头检测使用更粗的帧间隔（至少每 2 秒）和更短的搜索窗口。"
+    },
+    "montage_ultraFast": {
+      "label": "极速模式",
+      "help": "以算法剔除模糊、曝光不当的镜头和重复描述，AI 最多只规划 40 个候选。"
+    },
+    "maintenance_ultraFast": {
+      "label": "极速模式",
+      "help": "只检查文件结构（结束标记、文件头），不完整解码每张图片，并跳过视频深度检查和签名计算。"
+    },
+    "bgremove_ultraFast": {
+      "label": "极速模式",
+      "help": "不使用模型去除背景：把图片边缘的颜色当作背景并向内填充。"
+    },
+    "upscale_ultraFast": {
+      "label": "极速模式",
+      "help": "用传统放大加锐化代替 AI 模型，只需几毫秒。"
+    },
+    "img2video_ultraFast": {
+      "label": "极速模式",
+      "help": "始终在本地渲染 720p/24 fps 的镜头运动，不使用生成式模型。"
+    },
+    "editor_ultraFast": {
+      "label": "极速模式",
+      "help": "快捷操作（去除背景、放大）不使用模型——即时完成，但效果粗糙。"
+    },
+    "cover_ultraFast": {
+      "label": "极速模式",
+      "help": "以较低分辨率解码候选帧，只在最好的四帧中找人脸，AI 只比较最好的六帧。"
+    }
+  },
+  "wiki": {
+    "lookup": "在维基百科中查询",
+    "none": "维基百科中未找到相关内容。",
+    "attribution": "来源：维基百科，CC BY-SA 4.0",
+    "open": "打开"
+  },
+  "scope": {
+    "wholeLibrary": "显示整个媒体库（而非仅所选）"
+  },
+  "info": {
+    "index": "读取所选文件夹，并在 AIOMM 本地数据库中记录每个文件的大小、日期、相机、GPS 和图像指纹。不会修改文件。下次会跳过未更改的文件。",
+    "describe": "所选视觉模型（见 AI 模式）查看每张照片的缩小副本或每个视频的联系表，写出简短描述、标签、识别出的文字以及可能的地标。结果只保存在 AIOMM 的本地索引中——用于分类、搜索和剪辑。原文件保持不变。",
+    "categories": "“建议类别”：语言模型读取简短描述（最多 200 个样本，不含图片），按“粒度”设置提出相应数量的类别，并参考你的“类别偏好”。你可以删除建议或添加自己的类别，也可以在工具设置“类别 → 自定义”中设定固定列表。随后“分配类别”会把每个文件放入恰好一个类别。",
+    "sortApply": "根据模板（例如 {category}/{year}）在目标文件夹中生成新文件夹结构的预览。只有“复制”或“移动”才会真正更改，且可撤销。",
+    "dupRun": "通过字节校验（完全相同）和图像指纹（相似，例如重新压缩或缩放）比较所选照片和视频。不会删除任何内容——之后由你决定。",
+    "dupKeep": "每组中标出了要保留的文件（按保留规则，如最高分辨率），其余标记为移除。点击缩略图可改为保留该文件。移除的文件进入回收站，可撤销。",
+    "personsRun": "在所选媒体中查找人脸——完全在本设备上——并把相似人脸归为人物。已分析的文件会跳过；取消会保留进度。",
+    "personsMerge": "如果 AIOMM 把一个人分成了两个，勾选两张卡片并点击“合并”。",
+    "introDetect": "逐秒比较视频的前几分钟。在多集中完全相同的片段即为片头。剪辑前你可检查时间；原文件会保留。",
+    "montagePlan": "你的需求被转换为搜索词；AIOMM 根据描述找到匹配的媒体，AI 挑选并排列场景。创建新视频前你可以修改方案。",
+    "maintCheck": "检查文件是否可读、扩展名是否与内容相符、日期是否缺失或不一致以及是否包含 GPS。修复会生成新文件。",
+    "qualityRun": "利用索引时测得的清晰度和亮度，找出模糊、过暗、过曝或过小的照片。",
+    "renameRun": "先显示新名称。只有“重命名”才会更改文件，且可撤销。",
+    "privacyRun": "列出含 GPS 等元数据的照片。“清理”会无损移除——默认在副本中进行。",
+    "storageRun": "按类型、年份和格式统计所选内容的文件数和空间——基于本地索引。",
+    "sources": "选择任意数量的文件夹和/或文件。所有工具只处理此选择（是否含子文件夹取决于设置）。选择在各工具间共享。",
+    "mode": "本地 AI：一切在你的设备或网络中运行。远程 AI：使用你自己密钥的云端模型。Double-Power：本地查看图片，远程只接收文字。",
+    "profiles": "从快速（细节少、token 少）到精细（细节多、token 和时间更多）的级别。在“高级”中可以自行设置每个数值。",
+    "bgremoveRun": "每张选中的照片都会被抠图，并以带后缀的新文件（如 _nobg.png）保存在原图旁。取消时会保留所有已完成的结果。",
+    "upscaleRun": "每张照片放大后另存为新文件。使用 Real-ESRGAN 时，每块计算完成都会立即显示。",
+    "img2videoRun": "每张照片生成一个短片。本地镜头运动按实时录制——6 秒的片段需要 6 秒。",
+    "coverRun": "抽取候选画面、评分并推荐最佳画面。保存前你可以改选任意其他画面。",
+    "editorAi": "编辑由所选引擎的模型完成：ComfyUI（使用你的检查点进行图生图）、OpenAI（gpt-image）、Replicate 或 fal.ai（如 FLUX Kontext）。只会发送当前图像和你的文字。",
+    "advisor": "推荐基于内存：模型大约需要其文件大小再加上上下文和系统的余量。“非常合适”会为 AIOMM 和其他应用留出空间；在 Apple Silicon 上 MLX 版本最快。",
+    "phoneModels": "来自 Hugging Face 的模型（Qwen、Phi、Gemma）通过 Google MediaPipe 直接在手机上运行。首次请求会把模型载入内存（几秒钟），之后保持加载。"
+  },
+  "web": {
+    "banner": "网页版：几乎所有功能都直接在浏览器中运行——你的文件不会被上传。Chrome 和 Edge 支持访问文件夹并移动、重命名和修复文件；其他浏览器会以下载方式保存结果。视频在浏览器中实时剪辑。仅限应用：ffmpeg 快速剪辑、局域网搜索、修改文件日期、系统回收站以及手机本机 AI。",
+    "download": "下载应用"
+  },
+  "modes": {
+    "title": "设置模式",
+    "simple": "简单",
+    "advanced": "高级",
+    "custom": "自定义",
+    "simpleDesc": "从快速到最佳选择一个档位——AIOMM 会相应设置所有技术参数。",
+    "advancedDesc": "可逐项调整该工具的所有技术参数。",
+    "customDesc": "另外还可设置引擎内部参数：自有模型、模型 ID、ComfyUI 工作流和原始参数。",
+    "presets": "质量档位",
+    "preset": {
+      "fast": "快速",
+      "balanced": "均衡",
+      "quality": "高质量",
+      "max": "极致"
+    },
+    "customised": "自定义数值——未启用档位。",
+    "defaultModel": "未填写时，AIOMM 使用模型“{model}”（图像字段：{field}）。",
+    "loadWorkflow": "载入内置工作流进行编辑",
+    "useBuiltIn": "使用内置工作流",
+    "placeholders": "工作流和附加参数中的占位符：{{image}}、{{mask}}、{{prompt}}、{{negative}}、{{seed}}，以及 {{steps}}、{{strength}}、{{fps}} 等工具数值。工作流需为 API 格式（ComfyUI 中的“Save (API Format)”）。",
+    "useDesc": "选择你要做的事——AIOMM 会自动设置所有数值。详细设置请切换到“高级”。",
+    "usePresets": "预设方案",
+    "recommended": "推荐",
+    "customisedUse": "自定义数值——未启用预设。"
+  },
+  "presets": {
+    "bgremove": {
+      "fast": "单次处理，硬边缘",
+      "balanced": "单次处理，柔和边缘",
+      "quality": "双重检查，边缘更干净",
+      "max": "双重检查，去除光晕"
+    },
+    "upscale": {
+      "fast": "经典 ×2，即时",
+      "balanced": "AI ×2，输入最大 1200 px",
+      "quality": "AI ×4，输入最大 1600 px",
+      "max": "AI ×4，最大 3000 px，并锐化"
+    },
+    "img2video": {
+      "fast": "720p · 24 fps · 4 秒",
+      "balanced": "1080p · 30 fps · 6 秒",
+      "quality": "照片比例 · 60 fps · 8 秒",
+      "max": "4K · 60 fps · 10 秒"
+    },
+    "editor": {
+      "fast": "12 步，轻微",
+      "balanced": "25 步",
+      "quality": "35 步，更多细节",
+      "max": "50 步，最高分辨率"
+    },
+    "cover": {
+      "fast": "8 个候选，本地",
+      "balanced": "16 个候选，锐化",
+      "quality": "24 个候选，AI 挑选",
+      "max": "36 个候选，AI + 放大"
+    },
+    "duplicates": {
+      "exact": {
+        "title": "仅完全相同的副本",
+        "desc": "逐字节相同的文件——不会误判。"
+      },
+      "similar": {
+        "title": "相似的照片和视频",
+        "desc": "也包括缩小或重新压缩的副本。"
+      },
+      "edited": {
+        "title": "包括编辑过的版本",
+        "desc": "裁剪、旋转或加滤镜——由 AI 复核。"
+      }
+    },
+    "sort": {
+      "byDate": {
+        "title": "按日期",
+        "desc": "按年/月建文件夹，不用 AI——即时完成。"
+      },
+      "byTopic": {
+        "title": "按主题",
+        "desc": "AI 归纳约 12 个类别，再按年份整理。"
+      },
+      "byPlace": {
+        "title": "按地点和旅行",
+        "desc": "国家/地点/年份，并解析位置——更详细。"
+      }
+    },
+    "persons": {
+      "quick": {
+        "title": "快速扫描",
+        "desc": "小型检测器，视频抽帧较少。"
+      },
+      "standard": {
+        "title": "标准",
+        "desc": "可靠识别照片和视频中的人脸。"
+      },
+      "thorough": {
+        "title": "深入并识别姓名",
+        "desc": "更多抽帧、小人脸，并从语音中识别姓名。"
+      }
+    },
+    "intro": {
+      "series": {
+        "title": "剧集",
+        "desc": "查找共同片头——无损且快速。"
+      },
+      "single": {
+        "title": "单个视频",
+        "desc": "剪到第一个黑场为止。"
+      },
+      "exact": {
+        "title": "逐帧精确",
+        "desc": "剧集模式，更细致分析，重新编码剪辑。"
+      }
+    },
+    "montage": {
+      "social": {
+        "title": "社交短片",
+        "desc": "30 秒竖屏，快速剪辑。"
+      },
+      "recap": {
+        "title": "回顾",
+        "desc": "1 分钟，1080p 宽屏。"
+      },
+      "film": {
+        "title": "长片",
+        "desc": "5 分钟，4K，按时间顺序。"
+      }
+    },
+    "maintenance": {
+      "quick": {
+        "title": "快速检查",
+        "desc": "检查扩展名、空文件和日期——不解码。"
+      },
+      "standard": {
+        "title": "标准",
+        "desc": "另外打开每个文件以发现损坏。"
+      },
+      "deep": {
+        "title": "深度检查",
+        "desc": "另含 GPS 数据和完整视频解码——较慢。"
+      }
+    },
+    "quality": {
+      "lenient": {
+        "title": "仅明显失败",
+        "desc": "只标记非常模糊、过暗或过亮的照片。"
+      },
+      "balanced": {
+        "title": "均衡",
+        "desc": "常见的模糊、欠曝或过曝照片。"
+      },
+      "strict": {
+        "title": "严格",
+        "desc": "也包括略微发虚的照片和低于 2 MP 的图片。"
+      }
+    },
+    "rename": {
+      "dateTime": {
+        "title": "日期、时间和编号",
+        "desc": "例如 2024-05-01_143000_0001"
+      },
+      "datePrefix": {
+        "title": "在名称前加日期",
+        "desc": "保留原名，例如 2024-05-01_IMG_1234"
+      },
+      "monthly": {
+        "title": "月份和编号",
+        "desc": "简短名称，例如 2024-05_001"
+      }
+    },
+    "privacy": {
+      "location": {
+        "title": "仅移除位置",
+        "desc": "删除 GPS，保留相机信息和日期。"
+      },
+      "all": {
+        "title": "全部元数据",
+        "desc": "移除 EXIF、GPS 和 XMP，颜色保持准确。"
+      },
+      "max": {
+        "title": "最大程度",
+        "desc": "同时移除色彩配置文件——什么都不留。"
+      }
+    }
+  },
+  "gen": {
+    "addProvider": "添加 {kind} 服务商",
+    "providerHint": "供图像和视频工具（AI 工作室）使用，不用于文本或分析。",
+    "checkpoints": "找到的检查点",
+    "noImages": "所选内容中没有照片。",
+    "failed": "{n} 个文件失败——例如 {error}",
+    "done": "已保存 {n} 个结果。",
+    "outputs": "结果（{n}）",
+    "onDevice": "完全在本机运行——图像不会离开设备。",
+    "noProvider": "尚未为此引擎配置服务商。",
+    "sendsTo": {
+      "device": "图像发送到本机上的“{name}”（{host}）。",
+      "lan": "图像发送到局域网中的“{name}”（{host}）。",
+      "internet": "图像将发送到云服务“{name}”（{host}）并在那里处理。"
+    },
+    "originalSafe": "原文件保持不变；结果另存为旁边的新文件。",
+    "realtime": "录制按实时进行。"
+  },
+  "bgremove": {
+    "run": "去除背景"
+  },
+  "upscale": {
+    "run": "放大"
+  },
+  "img2video": {
+    "run": "生成视频"
+  },
+  "compare": {
+    "label": "前后对比",
+    "before": "之前",
+    "after": "之后"
+  },
+  "editor": {
+    "load": "载入照片",
+    "choose": "选择一张照片",
+    "undo": "撤销",
+    "redo": "重做",
+    "steps": "{n} 步",
+    "save": "另存为副本",
+    "saved": "已保存：{path}",
+    "tab": {
+      "ai": "AI",
+      "adjust": "调整"
+    },
+    "quick": "本机快捷操作",
+    "auto": "自动增强",
+    "removeBg": "抠图",
+    "upscale": "放大 ×2",
+    "quickHelp": "使用“去除背景”和“AI 放大”的设置在本地运行。",
+    "aiEdit": "用 AI 编辑",
+    "prompt": "需要修改什么？",
+    "needPrompt": "请先描述想要的修改。",
+    "apply": "应用 AI 编辑",
+    "suggest": {
+      "sky": "让天空更有戏剧感，加入温暖的傍晚光线，其余保持不变",
+      "film": "让照片呈现带细腻颗粒的 35 毫米胶片质感",
+      "watercolor": "把照片变成水彩画",
+      "remove": "移除背景中的人物，并自然地填补该区域",
+      "light": "自然地提亮画面，并找回暗部细节",
+      "portrait": "将其变为带柔和影棚光的专业人像"
+    },
+    "suggestLabel": {
+      "sky": "戏剧化天空",
+      "film": "胶片质感",
+      "watercolor": "水彩",
+      "remove": "移除人物",
+      "light": "提亮",
+      "portrait": "影棚人像"
+    },
+    "brightness": "亮度",
+    "contrast": "对比度",
+    "saturation": "饱和度",
+    "filter": "滤镜",
+    "filters": {
+      "none": "无",
+      "vivid": "鲜艳",
+      "warm": "暖色",
+      "cool": "冷色",
+      "sepia": "复古",
+      "bw": "黑白"
+    },
+    "transform": "旋转与翻转",
+    "rotateLeft": "向左旋转",
+    "rotateRight": "向右旋转",
+    "flipH": "水平翻转",
+    "flipV": "垂直翻转",
+    "crop": "裁剪",
+    "free": "自由",
+    "applyAdjust": "应用",
+    "chooseImage": "Choose image",
+    "dropzone": "Drop image here or choose file",
+    "dropPrompt": "Drop a photo here or click to choose"
+  },
+  "cover": {
+    "run": "查找封面",
+    "noVideos": "所选内容中没有视频。",
+    "localReason": "最清晰、曝光良好的画面（{faces} 张人脸）",
+    "saved": "已保存 {n} 个文件。",
+    "savedShort": "已保存",
+    "save": "保存为封面",
+    "saveAll": "全部保存",
+    "chosen": "已选封面",
+    "at": "位于 {t} 秒",
+    "candidates": "候选画面",
+    "action": "Save option",
+    "saveJpg": "Save as image file (.jpg)",
+    "embedVideo": "Embed as video cover"
+  },
+  "advisor": {
+    "title": "本地 AI 模型推荐",
+    "mobile": "手机很少能运行大型模型；请按 Wi-Fi 中的电脑或服务器来规划。",
+    "detected": "本设备有 {gb} GB 内存。若为其他电脑规划，请拖动滑块。",
+    "planFor": "规划内存",
+    "pulling": "正在安装模型",
+    "installed": "{model} 已安装。",
+    "used": "现在使用 {model}。",
+    "copied": "命令已复制。",
+    "purpose": {
+      "vision": "理解图像",
+      "text": "文本与规划",
+      "stt": "语音转文字"
+    },
+    "kind": {
+      "pick": "推荐",
+      "fast": "更快",
+      "strong": "更强（勉强）"
+    },
+    "isInstalled": "已安装",
+    "use": "使用",
+    "install": "安装",
+    "copyCmd": "复制命令",
+    "noOllama": "提示：添加 Ollama 服务商后，AIOMM 可一键安装模型。对于 LM Studio、MLX 或 whisper.cpp，请复制启动命令。",
+    "showAll": "显示所有模型",
+    "col": {
+      "model": "模型",
+      "purpose": "用途",
+      "fit": "是否合适"
+    },
+    "fit": {
+      "good": "非常合适",
+      "tight": "勉强",
+      "tooBig": "太大"
+    },
+    "speed": "速度",
+    "quality": "质量",
+    "starsAria": "{label}：{n} / 5 星"
+  },
+  "ultra": {
+    "title": "极速模式",
+    "recommended": "推荐：{value}",
+    "useRecommended": "采用推荐设置",
+    "sortSaved": "极速模式：{n} 张几乎相同的照片直接沿用所在组的描述，无需额外 AI 请求。",
+    "duplicates": {
+      "desc": "只比较指纹共享同一分块的照片和时长相近的视频，新视频使用更少的帧。超大媒体库的比较时间大幅缩短。",
+      "why": "建议关闭：可能漏掉少量较弱的近似重复（大幅编辑过的副本），而重复项会导致删除。"
+    },
+    "sort": {
+      "desc": "几乎相同的照片（连拍、重新保存的副本）只让 AI 描述一次，结果复制到整组。",
+      "why": "建议开启：连拍在 AI 看来本就相同——几乎无损地节省大量请求。"
+    },
+    "persons": {
+      "desc": "先进行粗略、极快的人脸检查，只有包含人脸的照片和视频帧才交给完整识别模型。",
+      "why": "建议开启：大型媒体库中多数照片没有人脸，这些照片在毫秒内即被跳过。"
+    },
+    "intro": {
+      "desc": "片头检测使用更粗的帧间隔（至少每 2 秒）和更短的搜索窗口。",
+      "why": "建议关闭：片头起止点精度下降（±1–2 秒），剪辑时影响明显。"
+    },
+    "montage": {
+      "desc": "以算法剔除模糊、曝光不当的镜头和重复描述，AI 最多只规划 40 个候选。",
+      "why": "建议开启：规划更快更省，不可用的镜头本来也不会被选中。"
+    },
+    "maintenance": {
+      "desc": "只检查文件结构（结束标记、文件头），不完整解码每张图片，并跳过视频深度检查和签名计算。",
+      "why": "建议关闭：图像数据内部的损坏只有完整解码才能发现。"
+    },
+    "bgremove": {
+      "desc": "不使用模型去除背景：把图片边缘的颜色当作背景并向内填充。",
+      "why": "建议关闭：适合产品照和纯色背景，普通照片效果粗糙。"
+    },
+    "upscale": {
+      "desc": "用传统放大加锐化代替 AI 模型，只需几毫秒。",
+      "why": "建议关闭：AI 模型能重建真实细节，传统方法只是放大。"
+    },
+    "img2video": {
+      "desc": "始终在本地渲染 720p/24 fps 的镜头运动，不使用生成式模型。",
+      "why": "建议关闭：适合预览，但生成式引擎和更高分辨率效果好得多。"
+    },
+    "editor": {
+      "desc": "快捷操作（去除背景、放大）不使用模型——即时完成，但效果粗糙。",
+      "why": "建议关闭：编辑器追求质量，单张照片用模型也足够快。"
+    },
+    "cover": {
+      "desc": "以较低分辨率解码候选帧，只在最好的四帧中找人脸，AI 只比较最好的六帧。",
+      "why": "建议开启：最佳画面几乎总在技术质量最好的几帧之中。"
+    }
+  },
+  "review": {
+    "title": "检查结果",
+    "keep": "保留",
+    "discard": "舍弃",
+    "keepAll": "全部保留（{n}）",
+    "discardAll": "全部舍弃",
+    "pendingN": "待检查 {n}",
+    "keptShort": "已保留 {n}",
+    "keptN": "已保留 {n} 个结果。",
+    "hint": "将结果与原图对比，然后保留或舍弃。在你决定之前不会保存任何内容。",
+    "ready": "{n} 个结果已完成——请检查并保留或舍弃。",
+    "clearKept": "隐藏已保留的结果",
+    "editorAsk": "保留“{op}”的结果吗？"
+  },
+  "double": {
+    "parallelNote": "双动力：{n} 个请求同时在两个本地 AI 上运行。",
+    "twoLocal": "显存充足或有两块显卡？在“角色”中选择第二个本地 AI（例如在端口 11435 / 另一块 GPU 上运行的第二个 Ollama 或 LM Studio 服务器），并将某个阶段设为“两个本地 AI”：工作会被分摊，另一个作为备用。",
+    "needLocal2": "某个阶段使用了第二个本地 AI，但“角色”中未选择（或与第一个相同）。"
+  },
+  "phone": {
+    "title": "本机 AI",
+    "intro": "模型通过 Google MediaPipe 直接在本机运行——无需服务器，下载后无需联网，数据不会离开设备。本机约有 {ram} GB 内存。图像分析（整理、查重、封面选择）需要 Gemma 3n；文本任务（分类、剪辑规划）用小模型也可以。",
+    "notLocal": "本地 AI 已设为其他 AI——手机模型将作为第二个本地 AI 使用。",
+    "makeLocal": "设为本地 AI",
+    "token": "Hugging Face 令牌",
+    "tokenStored": "已保存 Hugging Face 令牌",
+    "tokenHelp": "Gemma 模型需要免费的 Hugging Face 令牌（huggingface.co → Settings → Access Tokens，只读权限），并在模型页面接受 Gemma 许可。令牌保存在系统密钥库中，只发送给 huggingface.co。",
+    "tokenSaved": "令牌已保存。",
+    "tokenRemoved": "令牌已删除。",
+    "needToken": "此模型需要 Hugging Face 令牌——请先在上方填写。",
+    "tooBigTitle": "模型需要更多内存",
+    "tooBigBody": "此模型约需 {ram} GB 内存，本机只有 {have} GB。可能非常慢，或被 Android 关闭应用。",
+    "downloadAnyway": "仍然下载",
+    "ready": "{model} 已就绪并已选用。",
+    "removeTitle": "删除 {model}？",
+    "removeBody": "可释放约 {gb} GB，随时可以重新下载。",
+    "providerName": "本机（MediaPipe）",
+    "providerHint": "通过 MediaPipe 在本机运行。请在上方“本机 AI”中下载并选择模型。",
+    "addLocal": "添加模型文件",
+    "addLocalHelp": "将 MediaPipe 的 .task 或 .litertlm 文件复制到应用存储，并注册为本机模型。只有文件名包含 gemma-3n 时才能分析图像。读取共享存储需要“所有文件访问权限”。",
+    "imported": "已复制并选中 {file}。",
+    "extraFile": "从本机添加",
+    "downloading": "正在下载模型",
+    "vision": "图像",
+    "tokenShort": "令牌",
+    "tooBigShort": "建议内存高于本机内存",
+    "note": "速度和质量为中端手机的估计值。每张图片需要几秒——处理大量照片时极速模式很有帮助。模型从 Hugging Face 下载，遵循各自的许可。",
+    "chooseFile": "选择模型文件",
+    "chooseFileHelp": "使用已经在这台设备上的 .task 或 .litertlm 文件。只保存位置，不复制文件，以便其他应用共用同一个文件。",
+    "sharedTitle": "共享模型文件",
+    "referenced": "共享自 {path}",
+    "missing": "找不到此模型文件，或无法读取。请重新选择。",
+    "reselect": "重新选择",
+    "forgetTitle": "忘记 {model}？",
+    "forgetBody": "AIOMM 会忘记这个位置。文件仍留在原处，不会被删除。",
+    "forget": "忘记位置",
+    "shareFallback": "无法在原位置打开该文件。请改为复制到应用存储。",
+    "fallbackCopied": "无法在原位置打开该文件，因此已在应用中保存一份副本。",
+    "missingStartup": "有一个共享模型文件缺失或无法读取。请打开 AI 设置并重新选择。",
+    "badExtension": "只能共享 .task 和 .litertlm 模型文件。",
+    "tooSmall": "此文件太小，不是 MediaPipe 模型。",
+    "notAbsolute": "模型位置必须是完整路径。请重新选择文件。",
+    "copyInstead": "改为复制到应用",
+    "checking": "正在检查模型文件…",
+    "opening": "正在打开模型文件…",
+    "used": {
+      "text": "用于文本",
+      "vision": "用于图像"
+    }
+  },
+  "aiTier": {
+    "title": "Select AI Operating Mode",
+    "tier1Title": "Tier 1: Completely Local",
+    "tier1Subtitle": "On-Device / Browser AI (100% private, no servers)",
+    "tier1Desc": "100% private, no servers. Uses WebAssembly & WebGPU/WebGL (ONNX Runtime, Tesseract OCR, face recognition) directly in the browser.",
+    "tier1Badge": "100% Private · No Servers",
+    "tier2Title": "Tier 2: Local Server",
+    "tier2Subtitle": "Ollama / oMLX / LM Studio (Localhost & LAN)",
+    "tier2Desc": "On localhost or home network (e.g., Ollama on 11434, oMLX on 1060, or LM Studio on 1234). Full hardware power without data leakage.",
+    "tier2Badge": "Local / Home LAN",
+    "tier3Title": "Tier 3: Cloud AI",
+    "tier3Subtitle": "OpenAI, Anthropic, fal.ai, Replicate",
+    "tier3Desc": "Connect to leading AI cloud models with your own API key. Maximum quality and modern generative image/video tools.",
+    "tier3Badge": "Cloud · Own Key",
+    "tier4Title": "Tier 4: Without AI",
+    "tier4Subtitle": "Purely Algorithmic (Classical File Management)",
+    "tier4Desc": "All AI models disabled. Pure classical file management (perceptual hashes, EXIF removal, timestamps, regex redaction, FFmpeg). Fast and resource-light.",
+    "tier4Badge": "0% AI · Pure Code",
+    "pill": "第 {n} 级",
+    "selected": "已选择",
+    "select": "选择",
+    "intro": "从 4 个级别中选择你想在 AIOMM 中使用多少 AI。你可以随时在顶部栏更改。",
+    "advanced": "高级 AI 设置（服务器和密钥）",
+    "applySelection": "应用选择",
+    "applied": "已启用 AI 模式“{tier}”"
+  },
+  "setup": {
+    "welcomeTitle": "欢迎使用 All-in-One Media Manager",
+    "welcomeIntro": "请选择你的 AI 模式以开始使用。所有设置之后都可以随时更改。",
+    "chooseMode": "1. 选择 AI 模式",
+    "files": "文件",
+    "filesNative": "直接访问（应用）",
+    "filesFolder": "完整文件夹访问",
+    "filesUpload": "上传和下载",
+    "video": "视频",
+    "videoFfmpeg": "FFmpeg（本地）",
+    "videoWebcodecs": "WebCodecs（硬件）",
+    "videoCpu": "软件（CPU）",
+    "graphics": "图形",
+    "graphicsWebgpu": "WebGPU",
+    "graphicsWebgl": "WebGL",
+    "tips": "显示设置帮助和导览提示",
+    "start": "启动 AIOMM",
+    "welcomeToast": "欢迎使用 AIOMM！“{tier}”已设置完成。"
+  },
+  "redactUi": {
+    "ready": "可以添加文档",
+    "langDeuEng": "德语 + 英语",
+    "langDeu": "德语",
+    "langEng": "英语",
+    "notPdf": "“{name}”不是受支持的 PDF 文件。",
+    "analyzing": "正在分析“{name}”…",
+    "analyzedFound": "“{name}”已分析：发现 {n} 处。",
+    "analyzedFoundOcr": "“{name}”已分析：发现 {n} 处（OCR 识别的页数：{ocr}）。",
+    "analyzedNone": "“{name}”已分析：未发现敏感数据。扫描页面可尝试“用 OCR 扫描本页”。",
+    "analysisDone": "分析完成：发现 {n} 处。",
+    "analysisError": "分析“{name}”失败：{msg}",
+    "error": "错误：{msg}",
+    "sensSet": "灵敏度：{level}",
+    "sens": {
+      "minimal": "1：最低",
+      "low": "2：低",
+      "balanced": "3：标准",
+      "high": "4：高",
+      "maximum": "5：最高"
+    },
+    "sensTitle": {
+      "minimal": "第 1 级（最低）：",
+      "low": "第 2 级（低）：",
+      "balanced": "第 3 级（标准）：",
+      "high": "第 4 级（高）：",
+      "maximum": "第 5 级（最高）："
+    },
+    "sensHint": {
+      "minimal": "只处理可通过数学方法验证的数据（带校验位的 IBAN、电子邮件、证件号码）。发票编号（#…）不受影响。",
+      "low": "适合发票和收据的高精度设置。单独的姓名需有姓名上下文；忽略商品编号。",
+      "balanced": "推荐的 GDPR 设置，适用于商务信函、合同、报告和解约函。",
+      "high": "还会识别没有称呼的名和姓、没有门牌号的街道以及模糊扫描件中的数据。",
+      "maximum": "最大覆盖：涂黑所有可能的姓名候选、参考编号以及噪点很多的扫描件或传真。"
+    },
+    "ocrRunningPage": "正在对第 {page} 页进行 OCR…",
+    "ocrLoadingCore": "正在加载 OCR 引擎…",
+    "ocrStart": "🔍 已开始对第 {page} 页进行文字识别（OCR）…",
+    "ocrDone": "✅ OCR 完成：第 {page} 页发现 {n} 处。",
+    "ocrDoneStatus": "第 {page} 页的 OCR 已完成。",
+    "ocrError": "OCR 错误：{msg}",
+    "manualAdded": "已添加手动涂黑。",
+    "manualRemoved": "已移除手动涂黑。",
+    "manualCleared": "已删除第 {page} 页的所有手动涂黑。",
+    "chooseFirst": "请先选择一个 PDF 文件。",
+    "nothingSelected": "没有选择要涂黑的结果或手动区域。",
+    "building": "正在为“{name}”生成涂黑后的 PDF…",
+    "downloaded": "已下载涂黑后的 PDF：涂黑了 {n} 个区域。",
+    "exported": "已涂黑并保存：{file}",
+    "redactError": "涂黑失败：{msg}",
+    "dropAria": "将 PDF 文件拖放到此处",
+    "dropTitle": "将 PDF 文档拖放到此处",
+    "dropHint": "或从设备中选择文件——100% 本地 GDPR 涂黑，带预览",
+    "choosePdf": "选择 PDF 文件",
+    "loadedDocs": "已加载的文档（{n}）",
+    "addPdf": "再加载一个 PDF",
+    "pagesOne": "1 页",
+    "pagesMany": "{n} 页",
+    "findingsN": "{n} 处",
+    "analyzingShort": "正在分析…",
+    "removeDoc": "移除文档",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "pageOf": "第 {page} 页，共 {total} 页",
+    "zoomOut": "缩小 (-)",
+    "zoomReset": "缩放重置为 100%",
+    "zoomIn": "放大 (+)",
+    "fitWidth": "适应页面宽度",
+    "width": "宽度",
+    "drawOn": "✏️ 绘制模式已开启：在文档上拖出一个矩形。",
+    "drawOff": "绘制模式已关闭。",
+    "drawTitle": "手动涂黑：在文档上拖出一个矩形（鼠标、手写笔或手指）",
+    "drawActive": "绘制中",
+    "drawButton": "手动涂黑",
+    "ocrPageTitle": "仅对当前显示的页面进行文字识别（OCR）",
+    "ocrRunning": "OCR 进行中…",
+    "ocrPageButton": "用 OCR 扫描本页",
+    "clearManualTitle": "移除本页所有手动涂黑",
+    "clearManual": "删除手动（{n}）",
+    "entityTitle": "{cat}：“{text}”（点击切换）",
+    "manualBoxTitle": "手动涂黑 #{n}（点击移除）",
+    "removeManual": "移除手动涂黑",
+    "sensitivity": "识别灵敏度",
+    "forceOcrTitle": "对所有页面执行 OCR，即使页面已包含文字",
+    "forceOcrOn": "已对所有页面强制 OCR。",
+    "forceOcrOff": "自动 OCR 模式。",
+    "forceOcr": "对所有页面强制 OCR",
+    "ocrLangTitle": "文字识别的语言（适用于新的分析）",
+    "ocrLang": "OCR 语言",
+    "findingsTitle": "识别结果：{name}",
+    "selectAll": "全选",
+    "selectNone": "全不选",
+    "chipAll": "全部（{n}）",
+    "chipNames": "姓名（{n}）",
+    "chipIbans": "IBAN（{n}）",
+    "chipAddresses": "地址（{n}）",
+    "chipEmails": "电子邮件（{n}）",
+    "chipNumbers": "编号（{n}）",
+    "emptyCat": "此类别中没有识别结果。",
+    "emptyTip": "提示：在预览上拖出一个矩形即可涂黑自定义区域。",
+    "colActive": "启用",
+    "colCategory": "类别",
+    "colValue": "识别值",
+    "colPage": "页",
+    "redactAria": "涂黑{cat}“{text}”",
+    "jumpToPage": "跳转到该页",
+    "pageLink": "第 {page} 页 ↗",
+    "processing": "正在处理…",
+    "download": "下载涂黑后的 PDF",
+    "summaryNone": "文档中未发现敏感数据。你可以手动涂黑区域或强制 OCR。",
+    "summaryLoaded": "文档已加载。分析即将开始。",
+    "summary": "待涂黑区域：{n} – {parts}",
+    "sumNames": "姓名：{n}",
+    "sumIbans": "IBAN：{n}",
+    "sumAddresses": "地址：{n}",
+    "sumEmails": "电子邮件：{n}",
+    "sumNumbers": "标识/编号：{n}",
+    "sumManual": "手动：{n}",
+    "prog": {
+      "tesseractMissing": "无法加载 OCR 库（Tesseract.js）。",
+      "ocrBusy": "OCR 进行中…",
+      "loadingCore": "正在加载 OCR 引擎…",
+      "initOcr": "正在初始化 OCR…",
+      "loadingLang": "正在加载语言数据…",
+      "prepOcr": "正在准备 OCR…",
+      "recognizing": "正在识别文字（{pct}%）",
+      "initPool": "正在启动并行 OCR…",
+      "parallel": "正在并行识别文字（{n} 个核心）…",
+      "recognized": "文字已识别",
+      "ocrPage": "OCR 第 {page} 页: {status}",
+      "ocrForPage": "正在识别第 {page} 页的文字…",
+      "ocrFailed": "第 {page} 页的 OCR 失败：{msg}",
+      "pdfjsMissing": "无法加载 PDF 库（PDF.js）。",
+      "reading": "正在读取 PDF 数据…",
+      "analyzePage": "正在分析第 {page} 页，共 {total} 页…",
+      "detectPage": "正在第 {page} 页查找敏感数据…",
+      "done": "分析完成。",
+      "notLoaded": "PDF 文档尚未加载。",
+      "pageMissing": "找不到第 {page} 页。",
+      "ocrStart": "正在开始第 {page} 页的 OCR…",
+      "ocrPageDone": "第 {page} 页的 OCR 完成：发现 {n} 处。",
+      "notAnalyzed": "文档尚未加载或分析。",
+      "burnPage": "正在涂黑第 {page} 页，共 {total} 页…",
+      "canvasFailed": "无法创建绘图区域。",
+      "building": "正在生成涂黑后的文档…",
+      "finished": "完成！",
+      "timeout": "超时（4 分钟）"
+    },
+    "cat": {
+      "name": "姓名",
+      "first_name": "名",
+      "last_name": "姓",
+      "title": "头衔 / 称呼",
+      "address": "地址",
+      "street": "街道",
+      "house_number": "门牌号",
+      "zip_code": "邮编",
+      "city": "城市",
+      "email": "电子邮件",
+      "phone": "电话",
+      "iban": "IBAN",
+      "bic": "BIC / SWIFT",
+      "tax_id": "税号",
+      "social_security_id": "社保号",
+      "id": "证件 / ID",
+      "date": "日期",
+      "birth_date": "出生日期",
+      "org": "公司 / 组织",
+      "custom": "标识 / 参考号"
+    },
+    "samples": "加载示例信件"
+  },
+  "ui": {
+    "shell": {
+      "openMenu": "打开菜单和分类",
+      "menu": "菜单",
+      "openMenuAria": "打开菜单",
+      "menuTitle": "菜单和分类",
+      "website": "网站",
+      "aiommWebsite": "AIOMM 网站",
+      "aiModeTitle": "选择 AI 模式（第 1–4 级）",
+      "aiModeAria": "AI 模式：{mode}",
+      "tier1": "第 1 级：浏览器 AI",
+      "tier2": "第 2 级：本地服务器",
+      "tier3": "第 3 级：云端 AI",
+      "tier4": "第 4 级：不使用 AI",
+      "checkOk": "浏览器检查：所有功能可用。",
+      "checkLimited": "浏览器检查：部分功能受限。",
+      "checkTitle": "浏览器和系统检查",
+      "system": "系统",
+      "videoEditor": "视频编辑器 / 片头"
+    },
+    "nav": {
+      "organise": "整理媒体",
+      "studio": "工作室与编辑",
+      "cleanup": "清理与隐私",
+      "system": "系统与设置",
+      "aria": "主导航",
+      "brandSub": "导航与工具",
+      "close": "关闭菜单",
+      "home": "首页"
+    },
+    "aiTag": {
+      "none": "（无需 AI）",
+      "enhanced": "（AI 增强）",
+      "required": "（需要 AI）"
+    },
+    "search": {
+      "placeholder": "搜索工具、功能和设置 …（⌘K）",
+      "clear": "清除搜索",
+      "setting": "设置",
+      "none": "未找到工具或设置"
+    },
+    "caps": {
+      "fsaName": "文件夹访问（File System Access API）",
+      "fsaOk": "可直接访问文件夹（读写）。",
+      "fsaWarn": "浏览器不支持直接访问文件夹。文件将以下载方式保存。",
+      "fsaRec": "如需直接访问文件夹并移动、重命名：请使用 Chrome、Edge、Brave 或 AIOMM 桌面应用。",
+      "canvasName": "Canvas 2D 渲染",
+      "canvasOk": "2D Canvas 已启用。",
+      "canvasErr": "无法启动 Canvas 2D。",
+      "canvasRec": "请在浏览器设置中允许 Canvas。",
+      "webglName": "WebGL 和 WebGPU（硬件加速）",
+      "webglOk": "硬件加速已启用（{api}）。",
+      "webglWarn": "硬件加速（WebGL）未启用。AI 模型将以较慢的 CPU/WASM 模式运行。",
+      "webglRec": "请在浏览器设置中开启硬件加速（系统 / 图形加速）。",
+      "codecsName": "WebCodecs 和 MediaRecorder",
+      "codecsOk": "浏览器的视频解码器和 MediaRecorder 可用。",
+      "codecsFfmpeg": "本地 FFmpeg 可用。",
+      "codecsWarn": "浏览器中的视频解码受限。",
+      "codecsRec": "请使用支持 WebCodecs/MediaRecorder 的浏览器，或使用带本地 FFmpeg 的 AIOMM 桌面应用。",
+      "idbName": "IndexedDB 和本地存储",
+      "idbOk": "本地媒体数据库已就绪。",
+      "idbErr": "IndexedDB 被阻止（例如在无痕窗口中）。",
+      "idbRec": "请允许此网站使用 Cookie 和本地存储。",
+      "aiName": "AI 服务器可达性",
+      "aiNone": "没有可访问的本地 AI 服务器。",
+      "aiOff": "“不使用 AI”模式已开启——所有功能均为纯算法。",
+      "aiPort": "端口 {port} 上的本地服务器有响应。",
+      "aiConfigured": "已设置 AI 提供方。",
+      "aiRec": "请用 OLLAMA_ORIGINS=\"*\" ollama serve 启动 Ollama，或检查你的 oMLX / LM Studio 服务器。",
+      "reqName": "需要 AI 模型",
+      "reqMsg": "AI 图像编辑器需要一个可用的 AI 模型（第 1、2 或 3 级）。在“不使用 AI”模式（第 4 级）下不可用。",
+      "reqRec": "请通过顶部栏的 AI 标签切换到第 1、2 或 3 级。",
+      "unavailable": "不可用",
+      "limited": "受限",
+      "solution": "解决方法：",
+      "openAi": "打开 AI 设置",
+      "proceed": "仍然继续"
+    },
+    "settings": {
+      "tabGeneral": "常规",
+      "tabScan": "扫描与文件夹",
+      "tabVideo": "视频与音频",
+      "tabAi": "AI 与模型",
+      "tabFiles": "文件与清理",
+      "tabData": "存储与数据库",
+      "tabHistory": "历史",
+      "filter": "筛选设置 …",
+      "searchAria": "搜索设置",
+      "clearSearch": "清除搜索",
+      "categories": "设置分类",
+      "aiKeys": "AI 服务器与密钥",
+      "permissions": "权限",
+      "results": "搜索结果（{n}）",
+      "hits": "“{q}”的匹配项：",
+      "noMatch": "没有与“{q}”匹配的设置。",
+      "resetFilter": "重置筛选",
+      "general": "常规设置",
+      "scanTitle": "扫描与文件夹",
+      "scanDesc": "控制文件搜索以及文件夹的读取方式。",
+      "videoTitle": "视频与音频解码",
+      "aiTitle": "AI 与模型（微调）",
+      "openServers": "打开服务器与连接",
+      "aiDesc": "微调 Token 上限、图像尺寸和 Double Power。服务器和模型在此管理：",
+      "aiLink": "AI 连接",
+      "filesTitle": "文件与清理",
+      "filesDesc": "删除或移动文件时的行为。",
+      "dataTitle": "存储与数据库",
+      "tourReset": "导览已重置",
+      "historyDesc": "最近文件操作的记录，可撤销。"
+    },
+    "dup": {
+      "p100": "完全相同",
+      "p99": "几乎相同",
+      "p95": "非常相似",
+      "p90": "相似",
+      "p80": "宽松 / 连拍",
+      "p70": "更宽松 / 主题",
+      "s100": "精确字节/哈希比较",
+      "s99": "极小的压缩差异",
+      "s95": "颜色和亮度细微差别",
+      "s90": "轻微滤镜或裁剪",
+      "s80": "多次拍摄、连拍",
+      "s70": "相同主题，不同角度",
+      "d100": "精确字节/哈希比较（不允许差异）",
+      "d98": "极小的压缩差异（几乎无法区分）",
+      "d93": "颜色和亮度细微差别（轻微曝光差异）",
+      "d88": "轻微滤镜或裁剪",
+      "d78": "宽松：多次拍摄和连拍",
+      "d70": "更宽松：从不同角度拍摄的相同主题",
+      "scale70": "主题",
+      "scale80": "连拍",
+      "scale90": "相似",
+      "scale95": "非常相似",
+      "scale100": "完全相同"
+    },
+    "aiCfg": {
+      "tokenLabel": "API 令牌 / Bearer 令牌（例如端口 1060 上的 oMLX 或 OpenAI）",
+      "tokenHint": "💡 对于 oMLX（Apple Silicon，端口 1060）或受保护的 OpenAI 代理等服务器，请在此输入令牌，否则服务器会返回 HTTP 401。",
+      "corsTitle": "在浏览器中使用 Ollama（CORS）",
+      "corsBody": "Ollama 默认会阻止浏览器请求（CORS）。要让浏览器中的 All-in-One Media Manager 访问你本地的 Ollama（端口 11434），请在终端中这样启动 Ollama：",
+      "copied": "命令已复制。",
+      "copy": "复制",
+      "windows": "在 Windows（PowerShell）下：",
+      "test": "测试 Ollama 连接和 CORS",
+      "ok": "Ollama 可访问（CORS 正常）",
+      "blocked": "CORS 被阻止或无法访问",
+      "keySaved": "API / Bearer 令牌已保存",
+      "keyLabel": "API 密钥 / Bearer 令牌（OpenAI、oMLX、云端）",
+      "keyHint": "作为 Bearer 令牌随 HTTP 请求发送。oMLX、OpenAI 和云端提供方需要它。"
+    },
+    "aiErr": {
+      "unauthorized": "HTTP 401：需要 API / Bearer 令牌（例如端口 {port} 上的 oMLX）。请输入令牌。",
+      "ollamaUnreachable": "无法访问 {host} 上的 Ollama。浏览器访问需要 CORS：请用 OLLAMA_ORIGINS=\"*\" ollama serve 启动 Ollama。",
+      "serverUnreachable": "无法访问 {host} 上的服务器（CORS 被阻止或服务器未运行）。LM Studio 请开启 CORS，oMLX 请检查令牌和 CORS。",
+      "ollamaHttp": "Ollama 返回了 HTTP {status}。",
+      "ollamaOk": "已连接：Ollama 正在运行且 CORS 已启用（{n} 个模型：{models}）。",
+      "noModels": "未加载模型",
+      "ollamaBlocked": "Ollama 阻止了浏览器请求（CORS）或未运行。请在终端中运行：OLLAMA_ORIGINS=\"*\" ollama serve"
+    },
+    "script": {
+      "loadFailed": "无法加载脚本：{src}"
+    },
+    "misc": {
+      "unknownError": "未知错误",
+      "notice": "提示：{msg}",
+      "error": "错误：{msg}",
+      "files": "文件",
+      "offLocal": "100% 本地，无需模型",
+      "tips": "设置帮助与提示",
+      "tipsOn": "已开启设置帮助",
+      "tipsOff": "已关闭设置帮助",
+      "privacyChip": "GDPR 与隐私",
+      "archChip": "架构与许可证",
+      "filesN": "{n} 个文件",
+      "remaining": "剩余：约 {s} 秒"
+    }
+  },
+  "ve": {
+    "track": {
+      "text": "轨道 1：文字与标题",
+      "image": "轨道 2：图片与叠加",
+      "video2": "轨道 3：视频 2（画中画 / 辅助镜头）",
+      "video1": "轨道 4：视频 1（主轨道）",
+      "audio1": "轨道 5：音频 1（声音 / 语音）",
+      "audio2": "轨道 6：音频 2（音乐 / 音效）",
+      "videoN": "视频轨道 {n}",
+      "audioN": "Track Audio {n}",
+      "textN": "Track Text {n}",
+      "imageN": "Track Image {n}",
+      "delTrack": "Delete track"
+    },
+    "msg": {
+      "clipRemoved": "片段已移除",
+      "trackAdded": "已添加新轨道“视频 {n}”",
+      "videoOnly": "视频片段只能移动到视频轨道",
+      "audioOnly": "音频片段只能移动到音频轨道",
+      "movedTo": "已移动到：{track}",
+      "copyName": "{name}（副本）",
+      "duplicated": "片段已复制",
+      "noClipAtPlayhead": "播放头位置没有片段",
+      "playheadInClip": "播放头必须位于片段内",
+      "partName": "{name} 第 2 部分",
+      "splitDone": "已在播放头处分割片段",
+      "selectFirst": "请先选择一个片段",
+      "playheadInSelected": "播放头必须位于所选片段内",
+      "inSet": "已设置入点",
+      "outSet": "已设置出点",
+      "textAdded": "已添加文字片段",
+      "videoImported": "已导入视频（{file}）",
+      "imageImported": "已导入图片（{file}）",
+      "audioImported": "已导入音频（{file}）",
+      "demoLoaded": "已加载包含 6 条轨道的演示项目",
+      "reset": "项目已重置",
+      "exportCancelled": "导出已取消",
+      "exportDone": "视频已导出",
+      "exportError": "导出错误：{msg}",
+      "exportUnsupported": "此浏览器无法生成视频。请使用最新版 Chrome、Edge、Firefox 或 Safari。",
+      "exportSwitched": "此浏览器不支持 {format}——视频将保存为 {other}。",
+      "trackDeleted": "Track “{label}” deleted",
+      "cantDeleteLastTrack": "At least one track must remain",
+      "reversedSet": "Reverse playback enabled",
+      "speedSet": "Speed set to {speed}x",
+      "aiDenoiseSuccess": "AI audio enhancement applied successfully"
+    },
+    "def": {
+      "titleName": "标题卡",
+      "titleText": "我的视频标题",
+      "lowerName": "下方字幕条",
+      "lowerText": "姓名 | 职务",
+      "captionName": "字幕",
+      "captionText": "此步骤完全在浏览器中运行。",
+      "introName": "片头标题",
+      "introText": "欢迎使用 AIOMM 视频编辑器",
+      "featureName": "功能字幕条",
+      "featureText": "6 条轨道 · 剪切 · 转场 · 缩放 · 4K 导出（无需 AI）",
+      "watermark": "AIOMM 水印",
+      "pip": "画中画信息镜头",
+      "main1": "主视频片段 1",
+      "main2": "主视频片段 2"
+    },
+    "ui": {
+      "title": "视频编辑器",
+      "badge": "（无需 AI）· 100% 在浏览器中",
+      "subtitle": "6 条轨道 · 剪切 · 转场 · 缩放 · 在浏览器中导出",
+      "addVideo": "+ 视频",
+      "addImage": "+ 图片",
+      "addAudio": "+ 音频",
+      "addText": "+ 文字",
+      "demo": "演示项目",
+      "export": "导出",
+      "clear": "清空项目",
+      "toStart": "到开头（0:00）",
+      "back1": "后退 1 秒（←）",
+      "pause": "暂停（空格）",
+      "play": "播放（空格）",
+      "fwd1": "前进 1 秒（→）",
+      "toEnd": "到结尾",
+      "safeAreas": "标题与动作安全区",
+      "previewSize": "预览大小",
+      "sizeFit": "大小：适应",
+      "size": "大小：{pct}%",
+      "soundOn": "声音开",
+      "soundOff": "声音关",
+      "duplicate": "复制",
+      "delete": "删除",
+      "secCut": "剪切与时间",
+      "start": "开始（秒）",
+      "duration": "时长（秒）",
+      "split": "分割（C）",
+      "inHere": "在此设置入点（[）",
+      "outHere": "在此设置出点（]）",
+      "secScale": "缩放与位置",
+      "pip": "25%（画中画）",
+      "fit": "适应",
+      "zoom": "缩放",
+      "posX": "位置 X（%）",
+      "posY": "位置 Y（%）",
+      "opacity": "不透明度",
+      "secTransition": "转场",
+      "type": "类型",
+      "trCut": "硬切",
+      "trCross": "交叉淡化",
+      "trBlack": "淡出到黑场",
+      "trIn": "淡入",
+      "trDuration": "转场时长",
+      "secText": "文字属性",
+      "content": "内容",
+      "fontSize": "字号",
+      "font": "字体",
+      "fontSans": "无衬线（标准）",
+      "fontSerif": "衬线（优雅）",
+      "fontMono": "等宽（代码）",
+      "fontImpact": "Impact（粗体）",
+      "textColor": "文字颜色",
+      "bgColor": "背景颜色",
+      "top": "顶部",
+      "middle": "中间",
+      "lowerThird": "下方字幕条",
+      "caption": "字幕",
+      "secVolume": "片段音量",
+      "volume": "音量",
+      "noClip": "未选择片段",
+      "noClipHint": "在时间线上点击一个片段，即可修剪、缩放、添加转场或编辑。",
+      "keySpace": "空格",
+      "hintPlay": "播放 / 暂停",
+      "hintCut": "在播放头处剪切",
+      "hintInOut": "设置入点 / 出点",
+      "hintJump": "跳转 1 秒",
+      "splitTitle": "在播放头处分割片段（C）",
+      "addTrack": "Add Track",
+      "zoomOut": "缩小",
+      "zoomIn": "放大",
+      "trackHeader": "轨道 / 控制",
+      "trackOn": "启用轨道",
+      "trackOff": "静音 / 隐藏轨道",
+      "soloOff": "独奏关",
+      "soloOn": "独奏开",
+      "volumePct": "音量：{pct}%",
+      "opacityPct": "不透明度：{pct}%",
+      "trimIn": "修剪入点",
+      "trimOut": "修剪出点",
+      "exportTitle": "导出视频",
+      "exportBadge": "（无需 AI）· 网页引擎",
+      "resolution": "分辨率",
+      "fps": "FPS",
+      "fps30": "30 fps（标准）",
+      "fps24": "24 fps（电影）",
+      "fps60": "60 fps（流畅）",
+      "format": "格式",
+      "bitrate": "码率 / 质量",
+      "brHigh": "高（12 Mbps）",
+      "brStd": "标准（6 Mbps）",
+      "brLow": "紧凑（3 Mbps）",
+      "withAudio": "包含音频",
+      "projDuration": "项目时长：",
+      "rendering": "渲染：",
+      "renderInfo": "100% 在浏览器中使用 MediaRecorder，不上传到服务器。",
+      "renderingNow": "正在渲染视频…",
+      "exportOk": "导出完成！",
+      "exportOkHint": "你的视频已直接在浏览器中渲染完成，可以使用了。",
+      "startRender": "开始渲染",
+      "newExport": "新的导出",
+      "downloadNow": "立即下载",
+      "ctxSplit": "在播放头处分割（C）",
+      "ctxDuplicate": "复制片段",
+      "ctxMove": "移动到其他轨道：",
+      "ctxNewTrack": "+ 添加视频轨道",
+      "ctxScale": "缩放 / 图像大小：",
+      "ctxPip": "25% 画中画",
+      "ctxDelete": "删除片段",
+      "guides": "参考线",
+      "splitShort": "分割",
+      "inPoint": "入点",
+      "outPoint": "出点",
+      "shadow": "阴影",
+      "cut": "剪切（C）",
+      "addTrackShort": "+ 视频轨道",
+      "timeline": "时间线（{n} 条轨道）",
+      "aspect": "Aspect Ratio",
+      "aspect16_9": "16:9 (Landscape)",
+      "aspect9_16": "9:16 (Story / TikTok)",
+      "aspect1_1": "1:1 (Square)",
+      "aspect4_5": "4:5 (Social Feed)",
+      "aspect4_3": "4:3 (Classic)",
+      "aspect21_9": "21:9 (Ultrawide)",
+      "trFadeWhite": "Fade to White",
+      "trWipeLeft": "Wipe Left",
+      "trWipeRight": "Wipe Right",
+      "trWipeUp": "Wipe Up",
+      "trWipeDown": "Wipe Down",
+      "trSlideLeft": "Slide Left",
+      "trSlideRight": "Slide Right",
+      "trZoomIn": "Zoom In",
+      "trZoomOut": "Zoom Out",
+      "trDissolve": "Dissolve",
+      "reverse": "Reverse Playback",
+      "speed": "Playback Speed",
+      "flipH": "Flip Horizontal",
+      "flipV": "Flip Vertical",
+      "resetTransform": "Reset Transform",
+      "addVideoTrack": "Video Track",
+      "addAudioTrack": "Audio Track",
+      "addTextTrack": "Text Track",
+      "addImageTrack": "Image Track",
+      "deleteTrack": "Delete Track",
+      "shortcuts": "Shortcuts",
+      "shortcutsTitle": "Keyboard Shortcuts & Navigation",
+      "shortcutsCategoryPlayback": "Playback & Navigation",
+      "shortcutsCategoryEdit": "Editing & Cutting",
+      "shortcutsCategoryTimeline": "Timeline & Zoom",
+      "shortcutsCategoryView": "View & Tools",
+      "undock": "Undock",
+      "dockBack": "Dock back",
+      "undockedPreview": "Preview window is undocked",
+      "undockedTimeline": "Timeline is undocked",
+      "undockedInspector": "Inspector is undocked",
+      "load": "System Load",
+      "loadOptimal": "Optimal",
+      "loadModerate": "Moderate",
+      "loadHigh": "High",
+      "renderTime": "Render time",
+      "dbMeter": "dB Meter",
+      "spectrometer": "Spectrometer",
+      "denoiser": "Denoiser",
+      "noiseGate": "Noise Gate Threshold",
+      "highPass": "High-pass filter (Rumble)",
+      "lowPass": "Low-pass filter (Hiss)",
+      "aiOptimize": "✨ Optimize with AI",
+      "aiAudioModalTitle": "AI Audio Enhancement",
+      "aiVoiceIsolate": "Isolate Voice & Remove Noise",
+      "aiDeReverb": "Reduce Room Reverb",
+      "aiNormalize": "Auto Loudness Normalization",
+      "applyAi": "Apply AI Filter",
+      "greenscreen": "Greenscreen / Chroma Key",
+      "chromaKeyEnable": "Enable Chroma Key",
+      "chromaKeyColor": "Key Color",
+      "chromaKeyTolerance": "Tolerance",
+      "chromaKeySmoothness": "Edge Smoothness",
+      "colorGreen": "Green",
+      "colorBlue": "Blue",
+      "colorMagenta": "Magenta",
+      "colorCustom": "Custom Color",
+      "canvasMoveHint": "Drag and scale elements directly in the preview",
+      "scaleWidth": "宽度 (X)",
+      "scaleHeight": "高度 (Y)",
+      "forward": "正常正向播放",
+      "optimizing": "正在优化...",
+      "scPlayPause": "播放 / 暂停",
+      "scShuttle": "飞梭控制 (倒退 / 暂停 / 前进)",
+      "scJump": "跳跃 1 秒 (Shift: 5 秒)",
+      "scStartEnd": "跳转到开头 / 结尾",
+      "scMute": "静音音频",
+      "scSplit": "在播放头处分割片段",
+      "scInOut": "在播放头设置入点 / 出点",
+      "scDuplicate": "复制选中的片段",
+      "scResetTransform": "重置片段变换",
+      "scDelete": "删除片段",
+      "scTimelineZoom": "缩放时间线",
+      "scTimelineReset": "重置时间线缩放",
+      "scPinchZoom": "双指捏合平滑缩放",
+      "colorGrading": "色彩校正与调色",
+      "resetColor": "重置色彩",
+      "reset": "重置",
+      "lutPresets": "LUT / 滤镜预设",
+      "lutNone": "常规",
+      "lutCinematic": "电影质感",
+      "lutTealOrange": "青橙色调",
+      "lutVintage": "复古",
+      "lutNoir": "黑白电影",
+      "lutWarmSunset": "暖阳落日",
+      "lutCyberpunk": "赛博朋克",
+      "lutVibrant": "鲜艳明亮",
+      "lutFaded": "淡雅褪色",
+      "exposure": "曝光",
+      "brightness": "亮度",
+      "contrast": "对比度",
+      "saturation": "饱和度",
+      "temperature": "色温",
+      "tint": "色调",
+      "sepia": "怀旧褐色",
+      "undockedTimelineTitle": "时间轴",
+      "undockedInspectorTitle": "属性与滤镜",
+      "popout": "在单独的弹出窗口中打开",
+      "scJog": "后退 / 前进 1 帧（微调）",
+      "scFullscreen": "切换全屏预览",
+      "scUndo": "撤销",
+      "scRedo": "重做",
+      "scDeselect": "取消选择",
+      "preview": "预览"
+    }
+  },
+  "media": {
+    "unsupported": "浏览器无法打开此图片格式（{format}）",
+    "notAvailable": "此文件在本次会话中已不可用——请重新添加文件夹。"
+  },
+  "access": {
+    "title": "需要访问你的文件",
+    "text": "为了整理你的照片和视频，Media Manager 需要访问你的存储空间。",
+    "open": "打开权限设置",
+    "retry": "重新检查",
+    "details": "详细信息"
+  }
+}

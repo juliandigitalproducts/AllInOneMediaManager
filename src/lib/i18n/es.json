@@ -1,0 +1,3423 @@
+{
+  "common": {
+    "on": "Sí",
+    "off": "No",
+    "cancel": "Cancelar",
+    "apply": "Aplicar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "add": "Añadir",
+    "addItem": "Añadir elemento…",
+    "remove": "Quitar",
+    "up": "Subir",
+    "down": "Bajar",
+    "back": "Atrás",
+    "advanced": "Avanzado",
+    "undo": "Deshacer",
+    "done": "Hecho",
+    "doneN": "{n} completados",
+    "failedN": "{n} fallidos",
+    "undoneN": "{n} restaurados",
+    "showMore": "Mostrar más ({n})",
+    "file": "Archivo",
+    "reveal": "Mostrar en carpeta",
+    "noFfmpeg": "Sin ffmpeg: los vídeos se decodifican con la vista web del sistema",
+    "info": "Mostrar explicación",
+    "reset": "Restablecer",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Deseleccionar todo",
+    "dimensions": "Dimensiones",
+    "select": "Select",
+    "discardTitle": "¿Descartar los cambios?",
+    "discard": "Descartar",
+    "keepEditing": "Seguir editando"
+  },
+  "nav": {
+    "main": "Navegación principal"
+  },
+  "page": {
+    "home": "Inicio",
+    "duplicates": "Duplicados",
+    "sort": "Ordenar medios",
+    "persons": "Personas",
+    "intro": "Quitar intro",
+    "montage": "Montaje automático",
+    "maintenance": "Cuidado de archivos",
+    "quality": "Fotos borrosas y oscuras",
+    "rename": "Renombrado por lotes",
+    "privacy": "Metadatos y privacidad",
+    "storage": "Análisis de almacenamiento",
+    "library": "Biblioteca",
+    "settings": "Ajustes",
+    "ai": "IA",
+    "permissions": "Permisos y datos",
+    "transfers": "Registro de transferencias",
+    "imprint": "Aviso legal",
+    "privacyPolicy": "Política de privacidad",
+    "licenses": "Licencias",
+    "about": "Acerca de",
+    "bgremove": "Quitar fondo",
+    "upscale": "Escalador IA",
+    "img2video": "Imagen a vídeo",
+    "editor": "Editor de imágenes IA",
+    "cover": "Miniatura de vídeo",
+    "videoeditor": "Editor de vídeo",
+    "redact": "Redacción BlackMyData"
+  },
+  "home": {
+    "library": "Tu biblioteca",
+    "emptyLibrary": "Aún no hay nada indexado: elige una herramienta y carpetas para empezar.",
+    "stat0": "fotos",
+    "stat1": "vídeos",
+    "stat2": "personas",
+    "stat3": "descritos por IA",
+    "studio": "Estudio IA"
+  },
+  "tools": {
+    "redact": {
+      "title": "Redacción BlackMyData",
+      "short": "Redacción con IA local conforme al RGPD para PDF y documentos.",
+      "how": "BlackMyData redacta datos sensibles localmente con IA y OCR con cero carga a la nube."
+    },
+    "duplicates": {
+      "title": "Eliminar duplicados",
+      "short": "Encuentra fotos y vídeos idénticos y casi idénticos, incluso copias recodificadas.",
+      "how": "AIOMM compara huellas perceptuales (hashes de la estructura de la imagen), no solo bytes. Detecta copias recomprimidas, redimensionadas o algo más claras; una comprobación opcional con IA resuelve los casos límite."
+    },
+    "sort": {
+      "title": "Ordenar medios",
+      "short": "Ordena fotos y vídeos en categorías automáticas o propias.",
+      "how": "Un modelo de visión describe los medios y un modelo de lenguaje asigna categorías a partir de resúmenes de texto compactos. Las carpetas se crean con una plantilla como {category}/{year}."
+    },
+    "persons": {
+      "title": "Personas",
+      "short": "Reconoce personas en el dispositivo y, opcionalmente, las nombra por voz.",
+      "how": "Las caras se detectan en este dispositivo y se convierten en descriptores de 128 números. Los descriptores similares se agrupan en personas. Opcionalmente, los nombres oídos en el audio se asocian a la cara visible en ese momento."
+    },
+    "intro": {
+      "title": "Quitar intro",
+      "short": "Detecta y elimina intros recurrentes de los vídeos.",
+      "how": "Cada segundo del inicio del vídeo recibe una huella perceptual. Los segmentos que se repiten en varios vídeos de una serie son la intro y pueden cortarse sin pérdidas."
+    },
+    "montage": {
+      "title": "Montaje automático",
+      "short": "Describe un vídeo: AIOMM elige y corta el material.",
+      "how": "Tu deseo se convierte en palabras clave, la biblioteca se clasifica localmente y la IA elige y ordena clips a partir de descripciones breves. Se renderiza con ffmpeg o en tiempo real con el sistema."
+    },
+    "maintenance": {
+      "title": "Cuidado de archivos",
+      "short": "Comprueba errores, repara archivos y completa metadatos.",
+      "how": "Cada archivo se decodifica para detectar daños, su tipo real se lee de los bytes mágicos y se comprueban las fechas. Las reparaciones siempre crean primero un archivo nuevo."
+    },
+    "quality": {
+      "title": "Fotos borrosas y oscuras",
+      "short": "Encuentra fotos desenfocadas, oscuras o diminutas.",
+      "how": "La nitidez es la varianza del filtro de bordes laplaciano; el brillo es la luminancia media. Ambos se calculan al indexar."
+    },
+    "rename": {
+      "title": "Renombrado por lotes",
+      "short": "Renombra archivos con patrones como {date}_{counter}.",
+      "how": "El patrón se expande para cada archivo a partir de sus metadatos. Primero ves la vista previa; todo cambio se puede deshacer."
+    },
+    "privacy": {
+      "title": "Metadatos y privacidad",
+      "short": "Elimina GPS y otros metadatos antes de compartir.",
+      "how": "Los bloques de metadatos de JPEG y PNG se eliminan sin pérdidas: los datos de imagen se copian byte a byte."
+    },
+    "storage": {
+      "title": "Análisis de almacenamiento",
+      "short": "Mira qué ocupa espacio, por tipo, año y formato.",
+      "how": "Los totales se calculan con el índice local; no se sube nada."
+    },
+    "library": {
+      "title": "Biblioteca",
+      "short": "Explora y busca todo lo que AIOMM ha indexado.",
+      "how": "La búsqueda incluye nombres de archivo, descripciones de IA, etiquetas, texto reconocido, categorías y lugares."
+    },
+    "bgremove": {
+      "title": "Quitar fondo",
+      "short": "Recorta personas y objetos: transparente, de color o desenfocado.",
+      "how": "Un modelo de segmentación (U²-Net) decide para cada píxel si pertenece al primer plano. La máscara se escala a tamaño completo, se suaviza el borde y se aplica como canal alfa. Funciona por completo en tu dispositivo; opcionalmente con ComfyUI, Replicate o fal.ai."
+    },
+    "upscale": {
+      "title": "Escalador IA",
+      "short": "Amplía fotos ×2 a ×4 reconstruyendo detalles.",
+      "how": "Real-ESRGAN reconstruye bordes y texturas en lugar de estirar píxeles. Las fotos grandes se procesan en mosaicos solapados para no agotar la memoria; ves cada mosaico terminado en directo. El modo clásico (tipo Lanczos + enfoque) es instantáneo."
+    },
+    "img2video": {
+      "title": "Imagen a vídeo",
+      "short": "Convierte fotos en clips cortos: movimiento de cámara o IA generativa.",
+      "how": "En local se graba en tiempo real un suave movimiento de cámara (efecto Ken Burns). Con ComfyUI (Stable Video Diffusion), Replicate o fal.ai un modelo de vídeo crea movimiento real a partir de la foto y tu descripción."
+    },
+    "editor": {
+      "title": "Editor de imágenes IA",
+      "short": "Edita fotos con palabras, con la IA que elijas.",
+      "how": "Describe el cambio («cielo más dramático»), elige libremente motor y proveedor (ComfyUI local, OpenAI, Replicate, fal.ai) y compara antes/después. Además, acciones rápidas en el dispositivo y ajustes clásicos. Cada paso se puede deshacer."
+    },
+    "cover": {
+      "title": "Miniatura de vídeo",
+      "short": "Encuentra el mejor fotograma como portada, en local o con IA.",
+      "how": "De cada vídeo se toman fotogramas candidatos y se valoran por nitidez, exposición, contraste y caras, o un modelo de visión elige en una hoja de contactos numerada. Se guarda un JPG junto al vídeo y, si quieres, una copia con la portada incrustada."
+    },
+    "videoeditor": {
+      "title": "Editor de vídeo (sin IA)",
+      "short": "Editor de vídeo de 6 pistas con cortes, transiciones, superposiciones y exportación en el navegador.",
+      "how": "Edición de vídeo en el navegador con 6 pistas (2 de vídeo, 1 de imagen, 1 de texto, 2 de audio), cortes, transiciones y exportación directa mediante canvas sin IA."
+    }
+  },
+  "phase": {
+    "start": "iniciando",
+    "walk": "listando archivos",
+    "index": "indexando",
+    "analyze": "calculando huellas",
+    "done": "finalizando",
+    "exact": "comparando bytes",
+    "compare": "comparando huellas",
+    "webview": "decodificando en la vista del sistema",
+    "aiVerify": "comprobación IA de casos límite",
+    "describe": "descripción IA",
+    "geocode": "buscando lugares",
+    "categorize": "asignando categorías",
+    "faces": "detectando caras",
+    "cluster": "agrupando personas",
+    "speech": "buscando nombres en el audio",
+    "timeline": "creando líneas de tiempo",
+    "cut": "cortando",
+    "record": "grabando",
+    "plan": "planificando",
+    "render": "renderizando",
+    "check": "comprobando",
+    "repair": "reparando",
+    "facesModels": "preparando modelos faciales",
+    "bgremove": "Quitando el fondo",
+    "upscale": "Escalando",
+    "img2video": "Creando vídeo",
+    "mask": "Máscara",
+    "aiEdit": "Edición IA",
+    "enhance": "Mejorando",
+    "cover": "Valorando fotogramas",
+    "aiCover": "La IA elige la miniatura",
+    "coverSave": "Guardando miniatura",
+    "pull": "Descargando modelo",
+    "download": "Descarga"
+  },
+  "job": {
+    "working": "Trabajando",
+    "cancelled": "Cancelado: todo lo hecho hasta ahora está guardado y se omitirá la próxima vez.",
+    "eta": "quedan unos {time}",
+    "tile": "Mosaico {d} de {n}"
+  },
+  "mode": {
+    "title": "Modo de IA",
+    "configure": "Conexiones",
+    "local": "IA local",
+    "remote": "IA remota",
+    "double": "Double-Power",
+    "localDesc": "Todo el trabajo de IA se hace en este dispositivo o en tu propia red (Ollama, LM Studio, MLX, llama.cpp…). Nada sale de tu red.",
+    "remoteDesc": "Un modelo en la nube de tu elección hace el trabajo con tu propia clave API. Solo se envían imágenes reducidas y textos breves: consulta el panel de flujo de datos de cada herramienta.",
+    "doubleDesc": "La IA local y la remota colaboran: el modelo local gratuito mira cada imagen y el remoto solo recibe resúmenes de texto compactos para razonar (categorías, planificación). Los resultados locales dudosos pueden escalarse opcionalmente.",
+    "noLocal": "ninguna IA local conectada",
+    "noRemote": "ninguna IA remota conectada",
+    "connectNow": "Conectar IA",
+    "off": "Sin IA (Puramente algorítmico)",
+    "offDesc": "Todos los modelos de IA desactivados. AIOMM funciona exclusivamente con algoritmos clásicos locales sin llamadas de red."
+  },
+  "simple": {
+    "title": "Modo simple",
+    "help": "Una configuración equilibrada para cada herramienta. Solo eliges el modelo; los roles se asignan solos.",
+    "warnTitle": "¿Activar el modo simple?",
+    "warnBody": "Se sobrescribirán todos los ajustes manuales: el perfil equilibrado, los preajustes simples de las herramientas y las excepciones de cada herramienta. Cada herramienta recibe su configuración recomendada, p. ej. «Eliminar duplicados» y «Ordenar medios».",
+    "enable": "Sobrescribir y continuar",
+    "on": "El modo simple está activo",
+    "rolesAuto": "Los roles se asignan solos según dónde se ejecuta cada conexión.",
+    "leave": "Desactiva el modo simple para elegir roles y valores uno a uno."
+  },
+  "flow": {
+    "title": "¿Qué se envía y adónde?",
+    "stage": {
+      "vision": "Comprensión de imagen",
+      "reason": "Razonamiento (texto)",
+      "verify": "Comprobación de duplicados",
+      "stt": "Reconocimiento de voz"
+    },
+    "reach": {
+      "device": "este dispositivo",
+      "lan": "red local",
+      "internet": "internet"
+    },
+    "send": {
+      "thumb": "Copia JPEG temporal y reducida de las fotos: el original no cambia",
+      "sheet": "Vídeos: UNA hoja de contactos con pocos fotogramas (nunca el vídeo)",
+      "filename": "El nombre del archivo como contexto",
+      "noNames": "Sin nombres de archivo, rutas ni GPS",
+      "pairThumb": "Una imagen con los dos candidatos lado a lado",
+      "captions": "Descripciones y etiquetas breves (sin píxeles)",
+      "categoryList": "Tu lista de categorías",
+      "audio": "La pista de audio en WAV mono de 16 kHz",
+      "transcript": "El texto de la transcripción",
+      "prompt": "Tu deseo de montaje"
+    },
+    "noProvider": "Configurar IA",
+    "blockedNetwork": "El acceso a la red está desactivado en los permisos: las solicitudes se rechazarán.",
+    "openLog": "Registro de transferencias",
+    "permissions": "Permisos"
+  },
+  "bridge": {
+    "global": "Global",
+    "followsGlobal": "Sigue el ajuste global: haz clic para abrirlo",
+    "override": "Propio de esta herramienta",
+    "customize": "Personalizar",
+    "reset": "Usar global",
+    "toolSettings": "Ajustes de esta herramienta",
+    "explain": "Los ajustes marcados como “Global” siguen tus ajustes globales. Con “Personalizar” usas otro valor solo en esta herramienta; “Usar global” lo vuelve a enlazar.",
+    "openGlobal": "Abrir ajustes globales",
+    "globalExplain": "Los ajustes globales son los valores predeterminados de todas las herramientas. Cada herramienta puede sobrescribir valores concretos en su propio panel; allí se marcan."
+  },
+  "sources": {
+    "title": "Archivos y carpetas",
+    "addFolders": "Añadir carpetas",
+    "addFiles": "Añadir archivos",
+    "browse": "Explorar",
+    "clear": "Vaciar",
+    "empty": "Aún no hay fuentes. Añade carpetas o archivos, o arrástralos aquí.",
+    "emptyMobile": "Aún no hay fuentes. Añade carpetas o archivos.",
+    "pickFolders": "Elegir carpetas",
+    "pickFiles": "Elegir archivos",
+    "media": "Medios",
+    "none": "Elige al menos una carpeta o un archivo.",
+    "samples": "Usar archivos de ejemplo",
+    "samplesHint": "Fotos, vídeos y documentos de AIOMM para probar: tus propios archivos no se tocan.",
+    "samplesLoaded": "{n} archivos de ejemplo cargados: ya puedes empezar.",
+    "samplesFailed": "No se pudieron cargar los archivos de ejemplo: {error}"
+  },
+  "browser": {
+    "title": "Elegir",
+    "locations": "Ubicaciones",
+    "thisFolder": "Elegir esta carpeta",
+    "empty": "Carpeta vacía",
+    "selected": "{n} seleccionados",
+    "root": {
+      "internal": "Almacenamiento interno",
+      "sdcard": "Tarjeta SD / USB",
+      "documents": "Documentos de AIOMM",
+      "home": "Inicio",
+      "pictures": "Imágenes",
+      "videos": "Vídeos",
+      "downloads": "Descargas",
+      "desktop": "Escritorio",
+      "drive": "Unidad"
+    }
+  },
+  "dup": {
+    "run": "Buscar duplicados",
+    "searching": "Buscando duplicados",
+    "groups": "grupos",
+    "reclaimable": "recuperable",
+    "compared": "archivos comparados",
+    "filter": {
+      "all": "Todo",
+      "image": "Fotos",
+      "video": "Vídeos"
+    },
+    "missing": "{n} archivos no se pudieron decodificar y se omitieron.",
+    "selected": "{n} seleccionados · {size}",
+    "selectSuggested": "Seleccionar sugerencia",
+    "move": "Mover",
+    "trash": "Mover a la papelera",
+    "none": "No se encontraron duplicados.",
+    "exact": "idéntico",
+    "similar": "similar",
+    "aiConfirmed": "confirmado por IA",
+    "saves": "libera {size}",
+    "keep": "conservar",
+    "markRemove": "Quitar este archivo",
+    "confirmTrashTitle": "¿Mover {n} archivos a la papelera?",
+    "confirmTrashBody": "Se liberarán {size}. Los archivos van a la papelera y pueden restaurarse, o deshacerse aquí mismo.",
+    "confirmMoveTitle": "¿Mover {n} archivos?",
+    "confirmMoveBody": "{size} se moverán a la carpeta elegida. Se puede deshacer.",
+    "moveTarget": "Carpeta de destino para duplicados",
+    "moveDesktopOnly": "Mover a una carpeta está disponible en escritorio; aquí usa “Mover a la papelera”.",
+    "similarity": "Similarity & mode",
+    "simple": "Simple",
+    "advanced": "Advanced",
+    "exactOnly": "Exact matches only",
+    "rotation": "Rotation invariant",
+    "imageDistance": "Image distance",
+    "videoDistance": "Video distance",
+    "aspectTol": "Aspect ratio tolerance",
+    "colorTol": "Color tolerance",
+    "keepOne": "Se conserva al menos un archivo de cada grupo."
+  },
+  "sort": {
+    "steps": "Pasos",
+    "step1": "Indexar medios",
+    "step2": "Reconocer el contenido con IA",
+    "step3": "Categorías",
+    "step4": "Vista previa y aplicar",
+    "load": "Indexar",
+    "analyse": "Reconocer contenido",
+    "analyseTitle": "¿Describir {n} archivos con IA?",
+    "analyseBody": "Proveedor: {provider}. Para el análisis solo se crea en memoria una copia temporal reducida a {side} px (vídeos: una hoja de contactos). Tus archivos originales nunca se modifican ni se sobrescriben.",
+    "allAnalysed": "Todo está ya descrito.",
+    "propose": "Proponer {n} categorías",
+    "categorize": "Asignar categorías",
+    "noCategories": "Aún no hay categorías.",
+    "skipped": "{n} archivos no tenían descripción y se omitieron.",
+    "target": "Carpeta de destino",
+    "chooseTarget": "Elige primero una carpeta de destino.",
+    "preview": "Vista previa",
+    "templateIs": "Plantilla de carpetas:",
+    "planTitle": "{n} archivos en {folders} carpetas",
+    "doMove": "Mover",
+    "doCopy": "Copiar",
+    "applyTitle": "¿Ordenar {n} archivos?",
+    "applyMove": "Los archivos se moverán a {target}. Puedes deshacerlo.",
+    "applyCopy": "Los archivos se copiarán a {target}; los originales no se tocan.",
+    "folder": "Carpeta",
+    "files": "Archivos",
+    "itemsTable": "Archivos y descripciones",
+    "caption": "Descripción",
+    "category": "Categoría",
+    "noVisionModel": "“{provider}” no tiene modelo de visión. Elige un modelo que entienda imágenes en IA → Conexiones; si no, no se puede reconocer el contenido."
+  },
+  "persons": {
+    "run": "Reconocer personas",
+    "merge": "Fusionar {n}",
+    "speechResults": "Nombres a partir de la voz",
+    "named": "nombrada automáticamente",
+    "reason": {
+      "ambiguous": "varias caras visibles: sin asignar",
+      "already_named": "la persona ya tiene nombre"
+    },
+    "name": "Nombre",
+    "unnamed": "Persona sin nombre",
+    "counts": "{faces} · {media}",
+    "facesN": "{n} caras",
+    "facesN_one": "{n} cara",
+    "filesN": "{n} archivos",
+    "filesN_one": "{n} archivo",
+    "fromVoice": "por voz",
+    "selectMerge": "Seleccionar para fusionar",
+    "show": "Mostrar",
+    "empty": "Aún no hay personas. Elige carpetas e inicia el reconocimiento.",
+    "onDevice": "El reconocimiento facial se ejecuta íntegramente en este dispositivo. No se sube ninguna foto.",
+    "preparing": "Preparando los modelos faciales (una sola vez; la primera puede tardar hasta 30 s)…",
+    "failedFiles": "{n} archivos no se pudieron analizar, p. ej. {error}",
+    "chooseModelDir": "Elegir carpeta del modelo",
+    "noModelDir": "Ninguna carpeta elegida: se usan los modelos incluidos",
+    "title": "Persons",
+    "person": "Person",
+    "skippedFormat": "{n} archivos omitidos: el navegador no puede leer su formato (p. ej. {example}).",
+    "assignOther": "Asignar a otra persona",
+    "assignTitle": "Asignar {n} caras",
+    "assignTitle_one": "Asignar {n} cara",
+    "newPerson": "+ Nueva persona",
+    "newName": "Nombre de la nueva persona",
+    "assign": "Asignar",
+    "searchPerson": "Buscar persona",
+    "unnamedN": "Persona sin nombre n.º {n}",
+    "noMatch": "No se encontró ninguna persona",
+    "noPerson": "No asignar a nadie",
+    "assignedN": "{n} caras asignadas",
+    "assignedN_one": "{n} cara asignada",
+    "faceAria": "Cara",
+    "faceHint": "Toca para seleccionar; mantén pulsado o haz clic derecho para más",
+    "facesSelected": "{n} caras seleccionadas",
+    "facesSelected_one": "{n} cara seleccionada"
+  },
+  "intro": {
+    "legalShort": "Aviso legal: edita solo vídeos sobre los que tengas los derechos necesarios. Antes de cortar contenido ajeno (p. ej. vídeos de YouTube), obtén el permiso del titular de los derechos.",
+    "legalTitle": "Derechos de uso",
+    "legalBody": "Cortar modifica una obra. Asegúrate de ser el autor o de contar con el permiso del titular (p. ej. en vídeos de YouTube). AIOMM solo crea archivos nuevos; los originales no se modifican.",
+    "legalAck": "Tengo los derechos de uso necesarios o he obtenido el permiso del autor.",
+    "detect": "Detectar intros",
+    "cut": "Cortar {n} vídeos",
+    "start": "Inicio",
+    "end": "Fin",
+    "confidence": "Confianza",
+    "notFound": "no encontrada",
+    "include": "Incluir",
+    "preview": "Vista previa",
+    "previewHint": "La reproducción empieza poco antes del corte en {end} s.",
+    "realtimeHint": "Sin ffmpeg el corte se hace en tiempo real"
+  },
+  "montage": {
+    "prompt": "¿Qué debe mostrar el vídeo?",
+    "placeholder": "p. ej. “Nuestras vacaciones de verano en el mar, alegre, alrededor de un minuto”",
+    "needPrompt": "Describe primero el vídeo.",
+    "tipAnalyse": "Consejo: describe antes los medios con IA en “Ordenar medios”; el montaje mejora.",
+    "plan": "Crear plan",
+    "title": "Título",
+    "music": "Elegir música",
+    "render": "Renderizar vídeo",
+    "ffmpeg": "Renderizado con ffmpeg",
+    "realtime": "Renderizado en tiempo real (sistema)",
+    "sampleBrief": "Un resumen alegre de vacaciones de 30 segundos: playa, montañas y ciudad, cortes dinámicos y al final el vídeo del fractal."
+  },
+  "maint": {
+    "check": "Comprobar archivos",
+    "repairAll": "Reparar todo",
+    "repairGroup": "Reparar grupo",
+    "repair": "Reparar",
+    "allGood": "No se encontraron problemas.",
+    "ffmpegHint": "Las comprobaciones y reparaciones de vídeo requieren ffmpeg",
+    "action": "Acción",
+    "skip": "Omitir",
+    "confirmTitle": "¿Ejecutar {n} reparaciones?",
+    "confirmKeep": "Las copias reparadas se escriben junto a los originales; los originales se conservan.",
+    "confirmReplace": "Se escriben las copias reparadas y los originales se mueven a la papelera.",
+    "issue": {
+      "empty": "Archivos vacíos",
+      "extension": "Extensión incorrecta",
+      "truncated": "Imágenes truncadas",
+      "decode": "Imágenes ilegibles",
+      "video": "Vídeos dañados",
+      "noDate": "Sin fecha de captura",
+      "dateMismatch": "La fecha del archivo difiere de la de captura",
+      "noExifDate": "Fecha solo en el nombre",
+      "gps": "Contiene ubicación GPS"
+    },
+    "issueHelp": {
+      "empty": "El archivo tiene 0 bytes y no contiene datos.",
+      "extension": "El contenido (bytes mágicos) no coincide con la extensión; algunas apps rechazan estos archivos.",
+      "truncated": "Falta el marcador final de JPEG: normalmente una copia o descarga interrumpida.",
+      "decode": "El decodificador informó de un error al leer la imagen.",
+      "video": "ffmpeg informó de errores en el contenedor o el flujo.",
+      "noDate": "Ni EXIF ni el nombre del archivo contienen una fecha de captura.",
+      "dateMismatch": "La fecha de modificación difiere de la de captura: las galerías ordenan mal.",
+      "noExifDate": "La fecha de captura puede escribirse en EXIF a partir del nombre del archivo.",
+      "gps": "El archivo revela dónde se tomó."
+    },
+    "fix": {
+      "trash": "Mover a la papelera",
+      "fixExtension": "Corregir extensión",
+      "reencodeImage": "Recodificar la parte legible",
+      "remuxVideo": "Reempaquetar sin pérdidas",
+      "reencodeVideo": "Recodificar vídeo",
+      "setDateFromMtime": "Usar fecha del archivo",
+      "setMtime": "Poner fecha del archivo = captura",
+      "writeExifDate": "Escribir fecha EXIF",
+      "stripGps": "Quitar GPS"
+    }
+  },
+  "quality": {
+    "run": "Buscar fotos débiles",
+    "trashBody": "Las fotos seleccionadas van a la papelera y pueden restaurarse.",
+    "none": "No se encontraron fotos débiles.",
+    "sharpness": "Nitidez",
+    "reason": {
+      "blurry": "borrosa",
+      "dark": "oscura",
+      "bright": "sobreexpuesta",
+      "small": "pequeña"
+    }
+  },
+  "rename": {
+    "tokens": "Marcadores",
+    "preview": "Vista previa",
+    "apply": "Renombrar {n}",
+    "before": "Antes",
+    "after": "Después",
+    "confirmTitle": "¿Renombrar {n} archivos?",
+    "andMore": "y {n} más",
+    "conflicts": "{n} nombres ya existen y se omitirán",
+    "confirmApply": "Renombrar",
+    "doneN": "{n} archivos renombrados",
+    "failedN": "{n} fallaron",
+    "skippedExists": "omitido: el nombre ya existe",
+    "emptyTitle": "No se encontraron archivos",
+    "emptyText": "Elige otra carpeta o ajusta los filtros.",
+    "chooseFolder": "Elegir carpeta",
+    "previewLimitAll": "La vista previa muestra {shown} de {total} archivos. Se renombrarán los {total}.",
+    "previewLimitSome": "La vista previa muestra {shown} de {total} archivos. Se renombrarán los {n} archivos con nombre nuevo, también los que no se muestran.",
+    "previewLimitNone": "La vista previa muestra {shown} de {total} archivos. Ninguno recibe un nombre nuevo."
+  },
+  "privacy": {
+    "scan": "Leer metadatos",
+    "strip": "Limpiar {n}",
+    "onlyGps": "Solo archivos con GPS",
+    "camera": "Cámara",
+    "date": "Fecha",
+    "none": "No hay archivos coincidentes.",
+    "done": "{n} archivos limpiados, {size} ahorrados",
+    "lens": "Lens",
+    "noneSelected": "No files selected",
+    "software": "Software / Creator",
+    "copyright": "Copyright",
+    "details": "Metadata Details",
+    "inspect": "View details",
+    "creator": "Creator / Author",
+    "aperture": "Aperture",
+    "exposure": "Exposure",
+    "focalLength": "Focal length",
+    "confirmOverwriteTitle": "¿Sobrescribir {n} archivos originales?",
+    "confirmOverwriteBody": "Los metadatos se eliminarán directamente en los archivos originales. Esto no se puede deshacer."
+  },
+  "storage": {
+    "run": "Analizar",
+    "files": "archivos",
+    "total": "total",
+    "noDate": "sin fecha",
+    "gps": "con GPS",
+    "byKind": "Por tipo",
+    "byYear": "Por año",
+    "byExt": "Por formato",
+    "largest": "Archivos más grandes"
+  },
+  "library": {
+    "search": "Buscar descripciones, etiquetas, texto, lugares…",
+    "empty": "No se encontró nada.",
+    "personFilter": "Persona",
+    "size": "Tamaño",
+    "place": "Lugar",
+    "ocr": "Texto en la imagen",
+    "changeCategory": "Cambiar categoría",
+    "changeCategoryN": "Cambiar la categoría de {n} archivos",
+    "categorySearch": "Busca o escribe una nueva categoría",
+    "newCategory": "«{name}» como nueva categoría",
+    "removeCategory": "Quitar categoría",
+    "categorySetN": "Categoría cambiada para {n} archivos",
+    "categorySetN_one": "Categoría cambiada para {n} archivo",
+    "select": "Seleccionar",
+    "selectedN": "{n} seleccionados",
+    "noCategory": "Sin categoría",
+    "manual": "manual"
+  },
+  "settings": {
+    "sections": "Secciones",
+    "history": "Historial de cambios",
+    "noHistory": "Aún no hay cambios.",
+    "section": {
+      "general": "Apariencia e idioma",
+      "scan": "Escaneo",
+      "video": "Decodificación de vídeo",
+      "ai": "Eficiencia de IA",
+      "double": "Modo Double-Power",
+      "files": "Archivos y papelera",
+      "data": "Datos locales"
+    },
+    "ffmpegFound": "ffmpeg encontrado: {v}",
+    "ffmpegMissing": "No se encontró ffmpeg. Los vídeos los decodifica la vista web del sistema. Para más formatos, reparaciones y renderizado rápido, instala ffmpeg (Windows: winget install ffmpeg · macOS: brew install ffmpeg).",
+    "ffmpegMobile": "En móviles el sistema decodifica los vídeos; el montaje y el corte se hacen en tiempo real."
+  },
+  "data": {
+    "where": "Todos los datos están en este dispositivo, en: {dir}",
+    "prune": "Quitar archivos que faltan",
+    "pruneBody": "Se eliminan del índice los archivos que ya no existen.",
+    "clearCache": "Vaciar caché de IA",
+    "clearCacheBody": "Se eliminan las respuestas de IA guardadas; los análisis se volverán a solicitar.",
+    "clearAll": "Eliminar todos los datos locales",
+    "clearAllBody": "Se eliminan índice, personas, caché de IA y registro de transferencias. Tus archivos no se tocan.",
+    "resetSettings": "Restablecer ajustes",
+    "resetSettingsBody": "Todos los ajustes vuelven a sus valores predeterminados; las conexiones de IA se conservan.",
+    "replayOnboarding": "Mostrar de nuevo la introducción"
+  },
+  "ai": {
+    "discover": "Buscar IA local",
+    "discoverTitle": "Detección automática",
+    "discoverHelp": "Prueba puertos típicos en este dispositivo (Ollama 11434, LM Studio 1234, llama.cpp/MLX 8080, vLLM 8000, Jan 1337…). Opcionalmente también busca en la red local.",
+    "discoverLan": "Buscar también en la red local",
+    "foundN": "{n} servidores de IA encontrados",
+    "foundNone": "No se encontró ningún servidor de IA. Inicia Ollama, LM Studio o un servidor MLX y vuelve a intentarlo.",
+    "models": "modelos",
+    "added": "añadido",
+    "hardwareTitle": "Recomendación para este dispositivo",
+    "hardware": {
+      "apple-silicon": "Apple Silicon detectado: los modelos MLX (p. ej. con el motor MLX de LM Studio o servidores mlx_lm / mlx-vlm) aprovechan mejor la memoria unificada y la GPU. Buen punto de partida: un modelo de visión de 3–8B como Qwen2.5-VL o Gemma 3 en formato MLX de 4 bits.",
+      "arm64": "ARM64 detectado: usa modelos GGUF con Ollama o llama.cpp (versiones ARM). Los modelos de visión pequeños cuantizados a 4 bits (2–4B) funcionan bien en CPU/NPU.",
+      "x86_64": "x86-64 detectado: Ollama, LM Studio o llama.cpp con modelos GGUF; con GPU NVIDIA/AMD usa las versiones CUDA/ROCm/Vulkan. MLX solo existe en Apple Silicon.",
+      "mobile": "Los móviles rara vez ejecutan modelos grandes. Para usar la IA de tu ordenador: 1) expón Ollama a la red allí (OLLAMA_HOST=0.0.0.0 o “Expose Ollama to the network” en la app) o activa “Serve on Local Network” en LM Studio. 2) Móvil y ordenador en la misma wifi. 3) Activa aquí “Buscar también en la red local” y concede acceso a la red + búsqueda en LAN. O usa un proveedor remoto."
+    },
+    "providers": "Conexiones",
+    "addProvider": "Añadir conexión",
+    "ownKey": "clave API propia",
+    "subscriptionsHelp": "Usa tus propias cuentas: introduce la clave API de tu suscripción (OpenAI, Anthropic, Google, Mistral, OpenRouter, Groq, Azure o cualquier servicio compatible con OpenAI). Las claves se guardan en el llavero del sistema y no se vuelven a mostrar.",
+    "name": "Nombre",
+    "protocol": "Protocolo",
+    "baseUrl": "URL base",
+    "apiKey": "Clave API",
+    "keyStored": "Clave guardada: introduce otra para sustituirla",
+    "saveKey": "Guardar clave",
+    "removeKey": "Quitar clave",
+    "keySaved": "Clave guardada de forma segura.",
+    "keyHelp": "Se guarda en el llavero del sistema (Android: almacenamiento privado de la app).",
+    "keyNeeded": "Se necesita una clave.",
+    "model": "Modelo de texto",
+    "visionModel": "Modelo de visión",
+    "sttModel": "Modelo de voz",
+    "imageDetail": "Detalle de imagen",
+    "priceIn": "Precio entrada",
+    "priceOut": "Precio salida",
+    "jsonMode": "Forzar respuestas JSON",
+    "loadModels": "Cargar modelos",
+    "test": "Probar",
+    "testOk": "Funciona: {model} respondió en {ms} ms (“{reply}”)",
+    "removeTitle": "¿Quitar {name}?",
+    "removeBody": "Se eliminan la conexión y su clave guardada.",
+    "noProviders": "Aún no hay conexiones. Usa la detección automática o añade una.",
+    "manualTitle": "Añadir un servidor por dirección",
+    "manualHelp": "Host, puerto y protocolo de un servidor que la búsqueda no encontró. La comprobación usa la misma sonda que el descubrimiento automático y pide permiso si la dirección no está en este dispositivo.",
+    "preset": "Ajuste {name} ({port})",
+    "presetLoaded": "Ajuste {name} (puerto {port}) cargado",
+    "host": "Host",
+    "port": "Puerto",
+    "checkConnection": "Comprobar conexión",
+    "checkOk": "{name} respondió ({n} modelos) y se añadió.",
+    "alreadyAdded": "Este servidor ya está añadido.",
+    "manualInvalid": "Escribe un host y un puerto entre 1 y 65535.",
+    "manualPerm": "Esta dirección no está en este dispositivo. Comprobarla necesita acceso a la red y, si es de internet, también el permiso de IA remota.",
+    "kind": {
+      "openai": "Compatible con OpenAI",
+      "ollama": "Ollama",
+      "anthropic": "Anthropic",
+      "whispercpp": "whisper.cpp",
+      "comfyui": "ComfyUI (imagen/vídeo)",
+      "replicate": "Replicate",
+      "fal": "fal.ai",
+      "ondevice": "En este móvil (MediaPipe)"
+    },
+    "roles": "Roles",
+    "role": {
+      "localProvider": "IA local",
+      "remoteProvider": "IA remota",
+      "sttProvider": "Reconocimiento de voz",
+      "localProvider2": "Segunda IA local (Double-Power)"
+    },
+    "rolesHelp": "El modo de IA decide qué rol se usa: Local usa “IA local”, Remoto usa “IA remota” y Double-Power combina ambos.",
+    "efficiencyTitle": "Eficiencia de tokens",
+    "efficiency1": "Las imágenes se reducen antes de enviarlas; el detalle “bajo” cuesta una cantidad fija pequeña por imagen.",
+    "efficiency2": "Los vídeos se envían como UNA hoja de contactos con pocos fotogramas en lugar de muchas imágenes.",
+    "efficiency3": "Categorizar y planificar solo envía resúmenes de texto breves y recibe números de categoría en lugar de palabras.",
+    "efficiency4": "Muchos elementos se agrupan en una solicitud; las instrucciones son breves y las respuestas usan claves JSON compactas.",
+    "efficiency5": "Cada respuesta se guarda en caché por contenido: nunca se pregunta dos veces lo mismo.",
+    "efficiency6": "Un presupuesto de tokens por tarea evita costes descontrolados; ves estimaciones antes de empezar.",
+    "usage": "IA: {req} solicitudes · {tin} tokens de entrada · {tout} de salida · {cached} desde caché",
+    "estimate": "Estimación: {req} solicitudes · ~{tin} tokens de entrada · ~{tout} de salida · {cost}",
+    "free": "gratis (local)",
+    "budgetReached": "Presupuesto de tokens de esta tarea alcanzado: detenido.",
+    "profile": {
+      "title": "Perfil",
+      "extreme": "Extremadamente rápido",
+      "fast": "Rápido",
+      "balanced": "Equilibrado",
+      "thorough": "Exhaustivo",
+      "manual": "Manual",
+      "manualTitle": "Ajustes manuales",
+      "extremeDesc": "Mínimos tokens: imágenes de 256 px, 2 fotogramas por hoja, lotes grandes, sin lectura de texto ni monumentos. Para bibliotecas enormes o modelos lentos.",
+      "fastDesc": "Pocos tokens con buen reconocimiento: 384 px, 3 fotogramas por hoja, sin reconocimiento de texto.",
+      "balancedDesc": "Recomendado: 512 px, 4 fotogramas por hoja, reconocimiento de texto y monumentos activado.",
+      "thoroughDesc": "Máxima precisión: 1024 px, 9 fotogramas por hoja, lotes pequeños, 24 fotogramas por vídeo; bastantes más tokens y tiempo.",
+      "manualDesc": "Has ajustado valores individuales. Elige un nivel para volver a usar sus valores.",
+      "fastEnd": "Rápido",
+      "qualityEnd": "Calidad",
+      "advanced": "Avanzado: ajustar cada valor",
+      "custom": "Personalizado"
+    },
+    "rememberKeys": "Recordar las claves API en este navegador",
+    "rememberKeysHint": "Desactivado: las claves se guardan solo hasta cerrar esta pestaña. Activado: permanecen en el almacenamiento de este navegador, que otras páginas de este sitio podrían leer."
+  },
+  "perm": {
+    "title": "Permisos",
+    "intro": "AIOMM empieza con todo desactivado. Cada permiso permite exactamente lo descrito, y la app lo aplica en su núcleo, no solo en la interfaz.",
+    "requestTitle": "Se necesita un permiso",
+    "grant": "Permitir",
+    "denied": "Permiso no concedido.",
+    "network": {
+      "label": "Acceso a la red",
+      "help": "Interruptor principal para cualquier conexión fuera de este dispositivo (LAN o internet). La IA local en este dispositivo funciona sin él."
+    },
+    "remoteAi": {
+      "label": "Servicios de IA remotos",
+      "help": "Permite solicitudes a servicios de IA en internet (con tu propia clave)."
+    },
+    "lanDiscovery": {
+      "label": "Buscar IA en la red local",
+      "help": "Prueba dispositivos de tu red local /24 en puertos típicos de IA. No se envían datos, solo intentos de conexión."
+    },
+    "sendImages": {
+      "label": "Enviar imágenes reducidas",
+      "help": "Permite enviar vistas previas JPEG reducidas u hojas de contactos a IA no local. Sin él, solo se envía texto."
+    },
+    "sendAudio": {
+      "label": "Enviar audio para reconocimiento de voz",
+      "help": "Permite enviar la pista de audio de un vídeo (16 kHz mono) a un servicio de voz no local."
+    },
+    "sendFilenames": {
+      "label": "Enviar nombres de archivo",
+      "help": "Permite incluir nombres de archivos y carpetas como contexto en solicitudes remotas."
+    },
+    "sendGps": {
+      "label": "Enviar ubicaciones",
+      "help": "Permite enviar coordenadas GPS (redondeadas a ~100 m) para buscar lugares o como contexto para la IA."
+    },
+    "internetLookup": {
+      "label": "Consultas en internet",
+      "help": "Permite OpenStreetMap (lugares) y Wikipedia (personas y monumentos conocidos) para mejorar los resultados de la IA."
+    },
+    "modifyFiles": {
+      "label": "Modificar archivos",
+      "help": "Permite mover, renombrar, reparar y escribir archivos y metadatos."
+    },
+    "deleteFiles": {
+      "label": "Mover archivos a la papelera",
+      "help": "Permite mover archivos a la papelera (nunca borrado definitivo)."
+    },
+    "android": {
+      "title": "Acceso al almacenamiento en Android",
+      "text": "Para leer y organizar fotos y vídeos, AIOMM necesita acceso a medios; para mover o renombrar archivos de otras apps se necesita “Acceso a todos los archivos”.",
+      "media": "Permitir acceso a medios",
+      "allFiles": "Permitir acceso a todos los archivos",
+      "allFilesOn": "Acceso a todos los archivos: concedido",
+      "allFilesOff": "Acceso a todos los archivos: aún no concedido"
+    },
+    "storedTitle": "Qué guarda AIOMM",
+    "what": "Datos",
+    "whereKept": "Dónde",
+    "leaves": "¿Sale del dispositivo?",
+    "stored": {
+      "index": {
+        "what": "Índice de medios",
+        "detail": "Rutas, tamaños, fechas, huellas, descripciones de IA",
+        "where": "Base de datos SQLite local",
+        "leaves": "Nunca"
+      },
+      "faces": {
+        "what": "Descriptores faciales",
+        "detail": "128 números por cara, nombres que asignas",
+        "where": "Base de datos local",
+        "leaves": "Nunca"
+      },
+      "aiCache": {
+        "what": "Respuestas de IA",
+        "detail": "Respuestas en caché para evitar repeticiones",
+        "where": "Base de datos local",
+        "leaves": "Nunca"
+      },
+      "log": {
+        "what": "Registro de transferencias",
+        "detail": "Qué se envió a qué servicio de IA, anonimizado",
+        "where": "Base de datos local",
+        "leaves": "Nunca"
+      },
+      "settings": {
+        "what": "Ajustes",
+        "detail": "Tus preferencias y conexiones",
+        "where": "settings.json",
+        "leaves": "Nunca"
+      },
+      "keys": {
+        "what": "Claves API",
+        "detail": "Claves de tus propias suscripciones de IA",
+        "where": "Llavero del sistema / almacenamiento privado",
+        "leaves": "Solo al proveedor correspondiente"
+      },
+      "journal": {
+        "what": "Diario de cambios",
+        "detail": "Operaciones de archivo para deshacer",
+        "where": "Base de datos local",
+        "leaves": "Nunca"
+      }
+    },
+    "needed": "Permisos que necesita esta acción: actívalos aquí mismo:",
+    "allGranted": "Todos los permisos necesarios están concedidos"
+  },
+  "log": {
+    "intro": "Cada solicitud a un servicio de IA o de consulta aparece aquí con una copia anonimizada de lo enviado (textos acortados, imágenes descritas solo por su tamaño).",
+    "requests": "solicitudes",
+    "remote": "a internet",
+    "sent": "enviados",
+    "tokens": "tokens",
+    "failed": "fallida",
+    "images": "imágenes",
+    "empty": "Aún no se ha enviado nada."
+  },
+  "tour": {
+    "title": "Visita guiada",
+    "start": "Explicar esta página",
+    "step": "Paso {n} de {total}",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "skip": "Omitir",
+    "done": "Entendido",
+    "home": {
+      "mode": {
+        "title": "Elige tu modo de IA",
+        "text": "Local lo mantiene todo en tus dispositivos, Remoto usa un modelo en la nube con tu clave y Double-Power combina ambos. Puedes cambiarlo cuando quieras."
+      },
+      "tiles": {
+        "title": "Todas las herramientas",
+        "text": "Cada tarjeta abre una herramienta. Cada una explica cómo funciona y tiene sus propios ajustes."
+      },
+      "library-stats": {
+        "title": "Tu biblioteca",
+        "text": "AIOMM indexa los medios localmente. Los nuevos escaneos son incrementales y rápidos."
+      },
+      "nav": {
+        "title": "Navegación",
+        "text": "Cambia aquí entre inicio, biblioteca, personas, conexiones de IA y ajustes."
+      },
+      "studio": {
+        "title": "Estudio IA",
+        "text": "Recorta, escala, edita con palabras, anima en vídeos y encuentra portadas, en local o con la IA que elijas."
+      }
+    },
+    "duplicates": {
+      "tool-settings": {
+        "title": "Ajusta la detección",
+        "text": "Umbrales, tolerancias y reglas de conservación se ajustan aquí. Cada opción explica su funcionamiento técnico."
+      },
+      "sources": {
+        "title": "Elige qué comprobar",
+        "text": "Añade tantas carpetas o archivos como quieras. Tu selección se comparte entre herramientas."
+      },
+      "dataflow": {
+        "title": "Uso transparente de la IA",
+        "text": "Muestra exactamente qué datos van a qué IA, solo si activaste la comprobación con IA."
+      },
+      "run": {
+        "title": "Iniciar la búsqueda",
+        "text": "La indexación es incremental; los archivos sin cambios se omiten la próxima vez."
+      },
+      "results": {
+        "title": "Revisa los resultados",
+        "text": "El archivo sugerido para conservar está marcado. Haz clic en una miniatura para conservar esa. Todo se puede deshacer."
+      }
+    },
+    "sort": {
+      "tool-settings": {
+        "title": "Tus reglas de orden",
+        "text": "Elige categorías automáticas o propias, su número (granularidad) y la plantilla de carpetas."
+      },
+      "sources": {
+        "title": "Elige medios",
+        "text": "Fotos y vídeos pueden ordenarse juntos."
+      },
+      "dataflow": {
+        "title": "Flujo de datos",
+        "text": "En modo Double-Power el modelo local describe las imágenes; el remoto solo recibe texto."
+      },
+      "categories": {
+        "title": "Categorías",
+        "text": "Deja que la IA proponga categorías, edítalas y luego asígnalas."
+      },
+      "run": {
+        "title": "Paso a paso",
+        "text": "Indexar, describir, categorizar, previsualizar y aplicar: cada paso es visible y reversible."
+      }
+    },
+    "persons": {
+      "tool-settings": {
+        "title": "Ajustes de reconocimiento",
+        "text": "Detector, sensibilidad y lo estricto que es el agrupamiento de caras."
+      },
+      "sources": {
+        "title": "Elige medios",
+        "text": "Fotos y vídeos se analizan en este dispositivo."
+      },
+      "dataflow": {
+        "title": "Nombres por voz",
+        "text": "Solo se usa si el reconocimiento de nombres por audio está activado."
+      },
+      "run": {
+        "title": "Iniciar",
+        "text": "Las caras se detectan, describen y agrupan en personas."
+      },
+      "people": {
+        "title": "Nombrar personas",
+        "text": "Escribe un nombre; selecciona varias tarjetas para fusionarlas."
+      }
+    },
+    "intro": {
+      "legal": {
+        "title": "Ten en cuenta",
+        "text": "Corta solo vídeos sobre los que tengas derechos."
+      },
+      "tool-settings": {
+        "title": "Detección",
+        "text": "El modo serie compara varios vídeos; el modo individual busca un fundido a negro."
+      },
+      "sources": {
+        "title": "Vídeos",
+        "text": "Elige episodios de la misma serie o canal."
+      },
+      "run": {
+        "title": "Detectar",
+        "text": "Revisa y ajusta los tiempos de intro antes de cortar."
+      }
+    },
+    "montage": {
+      "prompt": {
+        "title": "Describe tu vídeo",
+        "text": "Ambiente, tema, duración: con tus propias palabras."
+      },
+      "tool-settings": {
+        "title": "Formato",
+        "text": "Duración, resolución, transiciones y sonido."
+      },
+      "sources": {
+        "title": "Material",
+        "text": "AIOMM elige de aquí las fotos y clips adecuados."
+      },
+      "dataflow": {
+        "title": "Flujo de datos",
+        "text": "Solo se envían tu deseo y descripciones breves, sin imágenes."
+      },
+      "run": {
+        "title": "Planificar",
+        "text": "Revisa y reordena el plan y luego renderiza."
+      }
+    },
+    "maintenance": {
+      "tool-settings": {
+        "title": "Comprobaciones",
+        "text": "Elige qué comprobaciones se ejecutan y si se sustituyen los originales."
+      },
+      "sources": {
+        "title": "Archivos",
+        "text": "Elige las carpetas a comprobar."
+      },
+      "run": {
+        "title": "Comprobar",
+        "text": "Los problemas se agrupan; elige una reparación por archivo."
+      }
+    },
+    "quality": {
+      "tool-settings": {
+        "title": "Umbrales",
+        "text": "Define qué se considera borroso, oscuro o demasiado pequeño."
+      },
+      "sources": {
+        "title": "Fotos",
+        "text": "Elige carpetas."
+      },
+      "run": {
+        "title": "Buscar",
+        "text": "Selecciona fotos para quitar; nada ocurre sin confirmación."
+      }
+    },
+    "rename": {
+      "tool-settings": {
+        "title": "Patrón",
+        "text": "Construye el nombre con marcadores."
+      },
+      "sources": {
+        "title": "Archivos",
+        "text": "Elige qué renombrar."
+      },
+      "run": {
+        "title": "Vista previa",
+        "text": "Revisa los nuevos nombres antes de aplicarlos."
+      }
+    },
+    "privacy": {
+      "tool-settings": {
+        "title": "Limpieza",
+        "text": "Quitar solo GPS o todos los metadatos, en copia o en el propio archivo."
+      },
+      "sources": {
+        "title": "Fotos",
+        "text": "Elige las fotos a inspeccionar."
+      },
+      "run": {
+        "title": "Inspeccionar",
+        "text": "Los archivos con ubicación aparecen primero."
+      }
+    },
+    "storage": {
+      "sources": {
+        "title": "Carpetas",
+        "text": "Elige qué analizar."
+      },
+      "run": {
+        "title": "Analizar",
+        "text": "Totales por tipo, año y formato."
+      }
+    },
+    "library": {
+      "search": {
+        "title": "Buscar",
+        "text": "Busca en descripciones, etiquetas, texto reconocido y lugares."
+      },
+      "filters": {
+        "title": "Filtros",
+        "text": "Filtra por tipo, categoría o persona."
+      }
+    },
+    "settings": {
+      "mode": {
+        "title": "Modo de IA",
+        "text": "También disponible aquí de forma destacada."
+      },
+      "sections": {
+        "title": "Secciones",
+        "text": "Valores globales para todas las herramientas. Cada herramienta puede sobrescribirlos."
+      }
+    },
+    "ai": {
+      "mode": {
+        "title": "Modo",
+        "text": "Local, Remoto o Double-Power."
+      },
+      "discover": {
+        "title": "Detección automática",
+        "text": "Encuentra servidores de IA en este dispositivo y, si lo permites, en tu red."
+      },
+      "providers": {
+        "title": "Conexiones",
+        "text": "Cualquier modelo: servidores locales, proveedores en la nube o cualquier endpoint compatible con OpenAI."
+      },
+      "roles": {
+        "title": "Roles",
+        "text": "Qué conexión actúa como IA local, remota y de voz."
+      },
+      "efficiency": {
+        "title": "Eficiencia de tokens",
+        "text": "Cómo AIOMM mantiene bajos los costes de IA y los ajustes para controlarlo."
+      },
+      "advisor": {
+        "title": "Modelos recomendados",
+        "text": "Según tu memoria: qué modelo local funciona bien, con instalación en un clic vía Ollama o el comando de inicio para MLX."
+      }
+    },
+    "permissions": {
+      "permissions": {
+        "title": "Permisos granulares",
+        "text": "Cada interruptor permite exactamente un tipo de acceso."
+      }
+    },
+    "transfers": {
+      "log": {
+        "title": "Registro de transferencias",
+        "text": "Abre una entrada para ver los datos enviados anonimizados."
+      }
+    },
+    "bgremove": {
+      "tool-settings": {
+        "title": "Sencillo, avanzado, personalizado",
+        "text": "Sencillo: elige un nivel de calidad. Avanzado: todos los valores. Personalizado: modelo propio, flujo de ComfyUI y parámetros en bruto."
+      },
+      "sources": {
+        "title": "Elegir fotos",
+        "text": "Carpetas o archivos sueltos: los originales nunca se modifican."
+      },
+      "run": {
+        "title": "Iniciar",
+        "text": "Ves en directo la imagen actual y los resultados intermedios. Lo terminado queda guardado aunque canceles."
+      }
+    },
+    "upscale": {
+      "tool-settings": {
+        "title": "Sencillo, avanzado, personalizado",
+        "text": "Sencillo: elige un nivel de calidad. Avanzado: todos los valores. Personalizado: modelo propio, flujo de ComfyUI y parámetros en bruto."
+      },
+      "sources": {
+        "title": "Elegir fotos",
+        "text": "Carpetas o archivos sueltos: los originales nunca se modifican."
+      },
+      "run": {
+        "title": "Iniciar",
+        "text": "Ves en directo la imagen actual y los resultados intermedios. Lo terminado queda guardado aunque canceles."
+      }
+    },
+    "img2video": {
+      "tool-settings": {
+        "title": "Sencillo, avanzado, personalizado",
+        "text": "Sencillo: elige un nivel de calidad. Avanzado: todos los valores. Personalizado: modelo propio, flujo de ComfyUI y parámetros en bruto."
+      },
+      "sources": {
+        "title": "Elegir fotos",
+        "text": "Carpetas o archivos sueltos: los originales nunca se modifican."
+      },
+      "run": {
+        "title": "Iniciar",
+        "text": "Ves en directo la imagen actual y los resultados intermedios. Lo terminado queda guardado aunque canceles."
+      }
+    },
+    "editor": {
+      "tool-settings": {
+        "title": "Sencillo, avanzado, personalizado",
+        "text": "Sencillo: elige un nivel de calidad. Avanzado: todos los valores. Personalizado: modelo propio, flujo de ComfyUI y parámetros en bruto."
+      },
+      "sources": {
+        "title": "Elegir fotos",
+        "text": "Carpetas o archivos sueltos: los originales nunca se modifican."
+      }
+    },
+    "cover": {
+      "tool-settings": {
+        "title": "Sencillo, avanzado, personalizado",
+        "text": "Sencillo: elige un nivel de calidad. Avanzado: todos los valores. Personalizado: modelo propio, flujo de ComfyUI y parámetros en bruto."
+      },
+      "sources": {
+        "title": "Elegir vídeos",
+        "text": "Carpetas o vídeos sueltos: los originales nunca se modifican."
+      },
+      "run": {
+        "title": "Buscar portadas",
+        "text": "Se valoran los candidatos; puedes elegir otro fotograma antes de guardar."
+      }
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Bienvenido a All-in-One Media Manager",
+      "text": "Tu asistente de código abierto para fotos y vídeos: encuentra duplicados, ordena, reconoce personas, corta y repara.",
+      "privacy": "Privado por defecto",
+      "privacyText": "Todo está desactivado hasta que lo permitas. Nada se sube a escondidas.",
+      "local": "IA local primero",
+      "localText": "Funciona con Ollama, LM Studio, MLX, llama.cpp o tus propias claves en la nube.",
+      "open": "Código abierto",
+      "openText": "GPL-3.0-or-later: libre para usar, revisar y mejorar."
+    },
+    "language": {
+      "title": "Elige tu idioma"
+    },
+    "look": {
+      "title": "Hazlo tuyo",
+      "text": "Material You adapta todos los colores a un color base o al color de acento de tu sistema."
+    },
+    "ai": {
+      "title": "¿Cómo debe trabajar la IA?",
+      "text": "Elige un modo y deja que AIOMM busque servidores de IA en este dispositivo."
+    },
+    "permissions": {
+      "title": "¿Qué puede hacer AIOMM?",
+      "text": "Concede solo lo que necesites. Se te preguntará cuando una herramienta necesite más."
+    },
+    "ready": {
+      "title": "¡Todo listo!",
+      "text": "Cada página tiene un botón “?” que la explica paso a paso."
+    },
+    "start": "Empezar"
+  },
+  "legal": {
+    "osmAttribution": "Nombres de lugares: © colaboradores de OpenStreetMap (ODbL).",
+    "faceApiAttribution": "Reconocimiento facial: @vladmandic/face-api (MIT), TensorFlow.js (Apache-2.0).",
+    "imprint": {
+      "title": "Aviso legal",
+      "placeholderNote": "Las versiones oficiales de AIOMM las publica juliandigitalproducts. Quien publique o distribuya una versión propia debe sustituir esta referencia por su propio aviso legal.",
+      "body": "Aviso legal del editor de las versiones oficiales:\nhttps://juliandigitalproducts.de/impressum\n\nAIOMM se ofrece de forma gratuita bajo la GNU General Public License v3.0 o posterior (GPL-3.0-or-later), sin garantía."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "summary": {
+        "h": "En resumen",
+        "p": "AIOMM funciona localmente. No hay cuentas, analítica, publicidad ni telemetría. Los datos solo salen de tu dispositivo si activas expresamente un permiso y usas una función que lo necesita."
+      },
+      "controller": {
+        "h": "Responsable",
+        "p": "Para la app en sí no existe un responsable que recoja datos, porque los desarrolladores no reciben ninguno. Si conectas servicios de IA o de consulta de terceros, sus operadores son responsables del tratamiento de los datos que les envías."
+      },
+      "local": {
+        "h": "Procesamiento local",
+        "p": "La indexación, las huellas, la detección de duplicados, el reconocimiento facial, las comprobaciones y reparaciones se ejecutan en tu dispositivo. Los resultados se guardan en una base de datos local en la carpeta de datos de la app."
+      },
+      "ai": {
+        "h": "Servicios de IA",
+        "p": "Con IA local, las solicitudes van a un servidor en tu dispositivo o red. Con IA remota o Double-Power pueden enviarse imágenes reducidas, hojas de contactos, textos breves o audio al proveedor que configuraste, con tu propia clave API y solo si el permiso correspondiente está activo. Cada envío figura en el registro de transferencias."
+      },
+      "internet": {
+        "h": "Consultas en internet",
+        "p": "Si se activan, se envían coordenadas redondeadas a OpenStreetMap Nominatim (OpenStreetMap Foundation, Reino Unido) y términos de búsqueda a Wikipedia (Wikimedia Foundation, EE. UU.). Se aplican sus políticas de privacidad."
+      },
+      "permissions": {
+        "h": "Permisos",
+        "p": "Todos los permisos están desactivados por defecto y pueden cambiarse en cualquier momento en “Permisos y datos”. La app los aplica en su núcleo."
+      },
+      "storage": {
+        "h": "Almacenamiento y eliminación",
+        "p": "Los datos locales permanecen hasta que los eliminas (Ajustes → Datos locales). Las claves API se guardan en el llavero del sistema. Al desinstalar la app se elimina su carpeta de datos."
+      },
+      "rights": {
+        "h": "Tus derechos",
+        "p": "Como ningún dato llega a los desarrolladores, las solicitudes de acceso o supresión afectan solo a los servicios de terceros que elegiste; contacta con ellos directamente. Localmente puedes ver, exportar y eliminar todo tú mismo."
+      },
+      "changes": {
+        "h": "Cambios",
+        "p": "Esta política describe la versión 1.0.0. Los cambios se documentan en el registro de cambios del proyecto."
+      }
+    },
+    "licenses": {
+      "title": "Licencias de código abierto",
+      "intro": "AIOMM tiene licencia GPL-3.0-or-later (condiciones adicionales según la sección 7: ver más abajo). Las versiones hasta la v1.0.3 inclusive tenían licencia MIT. Se basa en estos componentes, a cuyos autores damos las gracias:",
+      "component": "Componente",
+      "license": "Licencia",
+      "copyright": "Autoría"
+    },
+    "u2netAttribution": "Recorte en el dispositivo: U²-Net (Apache-2.0, © Xuebin Qin et al.) con ONNX Runtime Web (MIT, © Microsoft).",
+    "esrganAttribution": "Escalado en el dispositivo: Real-ESRGAN general-x4v3 (BSD-3-Clause, © Xintao Wang et al.) con ONNX Runtime Web (MIT, © Microsoft)."
+  },
+  "about": {
+    "tagline": "Organizador de medios de código abierto y centrado en la privacidad, con IA local y remota."
+  },
+  "opt": {
+    "2": "×2",
+    "3": "×3",
+    "4": "×4",
+    "auto": "Automático",
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "pt": "Português",
+    "zh": "中文",
+    "ar": "العربية",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "tonalSpot": "Tonal spot (predeterminado)",
+    "vibrant": "Vibrante",
+    "expressive": "Expresivo",
+    "neutral": "Neutro",
+    "fidelity": "Fiel",
+    "monochrome": "Monocromo",
+    "ffmpeg": "ffmpeg",
+    "webview": "Vista web del sistema",
+    "local": "Local",
+    "remote": "Remoto",
+    "cascade": "Cascada (local y luego remoto)",
+    "os": "Papelera del sistema",
+    "app": "Carpeta papelera de AIOMM",
+    "phash": "pHash (DCT, 64 bits)",
+    "phash16": "pHash (DCT, 256 bits)",
+    "dhash": "dHash (gradiente)",
+    "ahash": "aHash (media)",
+    "combined": "pHash + dHash",
+    "best": "Mejor coincidencia (tolera recortes)",
+    "aligned": "Posiciones alineadas",
+    "preferred": "En carpeta preferida",
+    "resolution": "Mayor resolución",
+    "size": "Archivo más grande",
+    "smallest": "Archivo más pequeño",
+    "bitrate": "Mayor tasa de bits",
+    "sharpness": "Más nítido",
+    "metadata": "Más metadatos",
+    "oldest": "Más antiguo",
+    "newest": "Más reciente",
+    "shortpath": "Ruta más corta",
+    "custom": "Propias",
+    "none": "Ninguna",
+    "copy": "Copiar",
+    "move": "Mover",
+    "ssd": "SSD MobileNet (preciso)",
+    "tiny": "Detector Tiny (rápido)",
+    "series": "Serie (comparar vídeos)",
+    "single": "Vídeo individual (fundido a negro)",
+    "reencode": "Recodificar (exacto al fotograma)",
+    "1920x1080": "1080p horizontal",
+    "1280x720": "720p horizontal",
+    "1080x1920": "Vertical 9:16",
+    "1080x1080": "Cuadrado 1:1",
+    "1440x1080": "4:3",
+    "3840x2160": "4K",
+    "original": "Sonido original",
+    "music": "Archivo de música",
+    "date": "Por fecha",
+    "name": "Por nombre",
+    "low": "Bajo (más barato)",
+    "high": "Alto",
+    "customModel": "Modelo propio (carpeta)",
+    "onnx": "En el dispositivo (U²-Net)",
+    "comfyui": "ComfyUI",
+    "replicate": "Replicate",
+    "fal": "fal.ai",
+    "openai": "OpenAI Images",
+    "esrgan": "En el dispositivo (Real-ESRGAN)",
+    "classic": "Clásico (instantáneo)",
+    "kenburns": "Movimiento de cámara (local)",
+    "tta": "Doble comprobación (espejo)",
+    "transparent": "Transparente",
+    "color": "Color",
+    "blur": "Original desenfocado",
+    "png": "PNG",
+    "webp": "WebP",
+    "jpg": "JPG",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "panLeft": "Panorámica a la izquierda",
+    "panRight": "Panorámica a la derecha",
+    "panUp": "Panorámica arriba",
+    "panDown": "Panorámica abajo",
+    "source": "Como la foto",
+    "linear": "Lineal",
+    "ease": "Suave (ease-in-out)",
+    "sharpen": "Enfocar",
+    "ai": "IA",
+    "1024x1024": "1024 × 1024",
+    "1536x1024": "1536 × 1024 (horizontal)",
+    "1024x1536": "1024 × 1536 (vertical)",
+    "local2": "Segunda IA local",
+    "both": "Ambas IA locales (repartir trabajo)"
+  },
+  "set": {
+    "general_language": {
+      "label": "Idioma",
+      "help": "Idioma de la interfaz. “Automático” sigue al sistema operativo. El árabe cambia el diseño a derecha-izquierda."
+    },
+    "general_theme": {
+      "label": "Tema",
+      "help": "Claro, oscuro o según el sistema. Los roles de color se recalculan para el brillo elegido."
+    },
+    "general_seed": {
+      "label": "Color base",
+      "help": "Material You deriva todas las paletas tonales (primaria, secundaria, terciaria, neutra) de este color usando el espacio de color HCT."
+    },
+    "general_schemeVariant": {
+      "label": "Estilo del esquema",
+      "help": "Elige el algoritmo de color dinámico de Material: cuánto se usan el tono y la saturación del color base en cada rol."
+    },
+    "general_contrast": {
+      "label": "Contraste",
+      "help": "Desplaza los tonos de todos los roles: −1 = reducido, 0 = estándar, 1 = alto contraste (mejor legibilidad)."
+    },
+    "general_useSystemAccent": {
+      "label": "Usar color de acento del sistema",
+      "help": "Lee el color de acento del sistema (CSS AccentColor) y lo usa como base, similar al color dinámico de Android basado en el fondo."
+    },
+    "general_reduceMotion": {
+      "label": "Reducir movimiento",
+      "help": "Desactiva transiciones y animaciones."
+    },
+    "general_explanations": {
+      "label": "Mostrar explicaciones",
+      "help": "Muestra estas explicaciones técnicas bajo cada ajuste."
+    },
+    "scan_recursive": {
+      "label": "Incluir subcarpetas",
+      "help": "Recorre el árbol de directorios de forma recursiva. No = solo archivos directamente en las carpetas elegidas."
+    },
+    "scan_includeHidden": {
+      "label": "Incluir archivos ocultos",
+      "help": "También analiza archivos y carpetas cuyo nombre empieza por punto."
+    },
+    "scan_followSymlinks": {
+      "label": "Seguir enlaces simbólicos",
+      "help": "Sigue enlaces a otras carpetas. Puede visitar archivos dos veces o formar bucles; los bucles se detectan."
+    },
+    "scan_minSizeKb": {
+      "label": "Tamaño mínimo",
+      "help": "Ignora archivos menores, p. ej. miniaturas o iconos. 0 = sin límite."
+    },
+    "scan_maxSizeMb": {
+      "label": "Tamaño máximo",
+      "help": "Ignora archivos mayores. 0 = sin límite."
+    },
+    "scan_exclude": {
+      "label": "Exclusiones",
+      "help": "Se omiten las rutas que contengan alguno de estos textos (sin distinguir mayúsculas), p. ej. carpetas de miniaturas de NAS como @eaDir."
+    },
+    "scan_threads": {
+      "label": "Hilos en paralelo",
+      "help": "Número de hilos de CPU para decodificar y calcular hashes. 0 = uno por núcleo."
+    },
+    "video_decoder": {
+      "label": "Decodificador de vídeo",
+      "help": "ffmpeg decodifica casi todos los formatos y es el más rápido. La vista web del sistema usa los decodificadores del SO (H.264/HEVC/VP9 según la plataforma). “Automático” prefiere ffmpeg si está instalado."
+    },
+    "video_ffmpegPath": {
+      "label": "Ruta de ffmpeg",
+      "help": "Carpeta o archivo de una instalación de ffmpeg. Vacío = buscar en PATH y ubicaciones habituales."
+    },
+    "video_frames": {
+      "label": "Fotogramas por vídeo",
+      "help": "Número de fotogramas equidistantes cuyos hashes perceptuales forman la huella del vídeo. Más = más preciso, más lento."
+    },
+    "video_skipStart": {
+      "label": "Saltar inicio",
+      "help": "Porcentaje de la duración que se omite al inicio para que intros y fotogramas negros no dominen la huella."
+    },
+    "video_skipEnd": {
+      "label": "Saltar final",
+      "help": "Porcentaje de la duración que se omite al final (créditos, pantallas finales)."
+    },
+    "ai_imageMaxSide": {
+      "label": "Tamaño de imagen para IA",
+      "help": "Lado mayor en píxeles de las imágenes enviadas a la IA. El coste y el tiempo crecen con los píxeles; 384–768 px bastan para categorizar."
+    },
+    "ai_jpegQuality": {
+      "label": "Calidad JPEG para IA",
+      "help": "Compresión de las imágenes para IA. Menor = menos bytes; los modelos apenas notan diferencia entre 60 y 75."
+    },
+    "ai_sheetFrames": {
+      "label": "Fotogramas por hoja de contactos",
+      "help": "Un vídeo se envía como una imagen en cuadrícula con este número de fotogramas. Una imagen en lugar de varias ahorra tokens."
+    },
+    "ai_batchSize": {
+      "label": "Tamaño de lote",
+      "help": "Cuántos elementos se categorizan en una solicitud de texto. Los lotes grandes comparten los tokens de instrucción; los muy grandes pueden reducir la precisión."
+    },
+    "ai_cache": {
+      "label": "Guardar respuestas de IA",
+      "help": "Guarda cada respuesta bajo un hash de modelo + instrucción + imagen. Las solicitudes idénticas se responden localmente sin coste."
+    },
+    "ai_maxTokensPerJob": {
+      "label": "Presupuesto de tokens por tarea",
+      "help": "La tarea se detiene cuando los tokens de entrada + salida superan este valor. 0 = ilimitado."
+    },
+    "ai_language": {
+      "label": "Idioma de los resultados de IA",
+      "help": "Idioma de descripciones, etiquetas y categorías. “Automático” usa el idioma de la interfaz."
+    },
+    "ai_double_vision": {
+      "label": "Análisis de imagen por",
+      "help": "Qué lado mira los píxeles en modo Double-Power. Local es gratuito y privado."
+    },
+    "ai_double_reason": {
+      "label": "Razonamiento por",
+      "help": "Qué lado hace el razonamiento de texto (categorías, planificación, nombres). Los modelos remotos suelen hacerlo mejor y solo reciben texto."
+    },
+    "ai_double_verify": {
+      "label": "Comprobación de duplicados por",
+      "help": "Cascada pregunta primero al modelo local y solo al remoto si el local no está seguro."
+    },
+    "ai_double_escalateBelow": {
+      "label": "Umbral de escalado",
+      "help": "Los resultados locales con una confianza declarada inferior a este valor pasan al modelo remoto."
+    },
+    "ai_double_escalateImages": {
+      "label": "Permitir escalado con imagen",
+      "help": "Si está activo, las descripciones dudosas se repiten en el modelo remoto con la imagen. Desactivado = el remoto nunca ve píxeles."
+    },
+    "trash_mode": {
+      "label": "Papelera",
+      "help": "Papelera del sistema (recuperable desde el SO) o carpeta papelera propia de AIOMM (usada en móviles; recuperable con deshacer)."
+    },
+    "duplicates_images": {
+      "label": "Comprobar fotos",
+      "help": "Incluye imágenes (JPEG, PNG, WebP, HEIC…)."
+    },
+    "duplicates_videos": {
+      "label": "Comprobar vídeos",
+      "help": "Incluye vídeos (MP4, MOV, MKV…)."
+    },
+    "duplicates_exactOnly": {
+      "label": "Solo idénticos byte a byte",
+      "help": "Solo archivos con el mismo tamaño y el mismo hash BLAKE3 del contenido completo. Sin comparación perceptual."
+    },
+    "duplicates_algorithm": {
+      "label": "Algoritmo de hash",
+      "help": "pHash: DCT de una imagen de luminancia de 32×32, bajas frecuencias frente a la mediana; robusto frente a compresión y escalado. dHash: gradientes de brillo; rápido, sensible a recortes. aHash: compara con la media; el más rápido y menos robusto."
+    },
+    "duplicates_imageMaxDistance": {
+      "label": "Diferencia máx. (fotos)",
+      "help": "Distancia de Hamming = número de bits distintos de 64. 0 = estructura idéntica; 4–8 = copias recomprimidas o redimensionadas; más de 12 = riesgo de falsos positivos."
+    },
+    "duplicates_rotationInvariant": {
+      "label": "Detectar copias giradas/espejadas",
+      "help": "Compara el hash con las 8 rotaciones y reflejos. Algo más lento."
+    },
+    "duplicates_aspectTolerance": {
+      "label": "Tolerancia de proporción",
+      "help": "Diferencia relativa máxima de ancho/alto. Evita emparejar un recorte con la foto completa."
+    },
+    "duplicates_colorTolerance": {
+      "label": "Tolerancia de color",
+      "help": "Distancia euclídea máx. de los colores RGB medios (0–441). Separa p. ej. una foto en color de su versión en blanco y negro. 0 = ignorar color."
+    },
+    "duplicates_sizeTolerancePct": {
+      "label": "Tolerancia de tamaño (fotos)",
+      "help": "Solo empareja archivos cuyo tamaño difiere como máximo este porcentaje. 0 = ignorar tamaño."
+    },
+    "duplicates_videoMaxDistance": {
+      "label": "Diferencia máx. por fotograma (vídeos)",
+      "help": "Distancia de Hamming por fotograma comparado (de 64). Recodificar con otra tasa de bits suele dar 2–8."
+    },
+    "duplicates_videoMinMatch": {
+      "label": "Fotogramas coincidentes",
+      "help": "Proporción de fotogramas que deben estar dentro de la diferencia máx. El 70 % tolera algunos fotogramas cambiados (marca de agua, corte)."
+    },
+    "duplicates_durationToleranceS": {
+      "label": "Tolerancia de duración (segundos)",
+      "help": "Los vídeos cuya duración difiere más que esto (y más que la tolerancia porcentual) nunca se comparan."
+    },
+    "duplicates_durationTolerancePct": {
+      "label": "Tolerancia de duración (porcentaje)",
+      "help": "Tolerancia relativa de duración; se aplica la mayor de ambas."
+    },
+    "duplicates_videoSizeTolerancePct": {
+      "label": "Tolerancia de tamaño (vídeos)",
+      "help": "P. ej. 5 % acepta una copia un 5 % mayor por una tasa de bits más alta. 0 = ignorar el tamaño por completo (recomendado)."
+    },
+    "duplicates_alignment": {
+      "label": "Comparación de fotogramas",
+      "help": "Mejor coincidencia compara cada fotograma con todos los del otro vídeo: tolera inicios recortados. Alineada compara 1 con 1, 2 con 2…: más estricta y rápida."
+    },
+    "duplicates_ignoreFlatFrames": {
+      "label": "Ignorar fotogramas uniformes",
+      "help": "Los fotogramas negros, blancos o de un solo color se parecen todos y causarían falsas coincidencias; se descartan."
+    },
+    "duplicates_flatThreshold": {
+      "label": "Umbral de uniformidad",
+      "help": "Los fotogramas cuya desviación estándar de luminancia es menor que este valor se consideran uniformes."
+    },
+    "duplicates_aiVerify": {
+      "label": "Comprobación IA de casos límite",
+      "help": "Los pares justo por encima del umbral se muestran a un modelo de visión como una imagen lado a lado. Decide “igual / distinto”."
+    },
+    "duplicates_aiBand": {
+      "label": "Ancho de banda IA",
+      "help": "Cuántos bits por encima del umbral siguen contando como caso límite y se envían a la IA."
+    },
+    "duplicates_keepRules": {
+      "label": "Qué archivo conservar",
+      "help": "Reglas aplicadas en orden; decide la primera que difiere. P. ej. mayor resolución, luego archivo más grande, luego el más antiguo."
+    },
+    "duplicates_preferredFolders": {
+      "label": "Carpetas preferidas",
+      "help": "Los archivos de estas carpetas se conservan primero si la regla “En carpeta preferida” está activa."
+    },
+    "duplicates_frames": {
+      "label": "Fotogramas por vídeo",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "duplicates_skipStart": {
+      "label": "Saltar inicio",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "duplicates_skipEnd": {
+      "label": "Saltar final",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "duplicates_recursive": {
+      "label": "Incluir subcarpetas",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "sort_useAi": {
+      "label": "Usar IA",
+      "help": "No = ordenar solo por marcadores de metadatos como {year}, {camera} o {place}."
+    },
+    "sort_categoriesMode": {
+      "label": "Categorías",
+      "help": "Automático: la IA propone categorías a partir de tus medios. Propias: tu lista. Ninguna: solo cuenta la plantilla de carpetas."
+    },
+    "sort_categoryCount": {
+      "label": "Granularidad",
+      "help": "Número de categorías que debe proponer la IA: 5 es general, 40+ es muy fino."
+    },
+    "sort_customCategories": {
+      "label": "Categorías propias",
+      "help": "La IA asigna cada archivo a exactamente una de ellas."
+    },
+    "sort_hint": {
+      "label": "Deseo para las categorías",
+      "help": "Indicación opcional para la propuesta, p. ej. “por ocasiones” o “mascotas aparte”."
+    },
+    "sort_allowOther": {
+      "label": "Permitir “sin ordenar”",
+      "help": "Los elementos que no encajan en ninguna categoría van a la carpeta de reserva en lugar de forzarse."
+    },
+    "sort_template": {
+      "label": "Plantilla de carpetas",
+      "help": "Estructura bajo el destino, separada por /. Marcadores: {category} {year} {month} {day} {place} {country} {camera} {person} {kind} {orientation}."
+    },
+    "sort_keepName": {
+      "label": "Conservar nombres",
+      "help": "No = los archivos se renombran como fecha_hora_nombre."
+    },
+    "sort_mode": {
+      "label": "Copiar o mover",
+      "help": "Copiar deja los originales; mover reorganiza en el sitio. Ambos se registran y pueden deshacerse."
+    },
+    "sort_unknown": {
+      "label": "Nombre de reserva",
+      "help": "Se usa cuando un marcador no tiene valor (p. ej. lugar desconocido)."
+    },
+    "sort_ocr": {
+      "label": "Leer texto en imágenes",
+      "help": "El modelo de visión también devuelve texto claramente legible (carteles, documentos), que luego se puede buscar."
+    },
+    "sort_landmarks": {
+      "label": "Reconocer monumentos",
+      "help": "Pide al modelo lugares conocidos. Con consultas en internet el nombre puede verificarse."
+    },
+    "sort_maxTags": {
+      "label": "Máx. etiquetas",
+      "help": "Número de palabras clave por archivo. Menos = menos tokens de salida."
+    },
+    "sort_includeFilename": {
+      "label": "Usar nombres como contexto",
+      "help": "Los nombres de archivo suelen dar pistas (“Boda_Ana”). En remoto solo se envían con permiso."
+    },
+    "sort_geocode": {
+      "label": "Buscar lugares en línea",
+      "help": "Convierte coordenadas GPS en nombres de lugares con OpenStreetMap (requiere los permisos de consultas en internet y ubicaciones)."
+    },
+    "sort_imageMaxSide": {
+      "label": "Tamaño de imagen para IA",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "sort_sheetFrames": {
+      "label": "Fotogramas por hoja de contactos",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "sort_batchSize": {
+      "label": "Tamaño de lote",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "sort_recursive": {
+      "label": "Incluir subcarpetas",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "persons_detector": {
+      "label": "Detector de caras",
+      "help": "SSD MobileNet v1 encuentra caras pequeñas e inclinadas con más fiabilidad; Tiny Face Detector es varias veces más rápido. “Modelo propio” carga pesos compatibles con face-api desde una carpeta elegida."
+    },
+    "persons_minScore": {
+      "label": "Confianza de detección",
+      "help": "Puntuación mínima del detector (0–1). Más alta = menos caras falsas, pero se pierden más."
+    },
+    "persons_inputSize": {
+      "label": "Tamaño de entrada del detector",
+      "help": "Resolución a la que trabaja el detector Tiny (múltiplo de 32). Mayor encuentra caras más pequeñas, más lento."
+    },
+    "persons_threshold": {
+      "label": "Distancia de misma persona",
+      "help": "Distancia euclídea entre descriptores faciales de 128 dimensiones por debajo de la cual son la misma persona. 0,6 es el valor clásico; menor = más estricto."
+    },
+    "persons_minFaces": {
+      "label": "Mín. caras por persona",
+      "help": "Los grupos con menos caras no se muestran como persona (filtra transeúntes)."
+    },
+    "persons_minFacePx": {
+      "label": "Tamaño mínimo de cara",
+      "help": "Las caras más pequeñas se ignoran: sus descriptores no son fiables."
+    },
+    "persons_videoFrames": {
+      "label": "Fotogramas por vídeo",
+      "help": "Número de fotogramas en los que se buscan caras."
+    },
+    "persons_keepNamed": {
+      "label": "Conservar personas con nombre",
+      "help": "Las personas con nombre quedan fijas al reagrupar; las caras nuevas se asocian a ellas."
+    },
+    "persons_speechNames": {
+      "label": "Reconocer nombres por voz",
+      "help": "Transcribe el audio de los vídeos y asocia los nombres presentados (“Soy Ana”) a la cara visible en ese momento."
+    },
+    "persons_useLlmNames": {
+      "label": "Usar IA para nombres",
+      "help": "Además de patrones lingüísticos, un modelo de texto extrae nombres de la transcripción (solo se envía el texto)."
+    },
+    "persons_speechWindow": {
+      "label": "Ventana de tiempo",
+      "help": "Las caras dentro de ± estos segundos del nombre pronunciado son candidatas."
+    },
+    "persons_maxAudioSeconds": {
+      "label": "Duración máx. de audio",
+      "help": "De los vídeos largos solo se transcribe la primera parte: ahorra tiempo y coste."
+    },
+    "persons_overwriteNames": {
+      "label": "Sobrescribir nombres",
+      "help": "Los nombres por voz sustituyen a los existentes. No = solo se nombran personas sin nombre."
+    },
+    "persons_recursive": {
+      "label": "Incluir subcarpetas",
+      "help": "Sobrescribe el valor global para esta herramienta."
+    },
+    "intro_mode": {
+      "label": "Modo de detección",
+      "help": "Serie: encuentra el segmento compartido por varios vídeos (lo más fiable). Individual: termina la intro en el primer fundido a negro."
+    },
+    "intro_window": {
+      "label": "Ventana de búsqueda",
+      "help": "Solo se analizan los primeros N segundos de cada vídeo."
+    },
+    "intro_interval": {
+      "label": "Intervalo de muestreo",
+      "help": "Una huella cada N segundos. Menor = puntos de corte más exactos, análisis más largo."
+    },
+    "intro_maxDistance": {
+      "label": "Diferencia máx. por fotograma",
+      "help": "Distancia de Hamming hasta la que dos fotogramas cuentan como idénticos (de 64)."
+    },
+    "intro_minIntro": {
+      "label": "Duración mín. de la intro",
+      "help": "Se ignoran segmentos compartidos más cortos (p. ej. un destello de logotipo)."
+    },
+    "intro_maxIntro": {
+      "label": "Duración máx. de la intro",
+      "help": "Los segmentos compartidos más largos no se tratan como intro."
+    },
+    "intro_minSupport": {
+      "label": "Coincidencia requerida",
+      "help": "Proporción de los otros vídeos en los que debe encontrarse el mismo segmento."
+    },
+    "intro_blackLuma": {
+      "label": "Umbral de negro",
+      "help": "Luminancia media (0–255) por debajo de la cual un fotograma uniforme cuenta como negro."
+    },
+    "intro_cutMode": {
+      "label": "Método de corte",
+      "help": "Sin pérdidas copia los flujos sin recodificar (el corte cae en el fotograma clave más cercano). Recodificar es exacto al fotograma, pero más lento y con pérdidas."
+    },
+    "intro_crf": {
+      "label": "Calidad (CRF)",
+      "help": "Factor de tasa constante de x264: 18 es visualmente sin pérdidas, 23 es el predeterminado, más alto = menor tamaño y peor calidad."
+    },
+    "intro_suffix": {
+      "label": "Sufijo del nombre",
+      "help": "Se añade al archivo nuevo. Los originales nunca se sobrescriben."
+    },
+    "montage_targetSeconds": {
+      "label": "Duración objetivo",
+      "help": "Duración total deseada; el plan se llena hasta aproximadamente esta duración."
+    },
+    "montage_imageSeconds": {
+      "label": "Duración por foto",
+      "help": "Cuánto se muestra cada imagen fija (con un zoom suave)."
+    },
+    "montage_clipMaxSeconds": {
+      "label": "Duración máx. de clip",
+      "help": "Fragmento más largo tomado de un vídeo."
+    },
+    "montage_useAi": {
+      "label": "Selección por IA",
+      "help": "Sí: la IA elige y ordena clips a partir de descripciones de texto. No: solo ranking por palabras clave."
+    },
+    "montage_maxCandidates": {
+      "label": "Candidatos para la IA",
+      "help": "La biblioteca se preclasifica localmente; solo se envían como líneas de texto este número de mejores coincidencias."
+    },
+    "montage_chronological": {
+      "label": "Orden cronológico",
+      "help": "Ordena la selección por fecha de captura en lugar de por la dramaturgia de la IA."
+    },
+    "montage_format": {
+      "label": "Formato",
+      "help": "Resolución de salida; el material se encaja con bandas."
+    },
+    "montage_fps": {
+      "label": "Fotogramas por segundo",
+      "help": "Cuadros por segundo del vídeo de salida."
+    },
+    "montage_transition": {
+      "label": "Fundido cruzado",
+      "help": "Duración del fundido entre clips. 0 = cortes secos."
+    },
+    "montage_audio": {
+      "label": "Sonido",
+      "help": "Sonido original de los clips, un archivo de música o silencio."
+    },
+    "montage_crf": {
+      "label": "Calidad (CRF)",
+      "help": "Factor de calidad x264 de la salida: menor = mejor y más grande."
+    },
+    "montage_renderer": {
+      "label": "Renderizador",
+      "help": "ffmpeg renderiza más rápido que el tiempo real; el renderizador del sistema reproduce el plan en tiempo real y lo graba."
+    },
+    "maintenance_decode": {
+      "label": "Prueba de decodificación",
+      "help": "Decodifica por completo cada imagen (y analiza los vídeos) para encontrar archivos dañados."
+    },
+    "maintenance_extension": {
+      "label": "Comprobar tipo de archivo",
+      "help": "Compara los bytes mágicos del inicio del archivo con su extensión."
+    },
+    "maintenance_empty": {
+      "label": "Buscar archivos vacíos",
+      "help": "Informa de archivos de 0 bytes."
+    },
+    "maintenance_dates": {
+      "label": "Comprobar fechas",
+      "help": "Fechas de captura que faltan y fechas de archivo distintas de la de captura."
+    },
+    "maintenance_gps": {
+      "label": "Informar de GPS",
+      "help": "Lista los archivos que contienen una ubicación."
+    },
+    "maintenance_deepVideo": {
+      "label": "Comprobación profunda de vídeo",
+      "help": "Decodifica cada vídeo completo con ffmpeg: encuentra errores ocultos, pero tarda lo mismo que decodificar."
+    },
+    "maintenance_dateToleranceH": {
+      "label": "Tolerancia de fecha",
+      "help": "Las fechas de archivo y captura pueden diferir estas horas (zonas horarias)."
+    },
+    "maintenance_replaceOriginals": {
+      "label": "Sustituir originales",
+      "help": "Tras una reparación correcta el original va a la papelera. No = se conservan ambos."
+    },
+    "maintenance_suffix": {
+      "label": "Sufijo de archivos reparados",
+      "help": "Se añade al nombre de la copia reparada."
+    },
+    "maintenance_xmp": {
+      "label": "Escribir archivos XMP",
+      "help": "Escribe descripción, palabras clave, personas y lugar en un archivo .xmp estándar junto al medio (lo leen Lightroom, darktable, digiKam)."
+    },
+    "quality_sharpnessMax": {
+      "label": "Umbral de desenfoque",
+      "help": "Varianza del laplaciano en una copia de ≤512 px. Por debajo, una foto se considera borrosa; las nítidas suelen superar 100."
+    },
+    "quality_darkMax": {
+      "label": "Umbral de oscuridad",
+      "help": "Luminancia media (0–255) por debajo de la cual una foto es demasiado oscura."
+    },
+    "quality_brightMin": {
+      "label": "Umbral de sobreexposición",
+      "help": "Luminancia media por encima de la cual una foto está sobreexpuesta."
+    },
+    "quality_minMegapixels": {
+      "label": "Resolución mínima",
+      "help": "Se listan las fotos con menos megapíxeles (p. ej. miniaturas, copias de mensajería). 0 = desactivado."
+    },
+    "rename_pattern": {
+      "label": "Patrón de nombre",
+      "help": "Los marcadores se sustituyen por archivo; la extensión se conserva. Los caracteres no permitidos se reemplazan."
+    },
+    "rename_start": {
+      "label": "Inicio del contador",
+      "help": "Primer valor de {counter}."
+    },
+    "rename_pad": {
+      "label": "Dígitos del contador",
+      "help": "{counter} se rellena con ceros hasta este ancho (4 → 0001)."
+    },
+    "rename_order": {
+      "label": "Orden de numeración",
+      "help": "Orden en el que se asigna el contador."
+    },
+    "rename_unknown": {
+      "label": "Texto de reserva",
+      "help": "Se usa cuando un marcador no tiene valor."
+    },
+    "privacy_gpsOnly": {
+      "label": "Quitar solo GPS",
+      "help": "Elimina solo el bloque GPS de los datos EXIF; cámara, fecha, etc. se conservan."
+    },
+    "privacy_keepIcc": {
+      "label": "Conservar perfil de color",
+      "help": "Los perfiles ICC son necesarios para colores correctos y no contienen datos personales."
+    },
+    "privacy_asCopy": {
+      "label": "Limpiar una copia",
+      "help": "Escribe nombre_clean.ext junto al original en lugar de modificarlo."
+    },
+    "persons_modelDir": {
+      "label": "Carpeta con modelo propio",
+      "help": "Carpeta con pesos compatibles con face-api (archivos *-weights_manifest.json + .bin, p. ej. ssd_mobilenetv1_model, face_recognition_model, face_landmark_68_model). Solo se sustituyen las redes presentes; las que falten se toman de los modelos incluidos. Otras arquitecturas (YOLO, InsightFace…) no son compatibles porque la descripción de 128 números debe mantenerse."
+    },
+    "bgremove_engine": {
+      "label": "Motor",
+      "help": "Dónde se calcula. «En el dispositivo» usa el modelo incluido en la app (privado, sin conexión). ComfyUI funciona en local o en tu red con tus modelos; Replicate y fal.ai son servicios en la nube con tu propia cuenta."
+    },
+    "bgremove_provider": {
+      "label": "Proveedor",
+      "help": "El servidor o la cuenta configurados para el motor elegido (página IA → Proveedores). Las claves API se guardan en el llavero del sistema."
+    },
+    "bgremove_format": {
+      "label": "Formato de archivo",
+      "help": "PNG no pierde calidad y mantiene la transparencia; WebP es mucho más pequeño; JPG es el más compatible pero sin transparencia (se vuelve blanco)."
+    },
+    "bgremove_suffix": {
+      "label": "Sufijo del nombre",
+      "help": "Se añade al nombre del archivo. Si ya existe, se numera automáticamente: nunca se sobrescribe nada."
+    },
+    "bgremove_onnxModel": {
+      "label": "Modelo ONNX propio",
+      "help": "Ruta a tu propio archivo .onnx con el mismo formato de entrada/salida que el modelo incluido. Vacío = modelo incluido. También sirve una dirección https, también en la versión web."
+    },
+    "bgremove_model": {
+      "label": "Id de modelo",
+      "help": "Modelo en el proveedor, p. ej. «owner/name» u «owner/name:version» (Replicate), «fal-ai/…» (fal.ai), «gpt-image-1» (OpenAI). Vacío = modelo por defecto."
+    },
+    "bgremove_imageField": {
+      "label": "Campo de imagen",
+      "help": "Nombre del campo de entrada que recibe la foto como data URI (según el modelo «image», «image_url», «input_image» …). Vacío = el del modelo por defecto."
+    },
+    "bgremove_extra": {
+      "label": "Parámetros extra (JSON)",
+      "help": "Objeto JSON que se mezcla en la entrada del modelo o en los marcadores del flujo, p. ej. {\"num_inference_steps\": 30}."
+    },
+    "bgremove_workflow": {
+      "label": "Flujo de ComfyUI (JSON API)",
+      "help": "Tu propio flujo en formato API. Se sustituyen marcadores como {{image}}, {{prompt}} o {{seed}}; se usa la primera salida de imagen/vídeo. Vacío = flujo integrado."
+    },
+    "upscale_engine": {
+      "label": "Motor",
+      "help": "Dónde se calcula. «En el dispositivo» usa el modelo incluido en la app (privado, sin conexión). ComfyUI funciona en local o en tu red con tus modelos; Replicate y fal.ai son servicios en la nube con tu propia cuenta."
+    },
+    "upscale_provider": {
+      "label": "Proveedor",
+      "help": "El servidor o la cuenta configurados para el motor elegido (página IA → Proveedores). Las claves API se guardan en el llavero del sistema."
+    },
+    "upscale_format": {
+      "label": "Formato de archivo",
+      "help": "PNG no pierde calidad y mantiene la transparencia; WebP es mucho más pequeño; JPG es el más compatible pero sin transparencia (se vuelve blanco)."
+    },
+    "upscale_suffix": {
+      "label": "Sufijo del nombre",
+      "help": "Se añade al nombre del archivo. Si ya existe, se numera automáticamente: nunca se sobrescribe nada."
+    },
+    "upscale_onnxModel": {
+      "label": "Modelo ONNX propio",
+      "help": "Ruta a tu propio archivo .onnx con el mismo formato de entrada/salida que el modelo incluido. Vacío = modelo incluido. También sirve una dirección https, también en la versión web."
+    },
+    "upscale_model": {
+      "label": "Id de modelo",
+      "help": "Modelo en el proveedor, p. ej. «owner/name» u «owner/name:version» (Replicate), «fal-ai/…» (fal.ai), «gpt-image-1» (OpenAI). Vacío = modelo por defecto."
+    },
+    "upscale_imageField": {
+      "label": "Campo de imagen",
+      "help": "Nombre del campo de entrada que recibe la foto como data URI (según el modelo «image», «image_url», «input_image» …). Vacío = el del modelo por defecto."
+    },
+    "upscale_extra": {
+      "label": "Parámetros extra (JSON)",
+      "help": "Objeto JSON que se mezcla en la entrada del modelo o en los marcadores del flujo, p. ej. {\"num_inference_steps\": 30}."
+    },
+    "upscale_workflow": {
+      "label": "Flujo de ComfyUI (JSON API)",
+      "help": "Tu propio flujo en formato API. Se sustituyen marcadores como {{image}}, {{prompt}} o {{seed}}; se usa la primera salida de imagen/vídeo. Vacío = flujo integrado."
+    },
+    "img2video_engine": {
+      "label": "Motor",
+      "help": "Dónde se calcula. «En el dispositivo» usa el modelo incluido en la app (privado, sin conexión). ComfyUI funciona en local o en tu red con tus modelos; Replicate y fal.ai son servicios en la nube con tu propia cuenta."
+    },
+    "img2video_provider": {
+      "label": "Proveedor",
+      "help": "El servidor o la cuenta configurados para el motor elegido (página IA → Proveedores). Las claves API se guardan en el llavero del sistema."
+    },
+    "img2video_suffix": {
+      "label": "Sufijo del nombre",
+      "help": "Se añade al nombre del archivo. Si ya existe, se numera automáticamente: nunca se sobrescribe nada."
+    },
+    "img2video_model": {
+      "label": "Id de modelo",
+      "help": "Modelo en el proveedor, p. ej. «owner/name» u «owner/name:version» (Replicate), «fal-ai/…» (fal.ai), «gpt-image-1» (OpenAI). Vacío = modelo por defecto."
+    },
+    "img2video_imageField": {
+      "label": "Campo de imagen",
+      "help": "Nombre del campo de entrada que recibe la foto como data URI (según el modelo «image», «image_url», «input_image» …). Vacío = el del modelo por defecto."
+    },
+    "img2video_extra": {
+      "label": "Parámetros extra (JSON)",
+      "help": "Objeto JSON que se mezcla en la entrada del modelo o en los marcadores del flujo, p. ej. {\"num_inference_steps\": 30}."
+    },
+    "img2video_workflow": {
+      "label": "Flujo de ComfyUI (JSON API)",
+      "help": "Tu propio flujo en formato API. Se sustituyen marcadores como {{image}}, {{prompt}} o {{seed}}; se usa la primera salida de imagen/vídeo. Vacío = flujo integrado."
+    },
+    "editor_engine": {
+      "label": "Motor",
+      "help": "Dónde se calcula. «En el dispositivo» usa el modelo incluido en la app (privado, sin conexión). ComfyUI funciona en local o en tu red con tus modelos; Replicate y fal.ai son servicios en la nube con tu propia cuenta."
+    },
+    "editor_provider": {
+      "label": "Proveedor",
+      "help": "El servidor o la cuenta configurados para el motor elegido (página IA → Proveedores). Las claves API se guardan en el llavero del sistema."
+    },
+    "editor_format": {
+      "label": "Formato de archivo",
+      "help": "PNG no pierde calidad y mantiene la transparencia; WebP es mucho más pequeño; JPG es el más compatible pero sin transparencia (se vuelve blanco)."
+    },
+    "editor_suffix": {
+      "label": "Sufijo del nombre",
+      "help": "Se añade al nombre del archivo. Si ya existe, se numera automáticamente: nunca se sobrescribe nada."
+    },
+    "editor_model": {
+      "label": "Id de modelo",
+      "help": "Modelo en el proveedor, p. ej. «owner/name» u «owner/name:version» (Replicate), «fal-ai/…» (fal.ai), «gpt-image-1» (OpenAI). Vacío = modelo por defecto."
+    },
+    "editor_imageField": {
+      "label": "Campo de imagen",
+      "help": "Nombre del campo de entrada que recibe la foto como data URI (según el modelo «image», «image_url», «input_image» …). Vacío = el del modelo por defecto."
+    },
+    "editor_extra": {
+      "label": "Parámetros extra (JSON)",
+      "help": "Objeto JSON que se mezcla en la entrada del modelo o en los marcadores del flujo, p. ej. {\"num_inference_steps\": 30}."
+    },
+    "editor_workflow": {
+      "label": "Flujo de ComfyUI (JSON API)",
+      "help": "Tu propio flujo en formato API. Se sustituyen marcadores como {{image}}, {{prompt}} o {{seed}}; se usa la primera salida de imagen/vídeo. Vacío = flujo integrado."
+    },
+    "bgremove_refine": {
+      "label": "Calidad del borde",
+      "help": "«Doble comprobación» calcula también la máscara de la foto en espejo y promedia ambas: pelo y bordes más limpios, el doble de tiempo."
+    },
+    "bgremove_threshold": {
+      "label": "Umbral de máscara",
+      "help": "Los píxeles con menor probabilidad de primer plano pasan a ser totalmente transparentes; por encima se estira la transición. Más alto elimina halos pero puede perder detalle fino."
+    },
+    "bgremove_feather": {
+      "label": "Borde suave",
+      "help": "Radio de desenfoque del borde de la máscara en píxeles. 0 = borde duro; 1–3 parece natural."
+    },
+    "bgremove_background": {
+      "label": "Nuevo fondo",
+      "help": "Transparente (para montajes), un color o una versión muy desenfocada del original (aspecto retrato)."
+    },
+    "bgremove_bgColor": {
+      "label": "Color de fondo",
+      "help": "Color detrás del motivo recortado."
+    },
+    "upscale_factor": {
+      "label": "Ampliación",
+      "help": "Cuánto más grande será el resultado (ancho y alto). Real-ESRGAN calcula ×4 internamente y luego remuestrea al factor elegido."
+    },
+    "upscale_maxInput": {
+      "label": "Tamaño máx. de entrada",
+      "help": "Las fotos más grandes se reducen a este lado antes del escalado IA (solo la copia de análisis). Ahorra tiempo y memoria; el original no cambia."
+    },
+    "upscale_tile": {
+      "label": "Tamaño de mosaico",
+      "help": "La imagen se procesa en mosaicos de este tamaño (con solapamiento). Mayor = algo más rápido, necesita más memoria gráfica."
+    },
+    "upscale_sharpen": {
+      "label": "Enfocar",
+      "help": "Máscara de enfoque tras ampliar. 0 = desactivado; 0,2–0,6 realza el detalle, demasiado crea halos."
+    },
+    "upscale_quality": {
+      "label": "Calidad de compresión",
+      "help": "Calidad para JPG y WebP (100 = mejor calidad, archivo más grande)."
+    },
+    "img2video_prompt": {
+      "label": "Descripción del movimiento",
+      "help": "Qué debe ocurrir en el vídeo, p. ej. «las olas llegan suavemente a la playa, la cámara avanza despacio». Solo se envía al modelo de vídeo elegido."
+    },
+    "img2video_motion": {
+      "label": "Movimiento de cámara",
+      "help": "Dirección del movimiento local. «Automático» hace panorámicas en panoramas y zoom en el resto."
+    },
+    "img2video_seconds": {
+      "label": "Duración",
+      "help": "Duración de cada clip. La grabación local se hace en tiempo real."
+    },
+    "img2video_intensity": {
+      "label": "Intensidad del movimiento",
+      "help": "Cuánto se acerca o desplaza (fracción del tamaño de la imagen). 0,1–0,2 resulta tranquilo."
+    },
+    "img2video_format": {
+      "label": "Resolución",
+      "help": "Tamaño de salida; «Como la foto» conserva la proporción (máx. 1920 px)."
+    },
+    "img2video_fps": {
+      "label": "Fotogramas por segundo",
+      "help": "Más = más fluido, pero archivos mayores o más tiempo de cálculo con modelos generativos."
+    },
+    "img2video_bitrate": {
+      "label": "Tasa de bits",
+      "help": "Tasa de datos de la grabación en Mbit/s. Más = mejor calidad, archivo mayor."
+    },
+    "img2video_easing": {
+      "label": "Curva de movimiento",
+      "help": "Lineal o con aceleración y frenado suaves."
+    },
+    "img2video_motionBucket": {
+      "label": "Cantidad de movimiento (SVD)",
+      "help": "motion_bucket_id de Stable Video Diffusion: 1 = casi quieto, 255 = mucho."
+    },
+    "editor_strength": {
+      "label": "Intensidad del cambio",
+      "help": "Denoise de imagen a imagen: 0,3 = suave, cerca del original; 0,8 = rediseño fuerte."
+    },
+    "editor_steps": {
+      "label": "Pasos",
+      "help": "Pasos de muestreo del modelo de difusión. Más = más detalle, más duración."
+    },
+    "editor_cfg": {
+      "label": "Fidelidad al prompt (CFG)",
+      "help": "Con qué rigor sigue el modelo tu texto. 5–7 es equilibrado; demasiado alto parece sobresaturado."
+    },
+    "editor_negative": {
+      "label": "Prompt negativo",
+      "help": "Qué evitar (solo ComfyUI)."
+    },
+    "editor_size": {
+      "label": "Tamaño de salida (OpenAI)",
+      "help": "Tamaño de la edición de OpenAI; «Automático» se adapta a la foto."
+    },
+    "editor_maxSide": {
+      "label": "Tamaño de trabajo",
+      "help": "La foto se limita a este lado para editarla (solo la copia de trabajo). Mayor = más detalle, más lento y caro."
+    },
+    "editor_checkpoint": {
+      "label": "Checkpoint (ComfyUI)",
+      "help": "Nombre del archivo del modelo de imagen en tu carpeta de ComfyUI models/checkpoints, p. ej. sd_xl_base_1.0.safetensors."
+    },
+    "cover_picker": {
+      "label": "Elegido por",
+      "help": "Local: nitidez, exposición, contraste y caras se miden en el dispositivo. IA: un modelo de visión elige en una hoja de contactos numerada (una imagen por vídeo)."
+    },
+    "cover_candidates": {
+      "label": "Candidatos",
+      "help": "Cuántos fotogramas por vídeo se revisan."
+    },
+    "cover_hint": {
+      "label": "Deseo para la IA",
+      "help": "Opcional, p. ej. «mejor con personas» o «plano general del paisaje»."
+    },
+    "cover_faces": {
+      "label": "Preferir caras",
+      "help": "Detecta caras en el dispositivo y valora más los fotogramas con personas."
+    },
+    "cover_enhance": {
+      "label": "Mejorar",
+      "help": "Enfocar (instantáneo), Real-ESRGAN (más detalle, local) o edición IA con el motor del editor de imágenes IA."
+    },
+    "cover_prompt": {
+      "label": "Instrucción de mejora",
+      "help": "Se envía a la edición de imagen con «IA»; la intensidad es baja a propósito para que el contenido no cambie."
+    },
+    "cover_embed": {
+      "label": "Incrustar en el vídeo",
+      "help": "Con ffmpeg se crea además una copia (MP4/MOV/M4V) con la portada incrustada; el original no cambia. Sin ffmpeg, solo el JPG."
+    },
+    "cover_quality": {
+      "label": "Calidad JPG",
+      "help": "Calidad de la miniatura guardada."
+    },
+    "cover_suffix": {
+      "label": "Sufijo de la copia",
+      "help": "Terminación de la copia de vídeo con la portada incrustada."
+    },
+    "cover_skipStart": {
+      "label": "Omitir inicio",
+      "help": "Porcentaje inicial que se ignora (logotipos, fotogramas negros)."
+    },
+    "cover_skipEnd": {
+      "label": "Omitir final",
+      "help": "Porcentaje final que se ignora (créditos)."
+    },
+    "general_confirmResults": {
+      "label": "Revisar resultados antes de guardar",
+      "help": "Las herramientas que crean archivos muestran cada resultado primero con «Conservar» y «Descartar». Desactivado: los resultados se guardan de inmediato."
+    },
+    "ai_double_parallel": {
+      "label": "Peticiones paralelas (ambas IA locales)",
+      "help": "Cuántas peticiones se ejecutan a la vez cuando una etapa usa ambas IA locales. 2 = una por servidor; más ayuda a servidores que procesan varias a la vez (OLLAMA_NUM_PARALLEL)."
+    },
+    "duplicates_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Solo compara fotos cuyas huellas comparten un bloque y vídeos de duración similar, y usa menos fotogramas por vídeo nuevo. Las bibliotecas muy grandes se comparan en una fracción del tiempo."
+    },
+    "sort_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "La IA describe una sola vez las fotos casi idénticas (ráfagas, copias guardadas de nuevo); el resultado se copia a todo el grupo."
+    },
+    "persons_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Primero se ejecuta una comprobación de caras rápida y aproximada. Solo las fotos y fotogramas con cara pasan por el modelo completo."
+    },
+    "intro_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Usa una rejilla de fotogramas más gruesa (al menos cada 2 s) y una ventana de búsqueda más corta."
+    },
+    "montage_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Las tomas borrosas o mal expuestas y las descripciones repetidas se descartan algorítmicamente; la IA planifica con 40 candidatos como máximo."
+    },
+    "maintenance_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Comprueba la estructura del archivo (marcadores finales, cabeceras) en lugar de decodificar cada imagen, y omite la comprobación profunda de vídeos y las firmas."
+    },
+    "bgremove_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Elimina el fondo sin modelo: el color del borde se toma como fondo y se rellena hacia dentro."
+    },
+    "upscale_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Ampliación clásica con enfoque en lugar del modelo de IA; tarda milisegundos."
+    },
+    "img2video_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Siempre renderiza un movimiento de cámara local a 720p/24 fps en lugar de usar un modelo generativo."
+    },
+    "editor_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Las acciones rápidas (quitar fondo, ampliar) funcionan sin modelos: instantáneas, pero toscas."
+    },
+    "cover_ultraFast": {
+      "label": "Modo UltraFast",
+      "help": "Decodifica los fotogramas candidatos a menor resolución, busca caras solo en los cuatro mejores y la IA compara solo los seis mejores."
+    }
+  },
+  "wiki": {
+    "lookup": "Buscar en Wikipedia",
+    "none": "No se encontró nada en Wikipedia.",
+    "attribution": "Fuente: Wikipedia, CC BY-SA 4.0",
+    "open": "Abrir"
+  },
+  "scope": {
+    "wholeLibrary": "Toda la biblioteca en vez de la selección"
+  },
+  "info": {
+    "index": "Lee las carpetas elegidas y guarda por archivo tamaño, fecha, cámara, GPS y una huella de imagen, localmente en la base de datos de AIOMM. Los archivos no se modifican. La próxima vez se omiten los que no cambiaron.",
+    "describe": "El modelo de visión elegido mira una copia reducida de cada foto o una hoja de contactos de cada vídeo y escribe una descripción breve, etiquetas, texto reconocido y, si lo hay, un monumento. El resultado se guarda solo en el índice local de AIOMM y sirve para categorías, búsqueda y montaje. Los originales no cambian.",
+    "categories": "“Proponer categorías”: el modelo de lenguaje lee las descripciones breves (hasta 200 muestras, sin imágenes) y propone tantas categorías como indique “Granularidad”, teniendo en cuenta tu “Deseo para las categorías”. Puedes borrar propuestas y añadir las tuyas, o definir una lista fija en los ajustes de la herramienta (“Categorías → Propias”). “Asignar categorías” coloca después cada archivo en exactamente una.",
+    "sortApply": "Crea a partir de la plantilla (p. ej. {category}/{year}) una vista previa de la nueva estructura en la carpeta de destino. Solo “Copiar” o “Mover” cambian algo, y se puede deshacer.",
+    "dupRun": "Compara todas las fotos y vídeos elegidos mediante sumas de comprobación (idénticos) y huellas de imagen (similares, p. ej. recomprimidos o redimensionados). No se borra nada: decides después.",
+    "dupKeep": "En cada grupo está marcado el archivo que se conserva (según las reglas, p. ej. mayor resolución). Los demás quedan marcados para quitar. Haz clic en una miniatura para conservar esa. Lo quitado va a la papelera y se puede deshacer.",
+    "personsRun": "Encuentra caras en los medios elegidos, totalmente en este dispositivo, y agrupa las parecidas en personas. Se omiten los archivos ya analizados; al cancelar se conserva el progreso.",
+    "personsMerge": "Si AIOMM separa a una persona en dos, marca ambas tarjetas y pulsa “Fusionar”.",
+    "introDetect": "Compara los primeros minutos de los vídeos segundo a segundo. Un fragmento idéntico en varios episodios es la intro. Revisas los tiempos antes de cortar; los originales se conservan.",
+    "montagePlan": "Tu deseo se convierte en términos de búsqueda; AIOMM encuentra medios por sus descripciones y la IA elige y ordena las escenas. Puedes editar el plan antes de crear el vídeo.",
+    "maintCheck": "Comprueba si los archivos se pueden leer, si la extensión coincide con el contenido, si faltan o difieren fechas y si contienen GPS. Las reparaciones crean un archivo nuevo.",
+    "qualityRun": "Usa la nitidez y el brillo medidos al indexar para encontrar fotos borrosas, oscuras, sobreexpuestas o muy pequeñas.",
+    "renameRun": "Primero muestra los nombres nuevos. Solo “Renombrar” cambia los archivos, y se puede deshacer.",
+    "privacyRun": "Lista fotos con metadatos como GPS. “Limpiar” los quita sin pérdidas, por defecto en una copia.",
+    "storageRun": "Cuenta archivos y espacio de la selección por tipo, año y formato, localmente desde el índice.",
+    "sources": "Elige cualquier número de carpetas y/o archivos. Todas las herramientas trabajan solo con esta selección (subcarpetas según el ajuste). La selección se comparte entre herramientas.",
+    "mode": "IA local: todo en tu dispositivo o red. IA remota: un modelo en la nube con tu propia clave. Double-Power: lo local ve las imágenes, lo remoto solo recibe texto.",
+    "profiles": "Niveles de rápido (menos detalle, menos tokens) a exhaustivo (más detalle, más tokens y tiempo). En “Avanzado” puedes ajustar cada valor.",
+    "bgremoveRun": "Cada foto seleccionada se recorta y se guarda como archivo nuevo con sufijo (p. ej. _nobg.png) junto al original. Cancelar conserva todos los resultados terminados.",
+    "upscaleRun": "Cada foto se amplía y se guarda como archivo nuevo. Con Real-ESRGAN ves cada mosaico en cuanto se calcula.",
+    "img2videoRun": "Un clip corto por foto. El movimiento de cámara local se graba en tiempo real: un clip de 6 segundos tarda 6 segundos.",
+    "coverRun": "Toma fotogramas candidatos, los valora y sugiere el mejor. Puedes elegir cualquier otro antes de guardar.",
+    "editorAi": "La edición la hace el modelo del motor elegido: ComfyUI (imagen a imagen con tu checkpoint), OpenAI (gpt-image), Replicate o fal.ai (p. ej. FLUX Kontext). Solo se envían la imagen actual y tu texto.",
+    "advisor": "Las recomendaciones se basan en la memoria: un modelo necesita aproximadamente su tamaño de archivo más margen para el contexto y el sistema. «Cabe bien» deja espacio para AIOMM y otras apps; las variantes MLX son las más rápidas en Apple Silicon.",
+    "phoneModels": "Los modelos de Hugging Face (Qwen, Phi, Gemma) se ejecutan con Google MediaPipe directamente en el móvil. La primera petición carga el modelo en memoria (unos segundos); después permanece cargado."
+  },
+  "web": {
+    "banner": "Versión web: casi todas las funciones se ejecutan directamente en tu navegador; tus archivos no se suben. El acceso a carpetas con mover, renombrar y reparar funciona en Chrome y Edge; otros navegadores guardan los resultados como descarga. Los vídeos se cortan en tiempo real en el navegador. Solo en las apps: corte rápido con ffmpeg, búsqueda en la red local, cambiar la fecha de archivos, la papelera del sistema e IA directamente en el móvil.",
+    "download": "Descargar las apps"
+  },
+  "modes": {
+    "title": "Modo de ajustes",
+    "simple": "Sencillo",
+    "advanced": "Avanzado",
+    "custom": "Personalizado",
+    "simpleDesc": "Elige un nivel de rápido a máximo: AIOMM ajusta todos los valores técnicos.",
+    "advancedDesc": "Todos los valores técnicos de la herramienta, uno a uno.",
+    "customDesc": "Además, los detalles internos del motor: modelo propio, id de modelo, flujo de ComfyUI y parámetros en bruto.",
+    "presets": "Niveles de calidad",
+    "preset": {
+      "fast": "Rápido",
+      "balanced": "Equilibrado",
+      "quality": "Calidad",
+      "max": "Máximo"
+    },
+    "customised": "Valores propios: ningún nivel activo.",
+    "defaultModel": "Sin indicación propia AIOMM usa el modelo «{model}» (campo de imagen: {field}).",
+    "loadWorkflow": "Cargar el flujo integrado para editarlo",
+    "useBuiltIn": "Usar el flujo integrado",
+    "placeholders": "Marcadores en flujos y parámetros extra: {{image}}, {{mask}}, {{prompt}}, {{negative}}, {{seed}} y valores de la herramienta como {{steps}}, {{strength}}, {{fps}}. Flujos en formato API («Save (API Format)» en ComfyUI).",
+    "useDesc": "Elige lo que quieres hacer: AIOMM ajusta todos los valores. Los detalles están en «Avanzado».",
+    "usePresets": "Ajustes predefinidos",
+    "recommended": "Recomendado",
+    "customisedUse": "Valores propios: ningún ajuste activo."
+  },
+  "presets": {
+    "bgremove": {
+      "fast": "Una pasada, borde duro",
+      "balanced": "Una pasada, borde suave",
+      "quality": "Doble comprobación, bordes más limpios",
+      "max": "Doble comprobación, sin halos"
+    },
+    "upscale": {
+      "fast": "Clásico ×2, instantáneo",
+      "balanced": "IA ×2, entrada hasta 1200 px",
+      "quality": "IA ×4, entrada hasta 1600 px",
+      "max": "IA ×4, hasta 3000 px, enfocado"
+    },
+    "img2video": {
+      "fast": "720p · 24 fps · 4 s",
+      "balanced": "1080p · 30 fps · 6 s",
+      "quality": "Formato de la foto · 60 fps · 8 s",
+      "max": "4K · 60 fps · 10 s"
+    },
+    "editor": {
+      "fast": "12 pasos, sutil",
+      "balanced": "25 pasos",
+      "quality": "35 pasos, más detalle",
+      "max": "50 pasos, máxima resolución"
+    },
+    "cover": {
+      "fast": "8 candidatos, local",
+      "balanced": "16 candidatos, enfocado",
+      "quality": "24 candidatos, elige la IA",
+      "max": "36 candidatos, IA + escalado"
+    },
+    "duplicates": {
+      "exact": {
+        "title": "Solo copias exactas",
+        "desc": "Archivos idénticos byte a byte, sin falsos positivos."
+      },
+      "similar": {
+        "title": "Fotos y vídeos similares",
+        "desc": "También copias redimensionadas o recomprimidas."
+      },
+      "edited": {
+        "title": "También versiones editadas",
+        "desc": "Recortadas, giradas o con filtro; la IA lo verifica."
+      }
+    },
+    "sort": {
+      "byDate": {
+        "title": "Por fecha",
+        "desc": "Carpetas año/mes, sin IA, al instante."
+      },
+      "byTopic": {
+        "title": "Por tema",
+        "desc": "La IA encuentra unas 12 categorías y luego ordena por año."
+      },
+      "byPlace": {
+        "title": "Por lugar y viaje",
+        "desc": "País/lugar/año con búsqueda de ubicación, detallado."
+      }
+    },
+    "persons": {
+      "quick": {
+        "title": "Análisis rápido",
+        "desc": "Detector pequeño, pocos fotogramas de vídeo."
+      },
+      "standard": {
+        "title": "Estándar",
+        "desc": "Detección fiable en fotos y vídeos."
+      },
+      "thorough": {
+        "title": "A fondo con nombres",
+        "desc": "Más fotogramas, caras pequeñas y nombres desde el audio."
+      }
+    },
+    "intro": {
+      "series": {
+        "title": "Episodios de serie",
+        "desc": "Encuentra la intro común, sin pérdidas y rápido."
+      },
+      "single": {
+        "title": "Vídeo único",
+        "desc": "Corta hasta el primer fotograma negro."
+      },
+      "exact": {
+        "title": "Preciso al fotograma",
+        "desc": "Serie, análisis más fino, corte recodificado."
+      }
+    },
+    "montage": {
+      "social": {
+        "title": "Clip para redes",
+        "desc": "30 s en vertical, cortes rápidos."
+      },
+      "recap": {
+        "title": "Resumen",
+        "desc": "1 minuto, 1080p panorámico."
+      },
+      "film": {
+        "title": "Película larga",
+        "desc": "5 minutos, 4K, cronológico."
+      }
+    },
+    "maintenance": {
+      "quick": {
+        "title": "Comprobación rápida",
+        "desc": "Extensiones, archivos vacíos y fechas, sin decodificar."
+      },
+      "standard": {
+        "title": "Estándar",
+        "desc": "Además abre cada archivo para detectar daños."
+      },
+      "deep": {
+        "title": "A fondo",
+        "desc": "Más datos GPS y decodificación completa de vídeo, lento."
+      }
+    },
+    "quality": {
+      "lenient": {
+        "title": "Solo fallos claros",
+        "desc": "Marca solo fotos muy borrosas, oscuras o claras."
+      },
+      "balanced": {
+        "title": "Equilibrado",
+        "desc": "Fotos típicas borrosas, sub- o sobreexpuestas."
+      },
+      "strict": {
+        "title": "Estricto",
+        "desc": "También fotos algo suaves y todo lo inferior a 2 MP."
+      }
+    },
+    "rename": {
+      "dateTime": {
+        "title": "Fecha, hora y número",
+        "desc": "p. ej. 2024-05-01_143000_0001"
+      },
+      "datePrefix": {
+        "title": "Fecha delante del nombre",
+        "desc": "Conserva el nombre, p. ej. 2024-05-01_IMG_1234"
+      },
+      "monthly": {
+        "title": "Mes y número",
+        "desc": "Nombres cortos, p. ej. 2024-05_001"
+      }
+    },
+    "privacy": {
+      "location": {
+        "title": "Quitar solo la ubicación",
+        "desc": "Se elimina el GPS; datos de cámara y fecha se quedan."
+      },
+      "all": {
+        "title": "Todos los metadatos",
+        "desc": "Elimina EXIF, GPS y XMP; los colores se mantienen."
+      },
+      "max": {
+        "title": "Máximo",
+        "desc": "También quita el perfil de color, no queda nada."
+      }
+    }
+  },
+  "gen": {
+    "addProvider": "Añadir proveedor {kind}",
+    "providerHint": "Lo usan las herramientas de imagen y vídeo (Estudio IA), no los textos ni análisis.",
+    "checkpoints": "Checkpoints encontrados",
+    "noImages": "No se encontraron fotos en la selección.",
+    "failed": "{n} archivos fallaron, p. ej. {error}",
+    "done": "{n} resultados guardados.",
+    "outputs": "Resultados ({n})",
+    "onDevice": "Funciona por completo en este dispositivo: ninguna imagen sale de él.",
+    "noProvider": "Aún no hay proveedor configurado para este motor.",
+    "sendsTo": {
+      "device": "Las imágenes van a «{name}» en este dispositivo ({host}).",
+      "lan": "Las imágenes van a «{name}» en tu red local ({host}).",
+      "internet": "Las imágenes se envían al servicio en la nube «{name}» ({host}) y se procesan allí."
+    },
+    "originalSafe": "El original no se modifica; el resultado se guarda como archivo nuevo a su lado.",
+    "realtime": "La grabación se hace en tiempo real."
+  },
+  "bgremove": {
+    "run": "Quitar fondo"
+  },
+  "upscale": {
+    "run": "Escalar"
+  },
+  "img2video": {
+    "run": "Crear vídeos"
+  },
+  "compare": {
+    "label": "Antes/después",
+    "before": "Antes",
+    "after": "Después"
+  },
+  "editor": {
+    "load": "Cargar fotos",
+    "choose": "Elegir una foto",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "steps": "{n} pasos",
+    "save": "Guardar como copia",
+    "saved": "Guardado: {path}",
+    "tab": {
+      "ai": "IA",
+      "adjust": "Ajustar"
+    },
+    "quick": "Acciones rápidas en el dispositivo",
+    "auto": "Mejora automática",
+    "removeBg": "Recortar",
+    "upscale": "Escalar ×2",
+    "quickHelp": "Se ejecutan en local con los ajustes de «Quitar fondo» y «Escalador IA».",
+    "aiEdit": "Editar con IA",
+    "prompt": "¿Qué debe cambiar?",
+    "needPrompt": "Primero describe el cambio que quieres.",
+    "apply": "Aplicar edición IA",
+    "suggest": {
+      "sky": "Haz el cielo más dramático con luz cálida de atardecer, sin cambiar nada más",
+      "film": "Dale a la foto el aspecto de una película analógica de 35 mm con grano fino",
+      "watercolor": "Convierte la foto en una acuarela",
+      "remove": "Elimina a las personas del fondo y rellena la zona de forma natural",
+      "light": "Aclara la imagen de forma natural y recupera detalle en las sombras",
+      "portrait": "Conviértela en un retrato profesional con luz de estudio suave"
+    },
+    "suggestLabel": {
+      "sky": "Cielo dramático",
+      "film": "Aspecto analógico",
+      "watercolor": "Acuarela",
+      "remove": "Quitar personas",
+      "light": "Aclarar",
+      "portrait": "Retrato de estudio"
+    },
+    "brightness": "Brillo",
+    "contrast": "Contraste",
+    "saturation": "Saturación",
+    "filter": "Filtro",
+    "filters": {
+      "none": "Ninguno",
+      "vivid": "Vívido",
+      "warm": "Cálido",
+      "cool": "Frío",
+      "sepia": "Sepia",
+      "bw": "Blanco y negro"
+    },
+    "transform": "Girar y voltear",
+    "rotateLeft": "Girar a la izquierda",
+    "rotateRight": "Girar a la derecha",
+    "flipH": "Voltear horizontalmente",
+    "flipV": "Voltear verticalmente",
+    "crop": "Recortar",
+    "free": "Libre",
+    "applyAdjust": "Aplicar",
+    "chooseImage": "Choose image",
+    "dropzone": "Drop image here or choose file",
+    "dropPrompt": "Drop a photo here or click to choose"
+  },
+  "cover": {
+    "run": "Buscar miniaturas",
+    "noVideos": "No se encontraron vídeos en la selección.",
+    "localReason": "Escena más nítida y bien expuesta ({faces} caras)",
+    "saved": "{n} archivos guardados.",
+    "savedShort": "Guardado",
+    "save": "Guardar como portada",
+    "saveAll": "Guardar todo",
+    "chosen": "Miniatura elegida",
+    "at": "En {t} s",
+    "candidates": "Candidatos",
+    "action": "Save option",
+    "saveJpg": "Save as image file (.jpg)",
+    "embedVideo": "Embed as video cover"
+  },
+  "advisor": {
+    "title": "Modelos recomendados para IA local",
+    "mobile": "Los móviles rara vez ejecutan modelos grandes; planifica para el ordenador o servidor de tu wifi.",
+    "detected": "Este dispositivo tiene {gb} GB de memoria. ¿Planificas para otro equipo? Mueve el control.",
+    "planFor": "Planificar para",
+    "pulling": "Instalando modelo",
+    "installed": "{model} está instalado.",
+    "used": "Ahora se usa {model}.",
+    "copied": "Comando copiado.",
+    "purpose": {
+      "vision": "Entender imágenes",
+      "text": "Texto y planificación",
+      "stt": "Voz a texto"
+    },
+    "kind": {
+      "pick": "Recomendado",
+      "fast": "Más rápido",
+      "strong": "Más potente (justo)"
+    },
+    "isInstalled": "Instalado",
+    "use": "Usar",
+    "install": "Instalar",
+    "copyCmd": "Copiar comando",
+    "noOllama": "Consejo: con un proveedor Ollama, AIOMM instala modelos con un clic. Para LM Studio, MLX o whisper.cpp copia el comando de inicio.",
+    "showAll": "Mostrar todos los modelos",
+    "col": {
+      "model": "Modelo",
+      "purpose": "Uso",
+      "fit": "¿Cabe?"
+    },
+    "fit": {
+      "good": "Cabe bien",
+      "tight": "Justo",
+      "tooBig": "Demasiado grande"
+    },
+    "speed": "Velocidad",
+    "quality": "Calidad",
+    "starsAria": "{label}: {n} de 5 estrellas"
+  },
+  "ultra": {
+    "title": "UltraFast",
+    "recommended": "Recomendado: {value}",
+    "useRecommended": "Usar recomendación",
+    "sortSaved": "UltraFast: {n} fotos casi idénticas reciben la descripción de su grupo, sin peticiones de IA adicionales.",
+    "duplicates": {
+      "desc": "Solo compara fotos cuyas huellas comparten un bloque y vídeos de duración similar, y usa menos fotogramas por vídeo nuevo. Las bibliotecas muy grandes se comparan en una fracción del tiempo.",
+      "why": "Se recomienda desactivado: pueden pasarse por alto algunos casi duplicados (copias muy editadas), y los duplicados llevan a borrar archivos."
+    },
+    "sort": {
+      "desc": "La IA describe una sola vez las fotos casi idénticas (ráfagas, copias guardadas de nuevo); el resultado se copia a todo el grupo.",
+      "why": "Se recomienda activado: la IA ve las ráfagas igual de todos modos; ahorra muchas peticiones casi sin pérdida."
+    },
+    "persons": {
+      "desc": "Primero se ejecuta una comprobación de caras rápida y aproximada. Solo las fotos y fotogramas con cara pasan por el modelo completo.",
+      "why": "Se recomienda activado: en bibliotecas grandes la mayoría de fotos no muestra caras y se omiten en milisegundos."
+    },
+    "intro": {
+      "desc": "Usa una rejilla de fotogramas más gruesa (al menos cada 2 s) y una ventana de búsqueda más corta.",
+      "why": "Se recomienda desactivado: el inicio y el final de la intro son menos exactos (±1–2 s), importante al cortar."
+    },
+    "montage": {
+      "desc": "Las tomas borrosas o mal expuestas y las descripciones repetidas se descartan algorítmicamente; la IA planifica con 40 candidatos como máximo.",
+      "why": "Se recomienda activado: el plan es más rápido y barato, las tomas inservibles no se elegirían igualmente."
+    },
+    "maintenance": {
+      "desc": "Comprueba la estructura del archivo (marcadores finales, cabeceras) en lugar de decodificar cada imagen, y omite la comprobación profunda de vídeos y las firmas.",
+      "why": "Se recomienda desactivado: los daños dentro de los datos de imagen solo se detectan con una decodificación completa."
+    },
+    "bgremove": {
+      "desc": "Elimina el fondo sin modelo: el color del borde se toma como fondo y se rellena hacia dentro.",
+      "why": "Se recomienda desactivado: funciona bien con fotos de producto y fondos lisos, pero es tosco en fotos normales."
+    },
+    "upscale": {
+      "desc": "Ampliación clásica con enfoque en lugar del modelo de IA; tarda milisegundos.",
+      "why": "Se recomienda desactivado: el modelo de IA reconstruye detalle real; el método clásico solo amplía."
+    },
+    "img2video": {
+      "desc": "Siempre renderiza un movimiento de cámara local a 720p/24 fps en lugar de usar un modelo generativo.",
+      "why": "Se recomienda desactivado: válido para vistas previas, pero los motores generativos y resoluciones mayores se ven mucho mejor."
+    },
+    "editor": {
+      "desc": "Las acciones rápidas (quitar fondo, ampliar) funcionan sin modelos: instantáneas, pero toscas.",
+      "why": "Se recomienda desactivado: en el editor importa la calidad, y con fotos sueltas los modelos son lo bastante rápidos."
+    },
+    "cover": {
+      "desc": "Decodifica los fotogramas candidatos a menor resolución, busca caras solo en los cuatro mejores y la IA compara solo los seis mejores.",
+      "why": "Se recomienda activado: el mejor fotograma casi siempre está entre los técnicamente mejores."
+    }
+  },
+  "review": {
+    "title": "Revisar resultado",
+    "keep": "Conservar",
+    "discard": "Descartar",
+    "keepAll": "Conservar todo ({n})",
+    "discardAll": "Descartar todo",
+    "pendingN": "{n} por revisar",
+    "keptShort": "{n} conservados",
+    "keptN": "{n} resultados conservados.",
+    "hint": "Compara el resultado con el original y consérvalo o descártalo. No se guarda nada antes de que decidas.",
+    "ready": "{n} resultados listos: revísalos y consérvalos o descártalos.",
+    "clearKept": "Ocultar conservados",
+    "editorAsk": "¿Conservar el resultado de «{op}»?"
+  },
+  "double": {
+    "parallelNote": "Double-Power: {n} peticiones se ejecutan a la vez en ambas IA locales.",
+    "twoLocal": "¿Mucha VRAM o dos tarjetas gráficas? Elige una segunda IA local en «Funciones» (p. ej. un segundo servidor Ollama o LM Studio en el puerto 11435 / otra GPU) y ajusta una etapa a «Ambas IA locales»: el trabajo se reparte y la otra sirve de respaldo.",
+    "needLocal2": "Una etapa usa la segunda IA local, pero en «Funciones» no hay ninguna seleccionada (o es la misma que la primera)."
+  },
+  "phone": {
+    "title": "IA en este móvil",
+    "intro": "Los modelos se ejecutan directamente en este móvil con Google MediaPipe: sin servidor, sin internet tras la descarga, nada sale del dispositivo. Este móvil tiene unos {ram} GB de RAM. Para analizar imágenes (ordenar, duplicados, portada) necesitas Gemma 3n; las tareas de texto (categorías, plan de montaje) también funcionan con los modelos pequeños.",
+    "notLocal": "Otra IA está configurada como IA local: el modelo del móvil se usa como segunda IA local.",
+    "makeLocal": "Usar como IA local",
+    "token": "Token de Hugging Face",
+    "tokenStored": "Token de Hugging Face guardado",
+    "tokenHelp": "Los modelos Gemma necesitan un token gratuito de Hugging Face (huggingface.co → Settings → Access Tokens, lectura) y aceptar la licencia de Gemma en la página del modelo. El token se guarda en el almacén de claves del sistema y solo se envía a huggingface.co.",
+    "tokenSaved": "Token guardado.",
+    "tokenRemoved": "Token eliminado.",
+    "needToken": "Este modelo necesita un token de Hugging Face: introdúcelo arriba primero.",
+    "tooBigTitle": "El modelo necesita más memoria",
+    "tooBigBody": "Este modelo necesita unos {ram} GB de RAM y este móvil tiene {have} GB. Puede ir muy lento o Android puede cerrar la app.",
+    "downloadAnyway": "Descargar igualmente",
+    "ready": "{model} está listo y seleccionado.",
+    "removeTitle": "¿Eliminar {model}?",
+    "removeBody": "Libera unos {gb} GB. Puedes volver a descargarlo cuando quieras.",
+    "providerName": "En este móvil (MediaPipe)",
+    "providerHint": "Se ejecuta en este móvil con MediaPipe. Descarga y elige modelos arriba en «IA en este móvil».",
+    "addLocal": "Añadir un archivo de modelo",
+    "addLocalHelp": "Copia un archivo MediaPipe .task o .litertlm al almacenamiento de la app y lo registra como modelo en el dispositivo. El análisis de imágenes solo funciona si el nombre contiene gemma-3n. Leer el almacenamiento compartido requiere «Acceso a todos los archivos».",
+    "imported": "{file} se copió y quedó seleccionado.",
+    "extraFile": "Añadido desde este móvil",
+    "downloading": "Descargando modelo",
+    "vision": "Imágenes",
+    "tokenShort": "token",
+    "tooBigShort": "Se recomienda más RAM de la que tiene este móvil",
+    "note": "Velocidad y calidad son estimaciones para un móvil de gama media. Una imagen tarda unos segundos; UltraFast ayuda mucho con colecciones grandes. Los modelos se descargan de Hugging Face con sus propias licencias.",
+    "chooseFile": "Elegir archivo de modelo",
+    "chooseFileHelp": "Usa un archivo .task o .litertlm que ya está en este dispositivo. Se guarda la ubicación y no se copia el archivo, para que otras aplicaciones puedan compartirlo.",
+    "sharedTitle": "Archivo de modelo compartido",
+    "referenced": "Compartido desde {path}",
+    "missing": "Este archivo de modelo no está o no se puede leer. Elígelo de nuevo.",
+    "reselect": "Elegir de nuevo",
+    "forgetTitle": "¿Olvidar {model}?",
+    "forgetBody": "AIOMM olvida esta ubicación. El archivo sigue donde está y no se borra.",
+    "forget": "Olvidar ubicación",
+    "shareFallback": "No se pudo abrir el archivo en su sitio. Cópialo al almacenamiento de la aplicación.",
+    "fallbackCopied": "No se pudo abrir el archivo en su sitio, así que se guardó una copia en la aplicación.",
+    "missingStartup": "Falta un archivo de modelo compartido o no se puede leer. Abre los ajustes de IA y elígelo de nuevo.",
+    "badExtension": "Solo se pueden compartir archivos de modelo .task y .litertlm.",
+    "tooSmall": "Este archivo es demasiado pequeño para ser un modelo de MediaPipe.",
+    "notAbsolute": "La ubicación del modelo tiene que ser una ruta completa. Elige el archivo de nuevo.",
+    "copyInstead": "Copiar a la aplicación",
+    "checking": "Comprobando el archivo de modelo…",
+    "opening": "Abriendo el archivo de modelo…",
+    "used": {
+      "text": "usado para texto",
+      "vision": "usado para imágenes"
+    }
+  },
+  "aiTier": {
+    "title": "Select AI Operating Mode",
+    "tier1Title": "Tier 1: Completely Local",
+    "tier1Subtitle": "On-Device / Browser AI (100% private, no servers)",
+    "tier1Desc": "100% private, no servers. Uses WebAssembly & WebGPU/WebGL (ONNX Runtime, Tesseract OCR, face recognition) directly in the browser.",
+    "tier1Badge": "100% Private · No Servers",
+    "tier2Title": "Tier 2: Local Server",
+    "tier2Subtitle": "Ollama / oMLX / LM Studio (Localhost & LAN)",
+    "tier2Desc": "On localhost or home network (e.g., Ollama on 11434, oMLX on 1060, or LM Studio on 1234). Full hardware power without data leakage.",
+    "tier2Badge": "Local / Home LAN",
+    "tier3Title": "Tier 3: Cloud AI",
+    "tier3Subtitle": "OpenAI, Anthropic, fal.ai, Replicate",
+    "tier3Desc": "Connect to leading AI cloud models with your own API key. Maximum quality and modern generative image/video tools.",
+    "tier3Badge": "Cloud · Own Key",
+    "tier4Title": "Tier 4: Without AI",
+    "tier4Subtitle": "Purely Algorithmic (Classical File Management)",
+    "tier4Desc": "All AI models disabled. Pure classical file management (perceptual hashes, EXIF removal, timestamps, regex redaction, FFmpeg). Fast and resource-light.",
+    "tier4Badge": "0% AI · Pure Code",
+    "pill": "Nivel {n}",
+    "selected": "Seleccionado",
+    "select": "Seleccionar",
+    "intro": "Elige entre 4 niveles cuánta IA quieres usar en AIOMM. Puedes cambiarlo en cualquier momento en la cabecera.",
+    "advanced": "Ajustes avanzados de IA (servidores y claves)",
+    "applySelection": "Aplicar selección",
+    "applied": "Modo de IA «{tier}» activado"
+  },
+  "setup": {
+    "welcomeTitle": "Bienvenido a All-in-One Media Manager",
+    "welcomeIntro": "Elige tu modo de IA para empezar. Puedes cambiar todos los ajustes más tarde en cualquier momento.",
+    "chooseMode": "1. Elegir el modo de IA",
+    "files": "Archivos",
+    "filesNative": "Acceso directo (app)",
+    "filesFolder": "Acceso completo a carpetas",
+    "filesUpload": "Subir y descargar",
+    "video": "Vídeo",
+    "videoFfmpeg": "FFmpeg (nativo)",
+    "videoWebcodecs": "WebCodecs (hardware)",
+    "videoCpu": "Software (CPU)",
+    "graphics": "Gráficos",
+    "graphicsWebgpu": "WebGPU",
+    "graphicsWebgl": "WebGL",
+    "tips": "Mostrar ayuda de configuración y consejos del recorrido",
+    "start": "Iniciar AIOMM",
+    "welcomeToast": "¡Bienvenido a AIOMM! «{tier}» está configurado."
+  },
+  "redactUi": {
+    "ready": "Listo para documentos",
+    "langDeuEng": "Alemán + inglés",
+    "langDeu": "Alemán",
+    "langEng": "Inglés",
+    "notPdf": "«{name}» no es un archivo PDF compatible.",
+    "analyzing": "Analizando «{name}» …",
+    "analyzedFound": "«{name}» analizado: {n} hallazgos.",
+    "analyzedFoundOcr": "«{name}» analizado: {n} hallazgos (páginas leídas por OCR: {ocr}).",
+    "analyzedNone": "«{name}» analizado: no se encontraron datos sensibles. Para páginas escaneadas, prueba «Escanear página con OCR».",
+    "analysisDone": "Análisis terminado: {n} hallazgos.",
+    "analysisError": "Error al analizar «{name}»: {msg}",
+    "error": "Error: {msg}",
+    "sensSet": "Sensibilidad: {level}",
+    "sens": {
+      "minimal": "1: Mínima",
+      "low": "2: Baja",
+      "balanced": "3: Estándar",
+      "high": "4: Alta",
+      "maximum": "5: Máxima"
+    },
+    "sensTitle": {
+      "minimal": "Nivel 1 (mínimo):",
+      "low": "Nivel 2 (bajo):",
+      "balanced": "Nivel 3 (estándar):",
+      "high": "Nivel 4 (alto):",
+      "maximum": "Nivel 5 (máximo):"
+    },
+    "sensHint": {
+      "minimal": "Solo datos verificables matemáticamente (IBAN con suma de control, correos, números de documento). Los números de factura (#…) no se tocan.",
+      "low": "Alta precisión para facturas y recibos. Los nombres sueltos solo con contexto de nombre; se ignoran los números de artículo.",
+      "balanced": "Ajuste RGPD recomendado para cartas comerciales, contratos, informes y bajas.",
+      "high": "También encuentra nombres y apellidos sin tratamiento, calles sin número y datos en escaneos borrosos.",
+      "maximum": "Cobertura máxima: tacha todos los posibles candidatos a nombre, números de referencia y escaneos o faxes con mucho ruido."
+    },
+    "ocrRunningPage": "OCR en la página {page} …",
+    "ocrLoadingCore": "Cargando el motor OCR …",
+    "ocrStart": "🔍 Reconocimiento de texto (OCR) iniciado para la página {page} …",
+    "ocrDone": "✅ OCR terminado: {n} hallazgos en la página {page}.",
+    "ocrDoneStatus": "OCR de la página {page} terminado.",
+    "ocrError": "Error de OCR: {msg}",
+    "manualAdded": "Tachado manual añadido.",
+    "manualRemoved": "Tachado manual eliminado.",
+    "manualCleared": "Se eliminaron todos los tachados manuales de la página {page}.",
+    "chooseFirst": "Elige primero un archivo PDF.",
+    "nothingSelected": "No hay hallazgos ni áreas manuales seleccionados para tachar.",
+    "building": "Creando el PDF tachado de «{name}» …",
+    "downloaded": "PDF tachado descargado: {n} áreas tachadas.",
+    "exported": "Tachado y guardado: {file}",
+    "redactError": "Error al tachar: {msg}",
+    "dropAria": "Suelta aquí archivos PDF",
+    "dropTitle": "Suelta aquí un documento PDF",
+    "dropHint": "o elige un archivo del dispositivo: tachado RGPD 100 % local con vista previa",
+    "choosePdf": "Elegir archivo PDF",
+    "loadedDocs": "Documentos cargados ({n})",
+    "addPdf": "Cargar otro PDF",
+    "pagesOne": "1 página",
+    "pagesMany": "{n} páginas",
+    "findingsN": "{n} hallazgos",
+    "analyzingShort": "Analizando …",
+    "removeDoc": "Quitar documento",
+    "prevPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "pageOf": "Página {page} de {total}",
+    "zoomOut": "Alejar (-)",
+    "zoomReset": "Restablecer zoom al 100 %",
+    "zoomIn": "Acercar (+)",
+    "fitWidth": "Ajustar al ancho de página",
+    "width": "Ancho",
+    "drawOn": "✏️ Modo dibujo activado: arrastra un rectángulo sobre el documento.",
+    "drawOff": "Modo dibujo desactivado.",
+    "drawTitle": "Tachar manualmente: arrastra un rectángulo sobre el documento (ratón, lápiz o dedo)",
+    "drawActive": "Dibujo activo",
+    "drawButton": "Tachar manualmente",
+    "ocrPageTitle": "Reconocimiento de texto (OCR) solo para la página mostrada",
+    "ocrRunning": "OCR en curso …",
+    "ocrPageButton": "Escanear página con OCR",
+    "clearManualTitle": "Quitar todos los tachados manuales de esta página",
+    "clearManual": "Borrar manuales ({n})",
+    "entityTitle": "{cat}: «{text}» (clic para activar/desactivar)",
+    "manualBoxTitle": "Tachado manual n.º {n} (clic para quitar)",
+    "removeManual": "Quitar tachado manual",
+    "sensitivity": "Sensibilidad de detección",
+    "forceOcrTitle": "Ejecuta OCR en todas las páginas, aunque ya contengan texto",
+    "forceOcrOn": "OCR forzado en todas las páginas.",
+    "forceOcrOff": "Modo OCR automático.",
+    "forceOcr": "Forzar OCR en todas las páginas",
+    "ocrLangTitle": "Idioma del reconocimiento de texto (se aplica a nuevos análisis)",
+    "ocrLang": "Idioma OCR",
+    "findingsTitle": "Hallazgos: {name}",
+    "selectAll": "Seleccionar todo",
+    "selectNone": "No seleccionar nada",
+    "chipAll": "Todos ({n})",
+    "chipNames": "Nombres ({n})",
+    "chipIbans": "IBAN ({n})",
+    "chipAddresses": "Direcciones ({n})",
+    "chipEmails": "Correos ({n})",
+    "chipNumbers": "Números ({n})",
+    "emptyCat": "No hay hallazgos en esta categoría.",
+    "emptyTip": "Consejo: arrastra un rectángulo en la vista previa para tachar áreas propias.",
+    "colActive": "Activo",
+    "colCategory": "Categoría",
+    "colValue": "Valor detectado",
+    "colPage": "Página",
+    "redactAria": "Tachar {cat} «{text}»",
+    "jumpToPage": "Ir a la página",
+    "pageLink": "Página {page} ↗",
+    "processing": "Procesando …",
+    "download": "Descargar PDF tachado",
+    "summaryNone": "No se encontraron datos sensibles en el documento. Puedes tachar áreas manualmente o forzar el OCR.",
+    "summaryLoaded": "Documento cargado. El análisis empieza en un momento.",
+    "summary": "Áreas a tachar: {n} – {parts}",
+    "sumNames": "nombres: {n}",
+    "sumIbans": "IBAN: {n}",
+    "sumAddresses": "direcciones: {n}",
+    "sumEmails": "correos: {n}",
+    "sumNumbers": "identificadores/números: {n}",
+    "sumManual": "manuales: {n}",
+    "prog": {
+      "tesseractMissing": "No se pudo cargar la biblioteca OCR (Tesseract.js).",
+      "ocrBusy": "OCR en curso …",
+      "loadingCore": "Cargando el motor OCR …",
+      "initOcr": "Inicializando OCR …",
+      "loadingLang": "Cargando datos de idioma …",
+      "prepOcr": "Preparando OCR …",
+      "recognizing": "Reconociendo texto ({pct} %)",
+      "initPool": "Iniciando OCR en paralelo …",
+      "parallel": "Reconociendo texto en paralelo ({n} núcleos) …",
+      "recognized": "Texto reconocido",
+      "ocrPage": "OCR página {page}: {status}",
+      "ocrForPage": "Reconocimiento de texto de la página {page} …",
+      "ocrFailed": "Falló el OCR en la página {page}: {msg}",
+      "pdfjsMissing": "No se pudo cargar la biblioteca PDF (PDF.js).",
+      "reading": "Leyendo datos del PDF …",
+      "analyzePage": "Analizando la página {page} de {total} …",
+      "detectPage": "Buscando hallazgos en la página {page} …",
+      "done": "Análisis terminado.",
+      "notLoaded": "El documento PDF no está cargado.",
+      "pageMissing": "No se encontró la página {page}.",
+      "ocrStart": "Iniciando OCR para la página {page} …",
+      "ocrPageDone": "OCR de la página {page} terminado: {n} hallazgos.",
+      "notAnalyzed": "El documento aún no está cargado o analizado.",
+      "burnPage": "Tachando la página {page} de {total} …",
+      "canvasFailed": "No se pudo crear la superficie de dibujo.",
+      "building": "Creando el documento tachado …",
+      "finished": "¡Listo!",
+      "timeout": "Tiempo agotado (4 minutos)"
+    },
+    "cat": {
+      "name": "Nombre",
+      "first_name": "Nombre de pila",
+      "last_name": "Apellido",
+      "title": "Título / tratamiento",
+      "address": "Dirección",
+      "street": "Calle",
+      "house_number": "Número",
+      "zip_code": "Código postal",
+      "city": "Ciudad",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "iban": "IBAN",
+      "bic": "BIC / SWIFT",
+      "tax_id": "NIF",
+      "social_security_id": "N.º seguridad social",
+      "id": "Documento / ID",
+      "date": "Fecha",
+      "birth_date": "Fecha de nacimiento",
+      "org": "Empresa / organización",
+      "custom": "Identificador / referencia"
+    },
+    "samples": "Cargar cartas de ejemplo"
+  },
+  "ui": {
+    "shell": {
+      "openMenu": "Abrir menú y categorías",
+      "menu": "Menú",
+      "openMenuAria": "Abrir menú",
+      "menuTitle": "Menú y categorías",
+      "website": "Sitio web",
+      "aiommWebsite": "Sitio web de AIOMM",
+      "aiModeTitle": "Elegir el modo de IA (niveles 1–4)",
+      "aiModeAria": "Modo de IA: {mode}",
+      "tier1": "Nivel 1: IA en el navegador",
+      "tier2": "Nivel 2: Servidor local",
+      "tier3": "Nivel 3: IA en la nube",
+      "tier4": "Nivel 4: Sin IA",
+      "checkOk": "Comprobación del navegador: todas las funciones disponibles.",
+      "checkLimited": "Comprobación del navegador: algunas funciones están limitadas.",
+      "checkTitle": "Comprobación del navegador y del sistema",
+      "system": "Sistema",
+      "videoEditor": "Editor de vídeo / intro"
+    },
+    "nav": {
+      "organise": "Organizar medios",
+      "studio": "Estudio y edición",
+      "cleanup": "Limpieza y privacidad",
+      "system": "Sistema y ajustes",
+      "aria": "Navegación principal",
+      "brandSub": "Navegación y herramientas",
+      "close": "Cerrar menú",
+      "home": "Inicio"
+    },
+    "aiTag": {
+      "none": "(sin IA)",
+      "enhanced": "(mejorado con IA)",
+      "required": "(requiere IA)"
+    },
+    "search": {
+      "placeholder": "Buscar herramientas, funciones y ajustes … (⌘K)",
+      "clear": "Borrar búsqueda",
+      "setting": "Ajuste",
+      "none": "No se encontraron herramientas ni ajustes"
+    },
+    "caps": {
+      "fsaName": "Acceso a carpetas (File System Access API)",
+      "fsaOk": "Acceso directo a carpetas (lectura y escritura) disponible.",
+      "fsaWarn": "El navegador no ofrece acceso directo a carpetas. Los archivos se guardan como descargas.",
+      "fsaRec": "Para acceso directo a carpetas con mover y renombrar: Chrome, Edge, Brave o la app de escritorio de AIOMM.",
+      "canvasName": "Renderizado Canvas 2D",
+      "canvasOk": "Canvas 2D activo.",
+      "canvasErr": "No se pudo iniciar Canvas 2D.",
+      "canvasRec": "Permite Canvas en los ajustes del navegador.",
+      "webglName": "WebGL y WebGPU (aceleración por hardware)",
+      "webglOk": "Aceleración por hardware activa ({api}).",
+      "webglWarn": "La aceleración por hardware (WebGL) está desactivada. Los modelos de IA usan el modo CPU/WASM, más lento.",
+      "webglRec": "Activa la aceleración por hardware en los ajustes del navegador (Sistema / aceleración gráfica).",
+      "codecsName": "WebCodecs y MediaRecorder",
+      "codecsOk": "El decodificador de vídeo y MediaRecorder del navegador están disponibles.",
+      "codecsFfmpeg": "FFmpeg nativo disponible.",
+      "codecsWarn": "La decodificación de vídeo en el navegador es limitada.",
+      "codecsRec": "Usa un navegador con WebCodecs/MediaRecorder o la app de escritorio de AIOMM con FFmpeg nativo.",
+      "idbName": "IndexedDB y almacenamiento local",
+      "idbOk": "Base de datos local de medios lista.",
+      "idbErr": "IndexedDB está bloqueado (p. ej. en una ventana privada).",
+      "idbRec": "Permite cookies y almacenamiento local para este sitio.",
+      "aiName": "Accesibilidad del servidor de IA",
+      "aiNone": "No hay ningún servidor de IA local accesible.",
+      "aiOff": "Modo «Sin IA» activo: todas las funciones son puramente algorítmicas.",
+      "aiPort": "El servidor local en el puerto {port} responde.",
+      "aiConfigured": "Hay proveedores de IA configurados.",
+      "aiRec": "Inicia Ollama con OLLAMA_ORIGINS=\"*\" ollama serve o revisa tu servidor oMLX o LM Studio.",
+      "reqName": "Se necesita un modelo de IA",
+      "reqMsg": "El editor de imágenes con IA necesita un modelo de IA activo (nivel 1, 2 o 3). No está disponible en el modo «Sin IA» (nivel 4).",
+      "reqRec": "Cambia al nivel 1, 2 o 3 con el chip de IA de la cabecera.",
+      "unavailable": "No disponible",
+      "limited": "Limitado",
+      "solution": "Solución:",
+      "openAi": "Abrir ajustes de IA",
+      "proceed": "Continuar de todos modos"
+    },
+    "settings": {
+      "tabGeneral": "General",
+      "tabScan": "Escaneo y carpetas",
+      "tabVideo": "Vídeo y audio",
+      "tabAi": "IA y modelos",
+      "tabFiles": "Archivos y limpieza",
+      "tabData": "Almacenamiento y base de datos",
+      "tabHistory": "Historial",
+      "filter": "Filtrar ajustes …",
+      "searchAria": "Buscar ajustes",
+      "clearSearch": "Borrar búsqueda",
+      "categories": "Categorías de ajustes",
+      "aiKeys": "Servidores y claves de IA",
+      "permissions": "Permisos",
+      "results": "Resultados de búsqueda ({n})",
+      "hits": "Coincidencias para «{q}»:",
+      "noMatch": "Ningún ajuste coincide con «{q}».",
+      "resetFilter": "Restablecer filtro",
+      "general": "Ajustes generales",
+      "scanTitle": "Escaneo y carpetas",
+      "scanDesc": "Controla la búsqueda de archivos y la lectura de carpetas.",
+      "videoTitle": "Decodificación de vídeo y audio",
+      "aiTitle": "IA y modelos (ajuste fino)",
+      "openServers": "Abrir servidores y conexiones",
+      "aiDesc": "Ajuste fino de límites de tokens, tamaños de imagen y Double Power. Los servidores y modelos se gestionan en",
+      "aiLink": "Conexiones de IA",
+      "filesTitle": "Archivos y limpieza",
+      "filesDesc": "Qué ocurre al borrar o mover archivos.",
+      "dataTitle": "Almacenamiento y base de datos",
+      "tourReset": "Recorrido restablecido",
+      "historyDesc": "Registro de las últimas operaciones con archivos, con deshacer."
+    },
+    "dup": {
+      "p100": "Idéntico",
+      "p99": "Casi idéntico",
+      "p95": "Muy similar",
+      "p90": "Similar",
+      "p80": "Amplio / ráfagas",
+      "p70": "Muy amplio / motivo",
+      "s100": "Comparación exacta de bytes/hash",
+      "s99": "Diferencias mínimas de compresión",
+      "s95": "Matices de color y brillo",
+      "s90": "Filtros ligeros o recortes",
+      "s80": "Varias tomas, ráfagas",
+      "s70": "Mismo motivo, otro ángulo",
+      "d100": "Comparación exacta de bytes/hash (sin diferencias)",
+      "d98": "Diferencias mínimas de compresión (casi indistinguibles)",
+      "d93": "Matices de color y brillo (ligeras diferencias de exposición)",
+      "d88": "Filtros ligeros o recortes",
+      "d78": "Amplio: varias tomas y ráfagas",
+      "d70": "Muy amplio: mismo motivo desde otro ángulo",
+      "scale70": "Motivo",
+      "scale80": "Ráfagas",
+      "scale90": "Similar",
+      "scale95": "Muy similar",
+      "scale100": "Idéntico"
+    },
+    "aiCfg": {
+      "tokenLabel": "Token de API / bearer (p. ej. para oMLX en el puerto 1060 u OpenAI)",
+      "tokenHint": "💡 Para servidores como oMLX (Apple Silicon, puerto 1060) o proxys protegidos de OpenAI, introduce aquí el token; si no, el servidor responde con HTTP 401.",
+      "corsTitle": "Usar Ollama en el navegador (CORS)",
+      "corsBody": "Ollama bloquea por defecto las peticiones del navegador (CORS). Para que All-in-One Media Manager en el navegador acceda a tu Ollama local (puerto 11434), inicia Ollama en una terminal así:",
+      "copied": "Comando copiado.",
+      "copy": "Copiar",
+      "windows": "En Windows (PowerShell):",
+      "test": "Probar la conexión con Ollama y CORS",
+      "ok": "Ollama accesible (CORS OK)",
+      "blocked": "CORS bloqueado o no accesible",
+      "keySaved": "Token de API/bearer guardado",
+      "keyLabel": "Clave de API / token bearer (OpenAI, oMLX, nube)",
+      "keyHint": "Se envía como token bearer con las peticiones HTTP. Necesario para oMLX, OpenAI y proveedores en la nube."
+    },
+    "aiErr": {
+      "unauthorized": "HTTP 401: se necesita un token de API/bearer (p. ej. para oMLX en el puerto {port}). Introduce el token.",
+      "ollamaUnreachable": "Ollama en {host} no es accesible. El acceso desde el navegador necesita CORS: inicia Ollama con OLLAMA_ORIGINS=\"*\" ollama serve.",
+      "serverUnreachable": "El servidor en {host} no es accesible (CORS bloqueado o servidor apagado). En LM Studio activa CORS; en oMLX revisa el token y CORS.",
+      "ollamaHttp": "Ollama respondió con HTTP {status}.",
+      "ollamaOk": "Conectado: Ollama funciona y CORS está activo ({n} modelos: {models}).",
+      "noModels": "ningún modelo cargado",
+      "ollamaBlocked": "Ollama bloquea las peticiones del navegador (CORS) o no está en marcha. Inicia Ollama en una terminal con: OLLAMA_ORIGINS=\"*\" ollama serve"
+    },
+    "script": {
+      "loadFailed": "No se pudo cargar el script: {src}"
+    },
+    "misc": {
+      "unknownError": "Error desconocido",
+      "notice": "Aviso: {msg}",
+      "error": "Error: {msg}",
+      "files": "Archivos",
+      "offLocal": "100 % local, sin modelos",
+      "tips": "Ayuda de configuración y consejos",
+      "tipsOn": "Ayuda de configuración activada",
+      "tipsOff": "Ayuda de configuración desactivada",
+      "privacyChip": "RGPD y privacidad",
+      "archChip": "Arquitectura y licencias",
+      "filesN": "{n} archivos",
+      "remaining": "Restante: ~{s} s"
+    }
+  },
+  "ve": {
+    "track": {
+      "text": "Pista 1: Texto y títulos",
+      "image": "Pista 2: Imágenes y superposiciones",
+      "video2": "Pista 3: Vídeo 2 (PIP / B-roll)",
+      "video1": "Pista 4: Vídeo 1 (pista principal)",
+      "audio1": "Pista 5: Audio 1 (sonido / voz)",
+      "audio2": "Pista 6: Audio 2 (música / efectos)",
+      "videoN": "Pista de vídeo {n}",
+      "audioN": "Track Audio {n}",
+      "textN": "Track Text {n}",
+      "imageN": "Track Image {n}",
+      "delTrack": "Delete track"
+    },
+    "msg": {
+      "clipRemoved": "Clip eliminado",
+      "trackAdded": "Nueva pista «Vídeo {n}» añadida",
+      "videoOnly": "Los clips de vídeo solo se pueden mover a pistas de vídeo",
+      "audioOnly": "Los clips de audio solo se pueden mover a pistas de audio",
+      "movedTo": "Movido a: {track}",
+      "copyName": "{name} (copia)",
+      "duplicated": "Clip duplicado",
+      "noClipAtPlayhead": "No hay ningún clip en el cabezal de reproducción",
+      "playheadInClip": "El cabezal debe estar dentro del clip",
+      "partName": "{name} parte 2",
+      "splitDone": "Clip dividido en el cabezal",
+      "selectFirst": "Selecciona primero un clip",
+      "playheadInSelected": "El cabezal debe estar dentro del clip seleccionado",
+      "inSet": "Punto de entrada fijado",
+      "outSet": "Punto de salida fijado",
+      "textAdded": "Clip de texto añadido",
+      "videoImported": "Vídeo importado ({file})",
+      "imageImported": "Imagen importada ({file})",
+      "audioImported": "Audio importado ({file})",
+      "demoLoaded": "Proyecto de demostración con 6 pistas cargado",
+      "reset": "Proyecto restablecido",
+      "exportCancelled": "Exportación cancelada",
+      "exportDone": "Vídeo exportado",
+      "exportError": "Error de exportación: {msg}",
+      "exportUnsupported": "Este navegador no puede crear vídeos. Usa una versión actual de Chrome, Edge, Firefox o Safari.",
+      "exportSwitched": "Este navegador no admite {format}: el vídeo se guarda como {other}.",
+      "trackDeleted": "Track “{label}” deleted",
+      "cantDeleteLastTrack": "At least one track must remain",
+      "reversedSet": "Reverse playback enabled",
+      "speedSet": "Speed set to {speed}x",
+      "aiDenoiseSuccess": "AI audio enhancement applied successfully"
+    },
+    "def": {
+      "titleName": "Cartela de título",
+      "titleText": "El título de mi vídeo",
+      "lowerName": "Rótulo inferior",
+      "lowerText": "Nombre | Cargo",
+      "captionName": "Subtítulo",
+      "captionText": "Este paso se ejecuta por completo en el navegador.",
+      "introName": "Título de intro",
+      "introText": "BIENVENIDO AL EDITOR DE VÍDEO DE AIOMM",
+      "featureName": "Rótulo inferior con funciones",
+      "featureText": "6 pistas · cortes · transiciones · escalado · exportación 4K (sin IA)",
+      "watermark": "Marca de agua de AIOMM",
+      "pip": "Cámara de información PIP",
+      "main1": "Vídeo principal clip 1",
+      "main2": "Vídeo principal clip 2"
+    },
+    "ui": {
+      "title": "Editor de vídeo",
+      "badge": "(sin IA) · 100 % en el navegador",
+      "subtitle": "6 pistas · cortes · transiciones · escalado · exportación en el navegador",
+      "addVideo": "+ Vídeo",
+      "addImage": "+ Imagen",
+      "addAudio": "+ Audio",
+      "addText": "+ Texto",
+      "demo": "Proyecto de demostración",
+      "export": "Exportar",
+      "clear": "Vaciar proyecto",
+      "toStart": "Al inicio (0:00)",
+      "back1": "1 s atrás (←)",
+      "pause": "Pausa (espacio)",
+      "play": "Reproducir (espacio)",
+      "fwd1": "1 s adelante (→)",
+      "toEnd": "Al final",
+      "safeAreas": "Zonas seguras de título y acción",
+      "previewSize": "Tamaño de la vista previa",
+      "sizeFit": "Tamaño: ajustar",
+      "size": "Tamaño: {pct} %",
+      "soundOn": "Sonido activado",
+      "soundOff": "Sonido desactivado",
+      "duplicate": "Duplicar",
+      "delete": "Eliminar",
+      "secCut": "Corte y tiempo",
+      "start": "Inicio (s)",
+      "duration": "Duración (s)",
+      "split": "Dividir (C)",
+      "inHere": "Punto de entrada aquí ([)",
+      "outHere": "Punto de salida aquí (])",
+      "secScale": "Escala y posición",
+      "pip": "25 % (PIP)",
+      "fit": "Ajustar",
+      "zoom": "Zoom / escala",
+      "posX": "Posición X (%)",
+      "posY": "Posición Y (%)",
+      "opacity": "Opacidad",
+      "secTransition": "Transición",
+      "type": "Tipo",
+      "trCut": "Corte seco",
+      "trCross": "Fundido encadenado",
+      "trBlack": "Fundido a negro",
+      "trIn": "Aparición gradual",
+      "trDuration": "Duración de la transición",
+      "secText": "Propiedades del texto",
+      "content": "Contenido",
+      "fontSize": "Tamaño de fuente",
+      "font": "Fuente",
+      "fontSans": "Sans-serif (estándar)",
+      "fontSerif": "Serif (elegante)",
+      "fontMono": "Monoespaciada (código)",
+      "fontImpact": "Impact (negrita)",
+      "textColor": "Color del texto",
+      "bgColor": "Color de fondo",
+      "top": "Arriba",
+      "middle": "Centro",
+      "lowerThird": "Rótulo inferior",
+      "caption": "Subtítulo",
+      "secVolume": "Volumen del clip",
+      "volume": "Volumen",
+      "noClip": "Ningún clip seleccionado",
+      "noClipHint": "Haz clic en un clip de la línea de tiempo para recortarlo, escalarlo, añadirle transiciones o editarlo.",
+      "keySpace": "Espacio",
+      "hintPlay": "Reproducir / pausa",
+      "hintCut": "Cortar en el cabezal",
+      "hintInOut": "Fijar punto de entrada/salida",
+      "hintJump": "Saltar 1 segundo",
+      "splitTitle": "Dividir el clip en el cabezal (C)",
+      "addTrack": "Add Track",
+      "zoomOut": "Alejar",
+      "zoomIn": "Acercar",
+      "trackHeader": "Pista / controles",
+      "trackOn": "Activar pista",
+      "trackOff": "Silenciar / ocultar pista",
+      "soloOff": "Solo desactivado",
+      "soloOn": "Solo activado",
+      "volumePct": "Volumen: {pct} %",
+      "opacityPct": "Opacidad: {pct} %",
+      "trimIn": "Recortar punto de entrada",
+      "trimOut": "Recortar punto de salida",
+      "exportTitle": "Exportar vídeo",
+      "exportBadge": "(sin IA) · motor web",
+      "resolution": "Resolución",
+      "fps": "FPS",
+      "fps30": "30 fps (estándar)",
+      "fps24": "24 fps (cine)",
+      "fps60": "60 fps (fluido)",
+      "format": "Formato",
+      "bitrate": "Tasa de bits / calidad",
+      "brHigh": "Alta (12 Mbps)",
+      "brStd": "Estándar (6 Mbps)",
+      "brLow": "Compacta (3 Mbps)",
+      "withAudio": "Incluir audio",
+      "projDuration": "Duración del proyecto:",
+      "rendering": "Renderizado:",
+      "renderInfo": "100 % en el navegador con MediaRecorder, sin subir nada a un servidor.",
+      "renderingNow": "Renderizando el vídeo …",
+      "exportOk": "¡Exportación terminada!",
+      "exportOkHint": "Tu vídeo se ha renderizado directamente en el navegador y está listo.",
+      "startRender": "Empezar a renderizar",
+      "newExport": "Nueva exportación",
+      "downloadNow": "Descargar ahora",
+      "ctxSplit": "Dividir en el cabezal (C)",
+      "ctxDuplicate": "Duplicar clip",
+      "ctxMove": "Mover a otra pista:",
+      "ctxNewTrack": "+ Añadir una pista de vídeo",
+      "ctxScale": "Escala / tamaño de imagen:",
+      "ctxPip": "25 % PIP",
+      "ctxDelete": "Eliminar clip",
+      "guides": "Guías",
+      "splitShort": "Dividir",
+      "inPoint": "Entrada",
+      "outPoint": "Salida",
+      "shadow": "Sombra",
+      "cut": "Cortar (C)",
+      "addTrackShort": "+ Pista de vídeo",
+      "timeline": "Línea de tiempo ({n} pistas)",
+      "aspect": "Aspect Ratio",
+      "aspect16_9": "16:9 (Landscape)",
+      "aspect9_16": "9:16 (Story / TikTok)",
+      "aspect1_1": "1:1 (Square)",
+      "aspect4_5": "4:5 (Social Feed)",
+      "aspect4_3": "4:3 (Classic)",
+      "aspect21_9": "21:9 (Ultrawide)",
+      "trFadeWhite": "Fade to White",
+      "trWipeLeft": "Wipe Left",
+      "trWipeRight": "Wipe Right",
+      "trWipeUp": "Wipe Up",
+      "trWipeDown": "Wipe Down",
+      "trSlideLeft": "Slide Left",
+      "trSlideRight": "Slide Right",
+      "trZoomIn": "Zoom In",
+      "trZoomOut": "Zoom Out",
+      "trDissolve": "Dissolve",
+      "reverse": "Reverse Playback",
+      "speed": "Playback Speed",
+      "flipH": "Flip Horizontal",
+      "flipV": "Flip Vertical",
+      "resetTransform": "Reset Transform",
+      "addVideoTrack": "Video Track",
+      "addAudioTrack": "Audio Track",
+      "addTextTrack": "Text Track",
+      "addImageTrack": "Image Track",
+      "deleteTrack": "Delete Track",
+      "shortcuts": "Shortcuts",
+      "shortcutsTitle": "Keyboard Shortcuts & Navigation",
+      "shortcutsCategoryPlayback": "Playback & Navigation",
+      "shortcutsCategoryEdit": "Editing & Cutting",
+      "shortcutsCategoryTimeline": "Timeline & Zoom",
+      "shortcutsCategoryView": "View & Tools",
+      "undock": "Undock",
+      "dockBack": "Dock back",
+      "undockedPreview": "Preview window is undocked",
+      "undockedTimeline": "Timeline is undocked",
+      "undockedInspector": "Inspector is undocked",
+      "load": "System Load",
+      "loadOptimal": "Optimal",
+      "loadModerate": "Moderate",
+      "loadHigh": "High",
+      "renderTime": "Render time",
+      "dbMeter": "dB Meter",
+      "spectrometer": "Spectrometer",
+      "denoiser": "Denoiser",
+      "noiseGate": "Noise Gate Threshold",
+      "highPass": "High-pass filter (Rumble)",
+      "lowPass": "Low-pass filter (Hiss)",
+      "aiOptimize": "✨ Optimize with AI",
+      "aiAudioModalTitle": "AI Audio Enhancement",
+      "aiVoiceIsolate": "Isolate Voice & Remove Noise",
+      "aiDeReverb": "Reduce Room Reverb",
+      "aiNormalize": "Auto Loudness Normalization",
+      "applyAi": "Apply AI Filter",
+      "greenscreen": "Greenscreen / Chroma Key",
+      "chromaKeyEnable": "Enable Chroma Key",
+      "chromaKeyColor": "Key Color",
+      "chromaKeyTolerance": "Tolerance",
+      "chromaKeySmoothness": "Edge Smoothness",
+      "colorGreen": "Green",
+      "colorBlue": "Blue",
+      "colorMagenta": "Magenta",
+      "colorCustom": "Custom Color",
+      "canvasMoveHint": "Drag and scale elements directly in the preview",
+      "scaleWidth": "Ancho (X)",
+      "scaleHeight": "Alto (Y)",
+      "forward": "Reproducir normal",
+      "optimizing": "Optimizando...",
+      "scPlayPause": "Reproducir / Pausa",
+      "scShuttle": "Lanzadera (Rebobinar / Parar / Avanzar)",
+      "scJump": "Saltar 1 segundo (Shift: 5 segundos)",
+      "scStartEnd": "Ir al inicio / fin",
+      "scMute": "Silenciar audio",
+      "scSplit": "Dividir clip en el cabezal",
+      "scInOut": "Fijar punto de entrada / salida",
+      "scDuplicate": "Duplicar clip seleccionado",
+      "scResetTransform": "Restablecer transformación",
+      "scDelete": "Eliminar clip",
+      "scTimelineZoom": "Acercar / alejar línea de tiempo",
+      "scTimelineReset": "Restablecer zoom de línea de tiempo",
+      "scPinchZoom": "Zoom continuo pellizcando",
+      "colorGrading": "Gradación de color y ajustes",
+      "resetColor": "Restablecer colores",
+      "reset": "Restablecer",
+      "lutPresets": "Ajustes LUT / Filtros",
+      "lutNone": "Normal",
+      "lutCinematic": "Cinematográfico",
+      "lutTealOrange": "Teal & Naranja",
+      "lutVintage": "Vintage",
+      "lutNoir": "Noir (B/N)",
+      "lutWarmSunset": "Atardecer cálido",
+      "lutCyberpunk": "Cyberpunk",
+      "lutVibrant": "Vibrante",
+      "lutFaded": "Atenuado",
+      "exposure": "Exposición",
+      "brightness": "Brillo",
+      "contrast": "Contraste",
+      "saturation": "Saturación",
+      "temperature": "Temperatura",
+      "tint": "Tinte",
+      "sepia": "Sepia",
+      "undockedTimelineTitle": "Línea de tiempo",
+      "undockedInspectorTitle": "Propiedades y filtros",
+      "popout": "Abrir en una ventana aparte",
+      "scJog": "1 fotograma atrás / adelante (jog)",
+      "scFullscreen": "Alternar vista previa a pantalla completa",
+      "scUndo": "Deshacer",
+      "scRedo": "Rehacer",
+      "scDeselect": "Quitar selección",
+      "preview": "Vista previa"
+    }
+  },
+  "media": {
+    "unsupported": "El navegador no puede abrir este formato de imagen ({format})",
+    "notAvailable": "El archivo ya no está disponible en esta sesión: vuelve a añadir la carpeta."
+  },
+  "access": {
+    "title": "Se necesita acceso a tus archivos",
+    "text": "Para ordenar tus fotos y vídeos, Media Manager necesita acceso a tu almacenamiento.",
+    "open": "Abrir permisos",
+    "retry": "Comprobar de nuevo",
+    "details": "Detalles"
+  }
+}

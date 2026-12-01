@@ -1,0 +1,36 @@
+{
+  "_comment": "Shared test vectors for the AI reply handling in src-tauri/src/ai/client.rs and src/web/ai.ts (code review K19/K20). Both test suites read this file, so the two implementations cannot drift apart.",
+  "stripThink": [
+    ["plain answer", "plain answer"],
+    ["<think>reasoning</think>answer", "answer"],
+    ["<think>a</think>x<think>b</think>y", "xy"],
+    ["answer<think>unfinished reasoning", "answer"],
+    ["reasoning without opening tag</think>answer", "answer"],
+    ["a</think>b<think>c</think>d", "bd"],
+    ["", ""]
+  ],
+  "extractJson": [
+    ["{\"a\":1}", {"a": 1}],
+    ["```json\n{\"a\":1}\n```", {"a": 1}],
+    ["Sure! [1,2]", [1, 2]],
+    ["<think>maybe {\"x\":0}</think>\n{\"a\":2}", {"a": 2}],
+    ["reasoning…</think>{\"a\":3}", {"a": 3}],
+    ["nothing", null],
+    ["", null],
+    ["<think>only reasoning {\"x\":1}</think>", null]
+  ],
+  "ollamaReply": [
+    [{"message": {"content": "hello"}}, "hello", false],
+    [{"message": {"content": "", "thinking": "{\"a\":1}"}}, "{\"a\":1}", true],
+    [{"message": {"content": "  ", "thinking": "  "}}, "", false],
+    [{"message": {}}, "", false],
+    [{}, "", false]
+  ],
+  "cacheable": [
+    ["text", false, true],
+    ["   ", false, false],
+    ["{\"a\":1}", true, true],
+    ["not json", true, false],
+    ["<think>{\"a\":1}</think>", true, false]
+  ]
+}

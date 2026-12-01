@@ -1,0 +1,18 @@
+# .gitleaksignore – geprüfte Altlasten in der Historie (Format <commit>:<datei>:<regel>:<zeile>).
+# Nur nach Prüfung eintragen, nie ungeprüft aus SECRETS_SCAN_FINGERPRINTS übernehmen. Werte stehen hier nie.
+
+# Fehlalarm (27.11.2026): Regel passwort-zuweisung in i18n-UI-Texten
+# (z. B. Beschriftungen „API-Schlüssel“, „Hugging-Face-Token“) – kein Geheimnis.
+# Dieselben 11 Fundstellen in v1.0.0 (Commit unten) und später in v1.0.1 mit verschobenen Zeilen.
+# Die Regel selbst bleibt unverändert scharf.
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:493
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:591
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:657
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:2627
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:2628
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:2629
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/de.json:passwort-zuweisung:3027
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/es.json:passwort-zuweisung:493
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/es.json:passwort-zuweisung:657
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/fr.json:passwort-zuweisung:493
+b4f80a7c0e0c86f146721a65296051af64779095:src/lib/i18n/pt.json:passwort-zuweisung:493

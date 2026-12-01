@@ -1,0 +1,13 @@
+# Erwartete öffentliche Release-Dateien von AIOMM (eine Zeile je Datei, {version} = Version X.Y.Z). Der Publish-Job
+# prüft, dass jede genau einmal vorhanden ist und keine andere Datei dabei ist; fehlt eine, gibt es kein Release
+# (weder Forgejo noch GitHub). SHA256SUMS.txt (und SHA256SUMS.txt.minisig) erzeugt der Publish-Job selbst.
+AIOMM-Android-arm64-v8a-{version}.apk
+AIOMM-Android-armeabi-v7a-{version}.apk
+AIOMM-macOS-universal-{version}.dmg
+AIOMM-iOS-unsigned-{version}.ipa
+AIOMM-Windows-x64-setup-{version}.exe
+AIOMM-Windows-ARM64-setup-{version}.exe
+AIOMM-Linux-x86_64-{version}.deb
+AIOMM-Linux-Portable-{version}.tar.gz
+# Nur privat (Play Store, nie öffentlich, zählt nicht zum Gate des öffentlichen Releases):
+privat: AIOMM-PlayStore-{version}.aab

@@ -1,0 +1,248 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "file": "Beispielbrief.pdf",
+   "kind": "pdf",
+   "mtime": 1741766400000,
+   "tags": [
+    "redact"
+   ]
+  },
+  {
+   "file": "Beispielbrief_Scan.pdf",
+   "kind": "pdf",
+   "mtime": 1741966200000,
+   "tags": [
+    "redact",
+    "scan"
+   ]
+  },
+  {
+   "file": "Blume.jpg",
+   "kind": "image",
+   "mtime": 1745133300000,
+   "tags": [
+    "nature"
+   ]
+  },
+  {
+   "file": "Douglass_Ambrotypie_1856.jpg",
+   "kind": "image",
+   "mtime": 1746093600000,
+   "tags": [
+    "person",
+    "public-domain"
+   ]
+  },
+  {
+   "file": "DSC_0815.jpg",
+   "kind": "image",
+   "mtime": 1693676490000,
+   "tags": [
+    "duplicate",
+    "gps"
+   ]
+  },
+  {
+   "file": "DSC_0815_bearbeitet.jpg",
+   "kind": "image",
+   "mtime": 1693676490000,
+   "tags": [
+    "duplicate-similar"
+   ]
+  },
+  {
+   "file": "Fraktal.mp4",
+   "kind": "video",
+   "mtime": 1738490400000,
+   "tags": [
+    "video",
+    "audio",
+    "duplicate"
+   ]
+  },
+  {
+   "file": "Fraktal_klein.mp4",
+   "kind": "video",
+   "mtime": 1738490700000,
+   "tags": [
+    "video",
+    "duplicate-similar"
+   ]
+  },
+  {
+   "file": "Hochformat.jpg",
+   "kind": "image",
+   "mtime": 1745215200000,
+   "tags": [
+    "portrait"
+   ]
+  },
+  {
+   "file": "IMG-20240512-WA0003.jpg",
+   "kind": "image",
+   "mtime": 1715518980000,
+   "tags": [
+    "nature"
+   ]
+  },
+  {
+   "file": "IMG_2041 Kopie.JPG",
+   "kind": "image",
+   "mtime": 1720945325000,
+   "tags": [
+    "duplicate-exact"
+   ]
+  },
+  {
+   "file": "IMG_2041.JPG",
+   "kind": "image",
+   "mtime": 1720945325000,
+   "tags": [
+    "duplicate",
+    "gps",
+    "travel"
+   ]
+  },
+  {
+   "file": "Lincoln_sitzend_1864.jpg",
+   "kind": "image",
+   "mtime": 1746093600000,
+   "tags": [
+    "person",
+    "public-domain"
+   ]
+  },
+  {
+   "file": "Musik.m4a",
+   "kind": "audio",
+   "mtime": 1740999600000,
+   "tags": [
+    "music",
+    "video-editor"
+   ]
+  },
+  {
+   "file": "Panorama.jpg",
+   "kind": "image",
+   "mtime": 1722510000000,
+   "tags": [
+    "panorama"
+   ]
+  },
+  {
+   "file": "Portraet_Douglass_1862.jpg",
+   "kind": "image",
+   "mtime": 1746093600000,
+   "tags": [
+    "person",
+    "public-domain"
+   ]
+  },
+  {
+   "file": "Portraet_Douglass_1879.jpg",
+   "kind": "image",
+   "mtime": 1746093600000,
+   "tags": [
+    "person",
+    "public-domain"
+   ]
+  },
+  {
+   "file": "Portraet_Lincoln_1863.jpg",
+   "kind": "image",
+   "mtime": 1746093600000,
+   "tags": [
+    "person",
+    "public-domain"
+   ]
+  },
+  {
+   "file": "Portraet_Lincoln_1864.jpg",
+   "kind": "image",
+   "mtime": 1746093600000,
+   "tags": [
+    "person",
+    "public-domain"
+   ]
+  },
+  {
+   "file": "QR-Code.png",
+   "kind": "image",
+   "mtime": 1736323800000,
+   "tags": [
+    "png-palette"
+   ]
+  },
+  {
+   "file": "Screenshot 2025-01-08 um 09.14.22.png",
+   "kind": "image",
+   "mtime": 1736324062000,
+   "tags": [
+    "png-alpha",
+    "screenshot"
+   ]
+  },
+  {
+   "file": "Stadt_bei_Nacht.jpg",
+   "kind": "image",
+   "mtime": 1671912600000,
+   "tags": [
+    "gps",
+    "night"
+   ]
+  },
+  {
+   "file": "Strand_klein.jpg",
+   "kind": "image",
+   "mtime": 1720945325000,
+   "tags": [
+    "duplicate-similar"
+   ]
+  },
+  {
+   "file": "Unterbelichtet.jpg",
+   "kind": "image",
+   "mtime": 1671912760000,
+   "tags": [
+    "dark"
+   ]
+  },
+  {
+   "file": "Urlaub_Clip.mp4",
+   "kind": "video",
+   "mtime": 1721061000000,
+   "tags": [
+    "video",
+    "audio"
+   ]
+  },
+  {
+   "file": "Vorschaubild.jpg",
+   "kind": "image",
+   "mtime": 1745133300000,
+   "tags": [
+    "small"
+   ]
+  },
+  {
+   "file": "Wald_unscharf.jpg",
+   "kind": "image",
+   "mtime": 1715518989000,
+   "tags": [
+    "blurry"
+   ]
+  },
+  {
+   "file": "Zwei_Personen.jpg",
+   "kind": "image",
+   "mtime": 1746180000000,
+   "tags": [
+    "person",
+    "public-domain",
+    "group"
+   ]
+  }
+ ]
+}

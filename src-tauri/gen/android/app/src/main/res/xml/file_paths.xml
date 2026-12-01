@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AIO-11: only the app's own folders are shareable through the FileProvider – no "external-path ." (the whole
+     shared storage). The WebView camera capture (RustWebChromeClient.createImageFile) writes into
+     getExternalFilesDir(Pictures); everything else uses the cache. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+  <external-files-path name="my_images" path="Pictures/" />
+  <cache-path name="my_cache_images" path="." />
+</paths>

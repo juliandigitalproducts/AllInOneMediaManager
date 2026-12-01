@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Copyright (C) 2026 Julian Digital Products -->
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All-in-One Media Manager</title>
+  <meta name="description" content="Open-Source-Medienverwaltung: Duplikate finden, sortieren, Personen erkennen – mit lokaler oder eigener KI. Datenschutz zuerst." />
+  <link rel="icon" href="app/icon.png" />
+  <style>
+    :root { --bg:#fbf8ff; --fg:#1b1b21; --muted:#46464f; --card:#efedf6; --primary:#4a5c92; --on-primary:#fff; --accent:#dfe1f9; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#121318; --fg:#e3e1e9; --muted:#c6c5d0; --card:#1f1f25; --primary:#b4c5ff; --on-primary:#1a2d60; --accent:#33416b; } }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+    main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    header img { width:56px; height:56px; border-radius:16px; }
+    header h1 { font-size: 26px; margin:0; flex:1; min-width: 220px; }
+    .lang button { border:1px solid var(--muted); background:none; color:var(--fg); border-radius:16px; padding:4px 12px; cursor:pointer; }
+    .lang button[aria-pressed="true"] { background: var(--accent); }
+    .hero { margin: 32px 0; padding: 28px; border-radius: 28px; background: var(--accent); }
+    .hero h2 { font-size: clamp(24px, 4vw, 36px); margin: 0 0 8px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding: 12px 22px; border-radius: 24px; background: var(--primary); color: var(--on-primary); text-decoration:none; font-weight:600; margin: 8px 8px 0 0; }
+    .btn.outline { background:none; color: var(--fg); border:1px solid var(--muted); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border-radius: 18px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    h2.section { margin: 40px 0 12px; font-size: 22px; }
+    footer { margin-top: 48px; font-size: 13px; color: var(--muted); display:flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: inherit; }
+    small.note { display:block; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="app/icon.png" alt="" />
+    <h1>All-in-One Media Manager</h1>
+    <div class="lang"><button data-l="de">Deutsch</button> <button data-l="en">English</button></div>
+  </header>
+
+  <section class="hero">
+    <h2 data-i="heroTitle"></h2>
+    <p data-i="heroText"></p>
+    <a class="btn" href="app/" data-i="openWeb"></a>
+    <a class="btn outline" href="#download" data-i="download"></a>
+    <small class="note" data-i="privacyNote"></small>
+  </section>
+
+  <h2 class="section" data-i="featuresTitle"></h2>
+  <div class="grid" id="features"></div>
+
+  <h2 class="section" id="download" data-i="download"></h2>
+  <div class="grid">
+    <div class="card"><h3>Windows</h3><p><a href="https://git.juliandigitalproducts.de/jdaniels/AllInOneMediaManager/releases/download/v{{VERSION}}/AIOMM-Windows-x64-setup-{{VERSION}}.exe">x64 (Intel/AMD)</a> · <a href="https://git.juliandigitalproducts.de/jdaniels/AllInOneMediaManager/releases/download/v{{VERSION}}/AIOMM-Windows-ARM64-setup-{{VERSION}}.exe">ARM64</a></p></div>
+    <div class="card"><h3>macOS</h3><p><a href="https://git.juliandigitalproducts.de/jdaniels/AllInOneMediaManager/releases/download/v{{VERSION}}/AIOMM-macOS-universal-{{VERSION}}.dmg">Apple Silicon + Intel (Universal)</a></p></div>
+    <div class="card"><h3>Android</h3><p><a href="https://git.juliandigitalproducts.de/jdaniels/AllInOneMediaManager/releases/download/v{{VERSION}}/AIOMM-Android-universal-{{VERSION}}.apk">APK (arm64, armv7, x86, x86_64)</a></p></div>
+    <div class="card"><h3>Web</h3><p><a href="app/" data-i="openWeb"></a> – <span data-i="webNote"></span></p></div>
+  </div>
+  <small class="note">Version {{VERSION}} · <a href="https://git.juliandigitalproducts.de/jdaniels/AllInOneMediaManager/releases">Releases</a> · <a href="https://git.juliandigitalproducts.de/jdaniels/AllInOneMediaManager">Source code (GPL-3.0-or-later)</a></small>
+
+  <footer>
+    <a href="app/#/imprint" data-i="imprint"></a>
+    <a href="app/#/privacyPolicy" data-i="privacy"></a>
+    <a href="app/#/licenses" data-i="licenses"></a>
+    <span>© 2026 Julian Digital Products · GPL-3.0-or-later</span>
+  </footer>
+</main>
+<script>
+  const T = {
+    de: {
+      heroTitle: 'Deine Fotos & Videos. Aufgeräumt. Privat.',
+      heroText: 'Findet Duplikate – auch neu komprimierte Kopien –, sortiert mit lokaler oder deiner eigenen KI, erkennt Personen auf dem Gerät, schneidet Intros, erstellt Montagen und repariert Dateien. Open Source und kostenlos.',
+      openWeb: 'Web-App starten', download: 'Herunterladen',
+      privacyNote: 'Die Web-App läuft komplett in deinem Browser. Deine Dateien werden nicht auf diesen Server hochgeladen.',
+      featuresTitle: 'Funktionen', webNote: 'beste Unterstützung in Chrome und Edge',
+      imprint: 'Impressum', privacy: 'Datenschutz', licenses: 'Lizenzen',
+      f: [['Duplikate', 'Perzeptuelle Fingerabdrücke erkennen auch skalierte und neu kodierte Fotos und Videos.'], ['Sortieren mit KI', 'Automatische oder eigene Kategorien, Granularität frei wählbar.'], ['Personen', 'Gesichtserkennung direkt auf dem Gerät, optional Namen aus Sprache.'], ['Lokal, Remote, Double-Power', 'Ollama, LM Studio, MLX – oder dein eigenes Abo. Token-sparsam.'], ['Intro-Cutter & Montage', 'Wiederkehrende Intros finden, Videos per Text-Wunsch zusammenstellen.'], ['Dateipflege & Datenschutz', 'Fehler finden und reparieren, GPS verlustfrei entfernen.']],
+    },
+    en: {
+      heroTitle: 'Your photos & videos. Tidy. Private.',
+      heroText: 'Finds duplicates – even re-compressed copies –, sorts with local or your own AI, recognises people on-device, cuts intros, builds montages and repairs files. Open source and free.',
+      openWeb: 'Open the web app', download: 'Download',
+      privacyNote: 'The web app runs entirely in your browser. Your files are never uploaded to this server.',
+      featuresTitle: 'Features', webNote: 'best supported in Chrome and Edge',
+      imprint: 'Imprint', privacy: 'Privacy', licenses: 'Licences',
+      f: [['Duplicates', 'Perceptual fingerprints catch resized and re-encoded photos and videos.'], ['Sort with AI', 'Automatic or custom categories with adjustable granularity.'], ['People', 'On-device face recognition, optionally names from speech.'], ['Local, Remote, Double-Power', 'Ollama, LM Studio, MLX – or your own subscription. Token-efficient.'], ['Intro cutter & montage', 'Find recurring intros, assemble videos from a text wish.'], ['File care & privacy', 'Find and repair errors, strip GPS losslessly.']],
+    },
+  };
+  function apply(l) {
+    const t = T[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i]').forEach((el) => (el.textContent = t[el.dataset.i]));
+    // DOM nodes and textContent instead of innerHTML: translation strings are never parsed as HTML (AIO-R13).
+    const el = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text });
+    document.getElementById('features').replaceChildren(
+      ...t.f.map(([h, p]) => {
+        const card = el('div');
+        card.className = 'card';
+        card.append(el('h3', h), el('p', p));
+        return card;
+      }),
+    );
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  }
+  document.querySelectorAll('.lang button').forEach((b) => (b.onclick = () => apply(b.dataset.l)));
+  apply(navigator.language.startsWith('de') ? 'de' : 'en');
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+node_modules
+dist
+public/models
+src-tauri/target
+src-tauri/gen/schemas
+# Secrets: signing keys, keystore passwords, env files, private keys
+*.keystore
+*.jks
+*keystore.properties
+.env*
+*.pem
+*.key
+.DS_Store
+dist-web
+dist-linux
+# release staging of the platform jobs (scripts/build-*.sh, .forgejo/workflows/release.yml)
+dist-release
+dist-macos
+dist-ios
+dist-windows
+dist-android
+dist-aab
+public/ort
+*.zip

@@ -1,0 +1,18 @@
+# All-in-One Media Manager · Apache settings for STRATO webspace
+Options -Indexes
+AddType application/vnd.android.package-archive .apk
+AddType application/x-apple-diskimage .dmg
+AddType application/wasm .wasm
+<FilesMatch "\.(apk|dmg|exe)$">
+  Header set Content-Disposition "attachment"
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

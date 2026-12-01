@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Lets users place media into All-in-One Media Manager's folder via the Files app and pick it in the built-in browser. -->
+  <key>UIFileSharingEnabled</key>
+  <true/>
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <true/>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>All-in-One Media Manager can connect to AI servers (e.g. Ollama or LM Studio) on your local network when you allow it.</string>
+  <key>CFBundleLocalizations</key>
+  <array><string>de</string><string>en</string><string>es</string><string>fr</string><string>pt</string><string>zh-Hans</string><string>ar</string></array>
+</dict>
+</plist>
