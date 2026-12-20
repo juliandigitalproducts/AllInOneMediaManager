@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
      Copyright (C) 2026 Julian Digital Products -->
 <script lang="ts">
+  import { undoWithFeedback } from '../services/batchFeedback';
   import { api, type Planned } from '../services/api';
   import { indexSources } from '../services/indexer';
   import { settings } from '../stores/settings.svelte';
@@ -55,7 +56,7 @@
     try {
       const batch = s.changed.map((p) => ({ op: 'rename' as const, src: p.src, dst: p.dst }));
       const res = await withPermission(() => api.filesApply(batch));
-      const why = res.failed.length ? ` – ${t('rename.failedN', { n: res.failed.length })}: ${res.failed[0][0].split(/[\\/]/).pop()}: ${res.failed[0][1]}` : '';
+      const why = res.failed.length ? ` · ${t('rename.failedN', { n: res.failed.length })}: ${res.failed[0][0].split(/[\\/]/).pop()}: ${res.failed[0][1]}` : '';
       // Undo is offered because it is exact: every renamed file is journaled, and reverting stages swapped or
       // shifted names through temporary names (see fileops::undo_batch), so the old names come back 1:1.
       toasts.show(
@@ -64,11 +65,7 @@
         res.ok
           ? {
               label: t('common.undo'),
-              run: () =>
-                api
-                  .undo(res.batch)
-                  .then((u) => toasts.show(t('common.undoneN', { n: u.ok }) + (u.failed.length ? ` – ${u.failed[0][1]}` : ''), u.failed.length ? 'error' : 'success'))
-                  .catch((e) => toasts.error(e)),
+              run: () => undoWithFeedback(res.batch),
             }
           : undefined,
         5000, // with an action: shown 10 s

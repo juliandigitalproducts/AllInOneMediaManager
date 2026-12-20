@@ -59,12 +59,7 @@ export function toBlob(c: HTMLCanvasElement, type = 'image/png', quality = 0.92)
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('encode failed'))), type, quality));
 }
 
-export async function blobToB64(b: Blob): Promise<string> {
-  const buf = new Uint8Array(await b.arrayBuffer());
-  let s = '';
-  for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-  return btoa(s);
-}
+export { blobToB64 } from './blob';
 
 export function b64ToBlob(b64: string, type: string): Blob {
   const s = atob(b64);

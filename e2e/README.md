@@ -14,9 +14,15 @@ an empty folder) are generated in a temporary folder.
 npm run build:web
 PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core CHROME_PATH=/usr/bin/google-chrome npm run e2e
 E2E_SHOTS=/tmp/aiomm-shots npm run e2e   # also write screenshots
-E2E_SKIP_FACES=1 npm run e2e             # skip the face detection part (downloads the model, slow)
+E2E_SKIP_FACES=1 npm run e2e             # skip the slower face detection checks with bundled models
+E2E_ONLY=flows npm run e2e               # routes, file workflows, people and permissions
+E2E_ONLY=legal npm run e2e               # About, imprint, privacy and licences at 375, 768, 1280 and 1920 px
+E2E_ONLY=legal E2E_LOCALE=en-US E2E_DARK=1 E2E_REDUCED=1 npm run e2e
 E2E_ONLY=tours npm run e2e               # only the tour checks: every step on 393×851 and 360×640
 ```
+
+For the static pages, E2E_BROWSER accepts chromium (default), firefox or webkit with the corresponding Playwright browser installed.
+E2E_DIST selects a separate web build. The static checks follow the About buttons, verify content, expand the licence text with Enter and check for overflow.
 
 Exit code 0 = all checks passed; failures and page errors are listed and give exit code 1.
 

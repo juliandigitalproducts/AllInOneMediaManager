@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
+import androidx.core.net.toUri
 import app.tauri.plugin.JSObject
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -78,11 +79,11 @@ object SharedModelAccess {
     if (existing != null && existing.fd >= 0 && existing.fileDescriptor.valid()) {
       return obj(
         "path" to SharedModelLogic.procFdPath(existing.fd),
-        "name" to displayName(activity, Uri.parse(uriString)),
+        "name" to displayName(activity, uriString.toUri()),
         "size" to existing.statSize.coerceAtLeast(0),
       )
     }
-    val uri = Uri.parse(uriString)
+    val uri = uriString.toUri()
     val pfd = activity.contentResolver.openFileDescriptor(uri, "r")
       ?: throw IllegalStateException("Model file not found. Choose the file again.")
     if (pfd.fd < 0) {
@@ -108,7 +109,7 @@ object SharedModelAccess {
     fds.remove(uriString)?.close()
     if (uriString.isBlank()) return
     try {
-      activity.contentResolver.releasePersistableUriPermission(Uri.parse(uriString), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      activity.contentResolver.releasePersistableUriPermission(uriString.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION)
     } catch (_: SecurityException) {
       // The grant was already gone. The file is untouched.
     }

@@ -103,9 +103,9 @@ Third-party components and their licences are listed in [`THIRD_PARTY_NOTICES.md
 
 ## License / Lizenz
 
-Versionen bis einschließlich v1.0.3: MIT. Ab der nächsten Version: GPL-3.0-or-later.
+AIOMM steht unter der GPL-3.0-or-later (Zusatzbedingungen nach Abschnitt 7 in `LICENSE-EXCEPTIONS.md`).
 
-(Versions up to and including v1.0.3: MIT. From the next version on: GPL-3.0-or-later.)
+(AIOMM is licensed under GPL-3.0-or-later, with additional terms under section 7 in `LICENSE-EXCEPTIONS.md`.)
 
 * [`LICENSE`](LICENSE) – full text of the GNU General Public License v3.0; the program is licensed under version 3 or (at your option) any later version.
 * [`LICENSE-EXCEPTIONS.md`](LICENSE-EXCEPTIONS.md) – additional terms under GPL-3.0 section 7: an additional permission for linking with Google MediaPipe Tasks GenAI and Tasks Core (Android on-device AI), and the trademark clause below.

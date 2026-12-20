@@ -115,7 +115,8 @@ export const api = {
   call: <T>(cmd: string, args?: Record<string, unknown>) => invoke<T>(cmd, args),
   revokePath: (path: string) => invoke<void>('revoke_path', { path }),
   settingsGet: () => invoke<Record<string, any>>('settings_get'),
-  settingsSet: (settings: unknown) => invoke<void>('settings_set', { settings }),
+  /** Returns the permissions actually in effect (switching one on needs a native confirmation, review M1). */
+  settingsSet: (settings: unknown) => invoke<Record<string, boolean> | null>('settings_set', { settings }),
   platform: () => invoke<PlatformInfo>('platform_info'),
   fsList: (path: string, showHidden: boolean, extensions?: string[]) =>
     invoke<{ name: string; path: string; isDir: boolean; size: number; kind?: string }[]>('fs_list', { path, showHidden, extensions }),

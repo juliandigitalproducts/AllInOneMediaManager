@@ -100,8 +100,8 @@ try {
 // 3. Assemble document
 const content = `# Third-party notices
 
-All-in-One Media Manager is licensed under GPL-3.0-or-later (see \`LICENSE\` and \`LICENSE-EXCEPTIONS.md\`;
-versions up to and including v1.0.3 were MIT-licensed). It uses the following components; their licences permit
+All-in-One Media Manager is licensed under GPL-3.0-or-later (see \`LICENSE\` and \`LICENSE-EXCEPTIONS.md\`).
+It uses the following components; their licences permit
 free use and require the attribution below. The same list is shown in the app
 under *About → Licences*, and attributions appear next to the feature that uses them.
 
@@ -149,7 +149,7 @@ These files are copied in by hand and are not updated by \`npm\`. Check them on 
 |---|---|---|---|
 | MediaPipe Tasks GenAI (\`com.google.mediapipe:tasks-genai\`) | 0.10.35 | Apache-2.0 | © Google LLC – on-device LLM inference; see the additional permission in \`LICENSE-EXCEPTIONS.md\` |
 | MediaPipe Tasks Core (\`com.google.mediapipe:tasks-core\`) | 0.10.26.1 | Apache-2.0 | © Google LLC – see the additional permission in \`LICENSE-EXCEPTIONS.md\` |
-| AndroidX (webkit 1.14.0, appcompat 1.7.1, activity-ktx 1.10.1, lifecycle-process 2.10.0), Material Components 1.12.0 | – | Apache-2.0 | © The Android Open Source Project / Google LLC |
+| AndroidX (webkit 1.18.0, appcompat 1.8.0, activity-ktx 1.13.0, lifecycle-process 2.11.1), Material Components 1.14.0 | – | Apache-2.0 | © The Android Open Source Project / Google LLC |
 
 ## Models & Bundled Assets
 

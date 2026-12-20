@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
      Copyright (C) 2026 Julian Digital Products -->
 <script lang="ts">
+  import { showBatchResult } from '../services/batchFeedback';
   import { UnsupportedImageError } from '../services/imageDecode';
   import { openDialog as dialogOpen } from '../services/dialog';
   import { api, type MediaItem, type Planned, type Usage } from '../services/api';
@@ -220,10 +221,7 @@
     if (!ok) return;
     await step('apply', async () => {
       const res = await withPermission(() => api.filesApply(plan!.map((p) => ({ op: o.mode, src: p.src, dst: p.dst }))));
-      toasts.show(t('common.doneN', { n: res.ok }) + (res.failed.length ? ` · ${t('common.failedN', { n: res.failed.length })}` : ''), res.failed.length ? 'error' : 'success', {
-        label: t('common.undo'),
-        run: () => api.undo(res.batch).then((u) => toasts.show(t('common.undoneN', { n: u.ok }), 'success')),
-      });
+      await showBatchResult(res);
       plan = null;
     });
   }
@@ -244,7 +242,7 @@
     perms={[
       ...(o.useAi ? aiPermissions(settings.value.ai, [{ stage: 'vision', images: true, filenames: o.includeFilename }, { stage: 'reason' }]) : []),
       ...(o.geocode ? ['network', 'internetLookup', 'sendGps'] : []),
-      ...(o.mode === 'move' ? ['modifyFiles'] : []),
+      'modifyFiles',
     ]}
   />
   <section class="card" data-tour="run">

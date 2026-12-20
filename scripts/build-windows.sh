@@ -10,6 +10,12 @@
 # The frontend must be built first (npm run build -> dist/); Tauri's beforeBuildCommand is switched off.
 # Output: dist-windows/AIOMM-Windows-x64-setup-<version>.exe and dist-windows/AIOMM-Windows-ARM64-setup-<version>.exe
 # Honours CARGO_TARGET_DIR (persistent cache in CI); default src-tauri/target.
+# Architectures: arguments x64 and/or ARM64 (default both, one after the other). CI runs one job per architecture,
+# each with its own CARGO_TARGET_DIR: two cargo processes in one target directory wait for each other's lock.
+# One Rust build per architecture: WebView2Loader.dll (a bundle resource, so it must exist before `tauri build`
+# starts) is copied from the webview2-com-sys crate in Cargo.lock – byte-identical to the file tauri-build puts
+# into the target directory. Before 0.1.9 a separate `cargo build` produced it; cargo and `tauri build` differ in
+# TAURI_CONFIG, so the app crate (fat LTO) was compiled twice per architecture (CI run #54: 4 x 18-23 min).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 LLVM_MINGW=${LLVM_MINGW:-$HOME/.local/toolchains/llvm-mingw-20261020-ucrt-macos-universal}
@@ -21,8 +27,21 @@ V=$(node -p "require('./package.json').version")
 target_dir=${CARGO_TARGET_DIR:-$PWD/src-tauri/target}
 case "$target_dir" in /*) ;; *) target_dir="$PWD/$target_dir" ;; esac
 export CARGO_TARGET_DIR="$target_dir"
+archs=("$@")
+[ "${#archs[@]}" -gt 0 ] || archs=(x64 ARM64)
+# webview2-com-sys ships WebView2Loader.dll per CPU (x64/, arm64/); its directory comes from cargo metadata.
+wv2_dir=$(cd src-tauri && cargo metadata --format-version 1 --locked 2>/dev/null | python3 -c '
+import json, os, sys
+p = [p for p in json.load(sys.stdin)["packages"] if p["name"] == "webview2-com-sys"]
+print(os.path.dirname(p[0]["manifest_path"]) if p else "")')
+[ -n "$wv2_dir" ] && [ -d "$wv2_dir" ] || { echo "webview2-com-sys not found via cargo metadata" >&2; exit 1; }
 rm -rf dist-windows && mkdir -p dist-windows
-for arch in x86_64 aarch64; do
+for want in "${archs[@]}"; do
+  case "$want" in
+    x64) arch=x86_64; wv2_arch=x64 ;;
+    ARM64) arch=aarch64; wv2_arch=arm64 ;;
+    *) echo "unknown architecture '$want' (x64 or ARM64)" >&2; exit 1 ;;
+  esac
   triple="$arch-pc-windows-gnullvm"
   upper=$(echo "$triple" | tr 'a-z-' 'A-Z_')
   lower=$(echo "$triple" | tr '-' '_')
@@ -34,8 +53,8 @@ for arch in x86_64 aarch64; do
   rel="$target_dir/$triple/release"
   # Old installers in a persistent target directory must not be staged.
   rm -rf "$rel/bundle/nsis" "$rel/nsis/$nsis_arch/nsis-output.exe"
-  # First build produces WebView2Loader.dll, which the bundle then includes.
-  (cd src-tauri && cargo build --release --target "$triple" --features tauri/custom-protocol)
+  mkdir -p "$rel"
+  cp "$wv2_dir/$wv2_arch/WebView2Loader.dll" "$rel/WebView2Loader.dll"
   cfg="{\"build\":{\"beforeBuildCommand\":\"\"},\"bundle\":{\"resources\":{\"$rel/WebView2Loader.dll\":\"./\"}}}"
   if npx tauri build --target "$triple" --bundles nsis --config "$cfg"; then
     exe=$(find "$rel/bundle/nsis" -maxdepth 1 -name "*_${V}_*-setup.exe" | head -1)

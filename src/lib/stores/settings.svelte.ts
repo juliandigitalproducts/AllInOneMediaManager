@@ -82,13 +82,20 @@ class SettingsStore {
   save() {
     clearTimeout(this.#timer);
     this.#timer = setTimeout(() => {
-      api.settingsSet($state.snapshot(this.value)).catch((e) => console.error('settings save failed', e));
+      api.settingsSet($state.snapshot(this.value)).then((p) => this.#applyEffective(p)).catch((e) => console.error('settings save failed', e));
     }, 250);
   }
 
   async flush() {
     clearTimeout(this.#timer);
-    await api.settingsSet($state.snapshot(this.value));
+    this.#applyEffective(await api.settingsSet($state.snapshot(this.value)));
+  }
+
+  /** The backend keeps a permission off when its native confirmation was declined: show that real state. */
+  #applyEffective(perms: Record<string, boolean> | null | undefined) {
+    if (!perms || typeof perms !== 'object') return;
+    const cur = (this.value.permissions ?? {}) as Record<string, boolean>;
+    if (Object.keys(perms).some((k) => !!cur[k] !== !!perms[k])) this.value.permissions = { ...cur, ...perms };
   }
 
   reset() {

@@ -232,6 +232,14 @@ EOF
 
 # ---- Ablauf ---------------------------------------------------------------------------------------------------------
 canary
+# Interne Pfade (Konzepte, Entwürfe, Store-Material, KI-Dateien gehören nur ins private Repo Konzepte): interne-pfade.sh
+# neben diesem Skript; Treffer zählen wie ein Fund (Exit 2), Push bzw. CI-Lauf wird blockiert.
+if [ "$MODUS" != canary ] && [ -f "$HERE/interne-pfade.sh" ]; then
+  ip=0
+  if [ "$MODUS" = baum ]; then bash "$HERE/interne-pfade.sh" baum "$ZIEL" || ip=$?
+  else bash "$HERE/interne-pfade.sh" historie "$BEREICH" "$GITDIR" || ip=$?; fi
+  [ "$ip" = 0 ] || exit "$ip"
+fi
 case "$MODUS" in
   canary) exit 0 ;;
   baum)

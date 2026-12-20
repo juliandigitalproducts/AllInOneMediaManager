@@ -201,7 +201,8 @@
     .search-input-box {
       overflow: hidden;
     }
-    input {
+    .search-input-box .shortcut { display: none; }
+    .search-input-box input {
       min-width: 0;
       width: 100%;
       overflow: hidden;

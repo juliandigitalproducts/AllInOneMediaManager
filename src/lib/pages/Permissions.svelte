@@ -23,9 +23,14 @@
       return null;
     }
   };
+  const readSelected = () => bridge?.hasSelectedMediaAccess?.() === true;
+  let selectedOnly = $state(readSelected());
   let allFiles = $state<boolean | null>(readAllFiles());
   $effect(() => {
-    if (bridge) return onForeground(() => (allFiles = readAllFiles()));
+    if (bridge) return onForeground(() => {
+      allFiles = readAllFiles();
+      selectedOnly = readSelected();
+    });
   });
 </script>
 
@@ -51,6 +56,9 @@
         <md-filled-tonal-button onclick={() => bridge.requestMediaPermissions()}><Icon slot="icon" name="perm_media" />{t('perm.android.media')}</md-filled-tonal-button>
         <md-outlined-button onclick={() => bridge.requestAllFilesAccess()}><Icon slot="icon" name="folder_managed" />{t('perm.android.allFiles')}</md-outlined-button>
       </div>
+      {#if selectedOnly}
+        <p class="body-s" role="status">{t('perm.android.selected')}</p>
+      {/if}
       {#if allFiles !== null}
         <p class="body-s" style="margin: 12px 0 0">
           <span class="badge" class:ok={allFiles} class:warn={!allFiles}><Icon name={allFiles ? 'check' : 'warning'} size={14} />{t(allFiles ? 'perm.android.allFilesOn' : 'perm.android.allFilesOff')}</span>

@@ -264,6 +264,30 @@ fn reindex_path(state: &AppState, src: &str, dst: &str) -> AppResult<()> {
     Ok(())
 }
 
+/// Keep the index in step with the filesystem. Otherwise an occupied UNIQUE path makes
+/// the first update in a swap a no-op, leaving both files with each other's metadata.
+fn stage_move(state: &AppState, src: &Path) -> AppResult<PathBuf> {
+    let tmp = src.with_file_name(format!(".aiomm-tmp-{}", uuid::Uuid::new_v4()));
+    move_file(src, &tmp)?;
+    if let Err(err) = reindex_path(state, &src.to_string_lossy(), &tmp.to_string_lossy()) {
+        move_file(&tmp, &unique_target(src))?;
+        return Err(err);
+    }
+    Ok(tmp)
+}
+
+/// An earlier successful move may now own the original name. Never overwrite it on rollback.
+fn restore_staged(state: &AppState, tmp: &Path, original: &str, result: &mut BatchResult) {
+    let target = unique_target(Path::new(original));
+    if let Err(err) = move_file(tmp, &target) {
+        result.failed.push((original.to_owned(), format!("{}: {err}", tmp.display())));
+        return;
+    }
+    if let Err(err) = reindex_path(state, &tmp.to_string_lossy(), &target.to_string_lossy()) {
+        result.failed.push((original.to_owned(), format!("{}: {err}", target.display())));
+    }
+}
+
 /// AIO-5: a file-name suffix from the web view (e.g. "_nointro") – no path separators, no "..", only letters,
 /// digits, space, '_', '-' and '.'.
 pub fn validate_suffix(suffix: &str) -> AppResult<()> {
@@ -340,30 +364,19 @@ pub fn apply(state: &AppState, actions: &[Action]) -> AppResult<BatchResult> {
     let sources: std::collections::HashSet<&str> = actions.iter().filter(moves).map(|a| a.src.as_str()).collect();
     let mut staged: std::collections::HashMap<String, std::path::PathBuf> = Default::default();
     if actions.iter().filter(moves).any(|a| a.dst.as_deref().is_some_and(|d| sources.contains(d))) {
-        let mut staging_err = None;
         for a in actions.iter().filter(moves) {
-            let src = Path::new(&a.src);
-            let name = src.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            let tmp = src.with_file_name(format!(".aiomm-tmp-{}-{}", &uuid::Uuid::new_v4().to_string()[..8], name));
-            match move_file(src, &tmp) {
-                Ok(()) => {
+            match stage_move(state, Path::new(&a.src)) {
+                Ok(tmp) => {
                     staged.insert(a.src.clone(), tmp);
                 }
                 Err(e) => {
                     res.failed.push((a.src.clone(), e.to_string()));
-                    staging_err = Some(e);
-                    break;
+                    for (orig, tmp) in staged.drain() {
+                        restore_staged(state, &tmp, &orig, &mut res);
+                    }
+                    return Ok(res);
                 }
             }
-        }
-        if staging_err.is_some() {
-            // Rollback all already-staged files to avoid orphaned temporary files
-            for (orig, tmp) in staged.drain() {
-                if tmp.exists() {
-                    let _ = move_file(&tmp, Path::new(&orig));
-                }
-            }
-            return Ok(res);
         }
     }
     for a in actions {
@@ -398,7 +411,7 @@ pub fn apply(state: &AppState, actions: &[Action]) -> AppResult<BatchResult> {
                         let _ = move_file(&dst, src);
                         return Err(e);
                     }
-                    if let Err(e) = reindex_path(state, &a.src, &dst_s) {
+                    if let Err(e) = reindex_path(state, &src.to_string_lossy(), &dst_s) {
                         eprintln!("[fileops::apply] failed to reindex {:?} -> {:?}: {}", a.src, dst_s, e);
                     }
                 }
@@ -431,7 +444,7 @@ pub fn apply(state: &AppState, actions: &[Action]) -> AppResult<BatchResult> {
             Err(e) => {
                 if let Some(tmp) = staged.remove(&a.src) {
                     if tmp.exists() {
-                        let _ = move_file(&tmp, Path::new(&a.src));
+                        restore_staged(state, &tmp, &a.src, &mut res);
                     }
                 }
                 res.failed.push((a.src.clone(), e.to_string()));
@@ -441,7 +454,7 @@ pub fn apply(state: &AppState, actions: &[Action]) -> AppResult<BatchResult> {
     // Clean up any remaining staged files
     for (orig, tmp) in staged.drain() {
         if tmp.exists() {
-            let _ = move_file(&tmp, Path::new(&orig));
+            restore_staged(state, &tmp, &orig, &mut res);
         }
     }
     state.clear_verified_cache();
@@ -518,17 +531,18 @@ pub fn undo_batch(state: &AppState, batch: &str) -> AppResult<BatchResult> {
     if entries.iter().filter(moved).any(|e| current.contains(e.src.as_str())) {
         for e in entries.iter().filter(moved) {
             let d = Path::new(e.dst.as_deref().unwrap_or_default());
-            let name = d.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            let tmp = d.with_file_name(format!(".aiomm-tmp-{}-{}", &uuid::Uuid::new_v4().to_string()[..8], name));
-            if let Err(err) = move_file(d, &tmp) {
-                for (id, t) in staged.drain() {
-                    if let Some(orig) = entries.iter().find(|x| x.id == id).and_then(|x| x.dst.as_deref()) {
-                        let _ = move_file(&t, Path::new(orig));
+            let tmp = match stage_move(state, d) {
+                Ok(tmp) => tmp,
+                Err(err) => {
+                    for (id, t) in staged.drain() {
+                        if let Some(orig) = entries.iter().find(|x| x.id == id).and_then(|x| x.dst.as_deref()) {
+                            restore_staged(state, &t, orig, &mut res);
+                        }
                     }
+                    res.failed.push((e.src.clone(), err.to_string()));
+                    return Ok(res);
                 }
-                res.failed.push((e.src.clone(), err.to_string()));
-                return Ok(res);
-            }
+            };
             staged.insert(e.id, tmp);
         }
     }
@@ -539,9 +553,9 @@ pub fn undo_batch(state: &AppState, batch: &str) -> AppResult<BatchResult> {
                 let target = unique_target(Path::new(&entry.src));
                 let target_str = target.to_string_lossy().into_owned();
                 match move_file(&tmp, &target) {
-                    Ok(()) => reindex_path(state, d, &target_str),
+                    Ok(()) => reindex_path(state, &tmp.to_string_lossy(), &target_str),
                     Err(e) => {
-                        let _ = move_file(&tmp, Path::new(d));
+                        restore_staged(state, &tmp, d, &mut res);
                         Err(AppError::from(e))
                     }
                 }
@@ -637,6 +651,44 @@ mod apply_tests {
 
     fn rename(src: &Path, dst: &Path) -> Action {
         Action { op: Op::Rename, src: src.to_string_lossy().into_owned(), dst: Some(dst.to_string_lossy().into_owned()) }
+    }
+
+    #[test]
+    fn staged_swap_keeps_media_ids_and_undo_restores_them() {
+        let dir = std::env::temp_dir().join(format!("aiomm-swap-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let st = state(&dir, true);
+        let (a, b) = (dir.join("a.jpg"), dir.join("b.jpg"));
+        for (id, path) in [(1, &a), (2, &b)] {
+            std::fs::write(path, id.to_string()).unwrap();
+            st.db().execute("INSERT INTO media (id, path, kind, ext, size, mtime) VALUES (?1, ?2, 'photo', 'jpg', 1, 100)",
+                params![id, path.to_string_lossy()]).unwrap();
+        }
+        let indexed = |id: i64| st.db().query_row("SELECT path FROM media WHERE id=?1", [id], |r| r.get::<_, String>(0)).unwrap();
+        let res = apply(&st, &[rename(&a, &b), rename(&b, &a)]).unwrap();
+        assert_eq!(res.ok, 2);
+        assert_eq!(indexed(1), b.to_string_lossy());
+        assert_eq!(indexed(2), a.to_string_lossy());
+        assert_eq!(undo_batch(&st, &res.batch).unwrap().ok, 2);
+        assert_eq!(indexed(1), a.to_string_lossy());
+        assert_eq!(indexed(2), b.to_string_lossy());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn staged_failure_never_overwrites_a_successful_move() {
+        let dir = std::env::temp_dir().join(format!("aiomm-failure-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let st = state(&dir, true);
+        let (a, b) = (dir.join("a.jpg"), dir.join("b.jpg"));
+        std::fs::write(&a, "A").unwrap();
+        std::fs::write(&b, "B").unwrap();
+        let invalid = dir.join(format!("{}.jpg", "z".repeat(300)));
+        let res = apply(&st, &[rename(&a, &b), rename(&b, &invalid)]).unwrap();
+        assert_eq!(res.failed.len(), 1);
+        assert_eq!(std::fs::read_to_string(&b).unwrap(), "A");
+        assert_eq!(std::fs::read_to_string(dir.join("b (2).jpg")).unwrap(), "B");
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]

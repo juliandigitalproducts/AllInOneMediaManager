@@ -1,5 +1,6 @@
 {
   "common": {
+    "writableDestination": "Choisissez un dossier de destination accessible en écriture ou utilisez Copier pour télécharger.",
     "on": "Activé",
     "off": "Désactivé",
     "cancel": "Annuler",
@@ -773,6 +774,7 @@
       "text": "Pour lire et organiser photos et vidéos, AIOMM a besoin de l'accès aux médias ; pour déplacer ou renommer des fichiers d'autres applis, l'« accès à tous les fichiers » est nécessaire.",
       "media": "Autoriser l'accès aux médias",
       "allFiles": "Autoriser l'accès à tous les fichiers",
+      "selected": "L’accès aux photos ou aux vidéos est limité à votre sélection. Utilisez le bouton d’accès aux médias pour la modifier.",
       "allFilesOn": "Accès à tous les fichiers : accordé",
       "allFilesOff": "Accès à tous les fichiers : pas encore accordé"
     },
@@ -1244,8 +1246,9 @@
       }
     },
     "licenses": {
+      "inventory": "Les composants MPL-2.0 liés sont inchangés. La liste complète des dépendances figure dans",
       "title": "Licences open source",
-      "intro": "AIOMM est sous licence GPL-3.0-or-later (conditions supplémentaires selon la section 7 : voir ci-dessous). Les versions jusqu’à v1.0.3 incluse étaient sous licence MIT. Il s'appuie sur ces composants, dont nous remercions les auteurs :",
+      "intro": "AIOMM est sous licence GPL-3.0-or-later (conditions supplémentaires selon la section 7 : voir ci-dessous). Il s'appuie sur ces composants, dont nous remercions les auteurs :",
       "component": "Composant",
       "license": "Licence",
       "copyright": "Droits d'auteur"

@@ -5,7 +5,7 @@
   import { api } from '../services/api';
   import { indexSources } from '../services/indexer';
   import { loadVideo, mediaUrl, seek, thumbRgb, yieldUI } from '../services/media';
-  import { blobToB64, recordPlan, recordTrim } from '../services/recorder';
+  import { blobToB64 } from '../services/blob';
   import { settings } from '../stores/settings.svelte';
   import { jobs, newJob, cancelled } from '../stores/jobs.svelte';
   import { toasts } from '../stores/toast.svelte';
@@ -58,14 +58,16 @@
     try {
       const r = await indexSources(id, sources, { kinds: ['video'], signatures: false });
       const vids = (await api.mediaList({ ids: r.ids })).filter((m) => m.kind === 'video');
+      let unreadable = 0;
       for (const [k, m] of vids.entries()) {
         await yieldUI();
         if (cancelled.has(id)) break;
         jobs.local(id, 'timeline', k, vids.length, m.path);
         const ok = await api.call<boolean>('intro_timeline', { id: m.id, window: scanWindow, interval });
         if (ok) continue;
+        let v: HTMLVideoElement | undefined;
         try {
-          const v = await loadVideo(m.path);
+          v = await loadVideo(m.path);
           const frames = [];
           for (let tt = 0; tt < Math.min(scanWindow, v.duration); tt += interval) {
             await yieldUI();
@@ -73,13 +75,22 @@
             await seek(v, tt);
             frames.push({ t: tt, rgb: thumbRgb(v) });
           }
+          if (cancelled.has(id)) break;
+          if (!frames.length) {
+            unreadable++;
+            continue;
+          }
           await api.call('intro_submit_frames', { id: m.id, window: scanWindow, interval, frames });
-          v.removeAttribute('src');
-          v.load();
         } catch (e) {
           console.warn(m.path, e);
+          unreadable++;
+        } finally {
+          v?.removeAttribute('src');
+          v?.load();
         }
       }
+      if (cancelled.has(id)) return;
+      if (unreadable) toasts.error(t('dup.missing', { n: unreadable }));
       const res = await api.call<Res[]>('intro_detect', {
         options: {
           ids: vids.map((m) => m.id),
@@ -141,9 +152,10 @@
       } else {
         // Real-time fallback (web / mobile / no ffmpeg): plays the parts before and
         // after the intro and records them into one new video.
+        const { recordPlan, recordTrim } = await import('../services/recorder');
         for (const [k, c] of chosen.entries()) {
           await yieldUI();
-          if (cancelled.has(id)) break;
+          if (cancelled.has(id)) return;
           const onProgress = (d: number, tot: number) => jobs.local(id, 'record', k * 100 + Math.round((d / tot) * 100), chosen.length * 100, c.path);
           let rec: { blob: Blob; ext: string };
           if (c.start > 0.1) {

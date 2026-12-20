@@ -4,7 +4,7 @@
   import { openDialog as dialogOpen, saveDialog as dialogSave } from '../services/dialog';
   import { api, type PlanItem, type Usage } from '../services/api';
   import { indexSources } from '../services/indexer';
-  import { blobToB64, recordPlan } from '../services/recorder';
+  import { blobToB64 } from '../services/blob';
   import { settings } from '../stores/settings.svelte';
   import { jobs, newJob, cancelled } from '../stores/jobs.svelte';
   import { toasts } from '../stores/toast.svelte';
@@ -94,6 +94,7 @@
         );
         if (output) review.file('montage', output, mediaUrl(output), 'video');
       } else {
+        const { recordPlan } = await import('../services/recorder');
         const { blob, ext } = await recordPlan(plan.items, {
           width: w,
           height: h,

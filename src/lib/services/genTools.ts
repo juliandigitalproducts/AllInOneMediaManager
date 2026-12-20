@@ -10,7 +10,6 @@ import { generate, providerKind, type GenInput } from './genai';
 import { DEFAULT_MODELS, WORKFLOWS, WORKFLOW_VARS } from './workflows';
 import { applyMask, blobToB64, borderKeyMask, canvas, classicUpscale, composeBackground, ctx2d, fitPixels, fromBlob, MAX_PIXELS, scaled, toBlob, unsharp } from './imaging';
 import { esrgan, foregroundMask } from './onnx';
-import { recorderMime } from './recorder';
 import { genProviders } from './genai';
 import { withPermission } from '../stores/dialog.svelte';
 import { t } from '../i18n/index.svelte';
@@ -132,7 +131,7 @@ export function videoSize(format: string, w: number, h: number): [number, number
 
 /** Ken-Burns camera move recorded in real time; `onCanvas` exposes the live canvas. */
 export async function kenBurns(img: HTMLCanvasElement, o: Record<string, any>, ctx: RunCtx & { onCanvas?: (c: HTMLCanvasElement) => void } = {}): Promise<{ blob: Blob; ext: string }> {
-  const { mime, ext } = recorderMime();
+  const { recordCanvas } = await import('./recorder');
   const [W, H] = videoSize(o.format, img.width, img.height);
   const c = canvas(W, H);
   const x = ctx2d(c);
@@ -141,10 +140,6 @@ export async function kenBurns(img: HTMLCanvasElement, o: Record<string, any>, c
   const motion = o.motion === 'auto' ? (img.width / img.height > W / H * 1.15 ? 'panRight' : img.height / img.width > (H / W) * 1.15 ? 'panDown' : motions[Math.floor(Math.random() * 2)]) : o.motion;
   const k = o.intensity;
   const base = Math.max(W / img.width, H / img.height);
-  const rec = new MediaRecorder(c.captureStream(o.fps), { mimeType: mime, videoBitsPerSecond: o.bitrate * 1_000_000 });
-  const chunks: Blob[] = [];
-  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-  const stopped = new Promise<void>((r) => (rec.onstop = () => r()));
   const draw = (p: number) => {
     const e = o.easing === 'linear' ? p : EASE(p);
     let zoom = 1 + k;
@@ -164,23 +159,23 @@ export async function kenBurns(img: HTMLCanvasElement, o: Record<string, any>, c
     x.drawImage(img, (W - w) / 2 - dx * w, (H - h) / 2 - dy * h, w, h);
   };
   draw(0);
-  rec.start(500);
   const len = o.seconds * 1000;
-  await new Promise<void>((resolve) => {
+  const animate = () => new Promise<void>((resolve, reject) => {
     const t0 = performance.now();
     const tick = () => {
-      const p = Math.min(1, (performance.now() - t0) / len);
-      draw(p);
-      ctx.onStatus?.(`${Math.round(p * o.seconds)} / ${o.seconds} s`, p);
-      if (p >= 1 || ctx.shouldStop?.()) resolve();
-      else requestAnimationFrame(tick);
+      try {
+        const p = Math.min(1, (performance.now() - t0) / len);
+        draw(p);
+        ctx.onStatus?.(`${Math.round(p * o.seconds)} / ${o.seconds} s`, p);
+        if (p >= 1 || ctx.shouldStop?.()) resolve();
+        else requestAnimationFrame(tick);
+      } catch (error) {
+        reject(error);
+      }
     };
     requestAnimationFrame(tick);
   });
-  rec.stop();
-  await stopped;
-  if (ctx.shouldStop?.()) throw new Error('Cancelled');
-  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext };
+  return recordCanvas(c, o.fps, o.bitrate * 1_000_000, animate, ctx.shouldStop);
 }
 
 export async function imageToVideo(img: HTMLCanvasElement, o: Record<string, any>, ctx: RunCtx & { onCanvas?: (c: HTMLCanvasElement) => void } = {}) {

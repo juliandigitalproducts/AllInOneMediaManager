@@ -132,7 +132,8 @@
 <style>
   .unified-dialog {
     max-width: 860px;
-    width: 95vw;
+    width: 100%;
+    overflow-wrap: anywhere;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
@@ -142,6 +143,11 @@
     color: var(--md-sys-color-on-surface, #1d1b20);
     box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
     overflow-y: auto;
+  }
+
+  @media (max-width: 400px) {
+    .unified-dialog { padding: 16px; }
+    .dialog-header .header-logo { width: 40px; height: 40px; }
   }
 
   .dialog-header {
@@ -216,6 +222,8 @@
   }
 
   .card-top {
+    flex-wrap: wrap;
+    gap: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;

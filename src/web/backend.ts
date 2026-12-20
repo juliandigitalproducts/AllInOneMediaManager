@@ -7,6 +7,7 @@
  */
 import { db, loadDb, now, resetDb, saveDb, type WebFace, type WebMedia } from './store';
 import * as fs from './files';
+import { stageMoves } from './stagedMoves';
 import { planRenames } from './renamePlan';
 import { frameSignature, hamming, b64ToBytes, rgbToGray, laplacianVariance, THUMB, type FrameSig } from './hash';
 import { dateFromFilename, readExif, sniff, stripGpsJpeg } from './exif';
@@ -343,36 +344,14 @@ async function duplicates(job: string, o: any) {
 async function filesApply(actions: { op: string; src: string; dst?: string }[]) {
   // Permissions are checked before the first file, so the app can ask for them instead of failing file by file.
   if (actions.some((a) => a.op === 'trash')) need('deleteFiles');
-  if (actions.some((a) => a.op === 'move' || a.op === 'rename')) need('modifyFiles');
+  if (actions.some((a) => a.op === 'move' || a.op === 'rename' || a.op === 'copy')) need('modifyFiles');
   const batch = crypto.randomUUID();
   const res = { batch, ok: 0, failed: [] as [string, string][] };
-  // A renames to B while B renames to C (numbering, swapped names …): move every such file to a temporary name
-  // first, so no target is still occupied and nothing gets a " (2)" suffix the preview did not show.
-  const from = new Map<string, string>();
-  const sources = new Set(actions.filter((a) => a.op === 'move' || a.op === 'rename').map((a) => a.src));
-  if (actions.some((a) => (a.op === 'move' || a.op === 'rename') && a.dst !== a.src && sources.has(a.dst!))) {
-    for (const a of actions) {
-      if ((a.op !== 'move' && a.op !== 'rename') || a.dst === a.src) continue;
-      try {
-        const tmp = `${dirOf(a.src)}/.aiomm-tmp-${crypto.randomUUID().slice(0, 8)}-${nameOf(a.src)}`;
-        from.set(a.src, await fs.moveFile(a.src, tmp));
-      } catch (e) {
-        res.failed.push([a.src, String((e as Error).message ?? e)]);
-      }
-    }
-    // M11: like the desktop version – if staging failed, every already staged file goes back to its name and
-    // nothing else happens (files used to stay hidden as .aiomm-tmp-…).
-    if (res.failed.length > 0) {
-      for (const [orig, tmp] of from) {
-        try {
-          await fs.moveFile(tmp, orig);
-        } catch (e) {
-          res.failed.push([orig, `could not restore from ${tmp}: ${String((e as Error).message ?? e)}`]);
-        }
-      }
-      saveDb();
-      return res;
-    }
+  const moves = actions.filter(a => (a.op === 'move' || a.op === 'rename') && a.src !== a.dst);
+  const staged = await stageMoves(moves, res.failed);
+  if (res.failed.length) {
+    saveDb();
+    return res;
   }
   for (const a of actions) {
     if (res.failed.some(([f]) => f === a.src)) continue;
@@ -390,24 +369,20 @@ async function filesApply(actions: { op: string; src: string; dst?: string }[]) 
         }
       } else if (a.op === 'move' || a.op === 'rename') {
         need('modifyFiles');
-        dst = a.dst === a.src ? a.src : await fs.moveFile(from.get(a.src) ?? a.src, a.dst!);
-        for (const m of Object.values(db.media)) if (m.path === a.src) m.path = dst;
+        dst = await staged.move(a.src, a.dst!);
       } else if (a.op === 'copy') {
-        dst = await fs.writeFile(a.dst!, fs.fileFor(a.src)!);
+        need('modifyFiles');
+        const file = fs.fileFor(a.src);
+        if (!file) throw new DOMException('Source file not found', 'NotFoundError');
+        const copy = await fs.writeFile(a.dst!, file);
+        // Browser downloads are outside the app's control.
+        dst = fs.isLoose(copy) ? null : copy;
       }
       db.journal.push({ id: db.journal.length + 1, batch, ts: now(), op: a.op, src: a.src, dst, undone: false });
       res.ok++;
     } catch (e) {
       res.failed.push([a.src, String((e as Error).message ?? e)]);
-      // A staged file whose move failed is put back under its original name.
-      const staged = from.get(a.src);
-      if (staged) {
-        try {
-          await fs.moveFile(staged, a.src);
-        } catch {
-          /* reported above */
-        }
-      }
+      await staged.restore(a.src);
     }
   }
   saveDb();
@@ -416,14 +391,25 @@ async function filesApply(actions: { op: string; src: string; dst?: string }[]) 
 
 async function undo(batch: string) {
   const res = { batch, ok: 0, failed: [] as [string, string][] };
-  for (const j of db.journal.filter((x) => x.batch === batch && !x.undone).reverse()) {
+  const entries = db.journal.filter(x => x.batch === batch && !x.undone && x.dst).reverse();
+  const moves = entries.filter(j => (j.op === 'move' || j.op === 'rename') && j.dst !== j.src)
+    .map(j => ({ src: j.dst!, dst: j.src }));
+  const staged = await stageMoves(moves, res.failed);
+  if (res.failed.length) {
+    saveDb();
+    return res;
+  }
+  for (const j of entries) {
     try {
-      if (j.op === 'copy' && j.dst) await fs.removeFile(j.dst);
-      else if (j.dst) await fs.moveFile(j.dst, j.src);
-      for (const m of Object.values(db.media)) if (m.path === j.dst) m.path = j.src;
+      if (j.op === 'copy') {
+        // Copies may have been edited since creation. Keep them recoverable like native undo.
+        await fs.moveFile(j.dst!, fs.trashPath(j.dst!));
+        for (const m of Object.values(db.media)) if (m.path === j.dst) delete db.media[m.id];
+      } else await staged.move(j.dst!, j.src);
       j.undone = true;
       res.ok++;
     } catch (e) {
+      await staged.restore(j.dst!);
       res.failed.push([j.src, String((e as Error).message ?? e)]);
     }
   }
@@ -841,11 +827,11 @@ export async function dispatch(cmd: string, a: any): Promise<unknown> {
     case 'journal_batches': {
       const by = new Map<string, any>();
       for (const j of db.journal) {
-        const b = by.get(j.batch) ?? { batch: j.batch, ts: j.ts, count: 0, ops: new Set(), undoable: true };
+        const b = by.get(j.batch) ?? { batch: j.batch, ts: j.ts, count: 0, ops: new Set(), undoable: false };
         b.count++;
         b.ops.add(j.op);
         b.ts = Math.max(b.ts, j.ts);
-        if (j.undone) b.undoable = false;
+        if (!j.undone && j.dst) b.undoable = true;
         by.set(j.batch, b);
       }
       return [...by.values()].map((b) => ({ ...b, ops: [...b.ops].join(',') })).sort((x, y) => y.ts - x.ts).slice(0, 50);

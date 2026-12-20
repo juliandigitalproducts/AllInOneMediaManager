@@ -41,9 +41,10 @@ pub async fn intro_timeline(app: AppHandle, id: i64, window: f64, interval: f64)
     }
     let Some(ff) = ffmpeg::locate(state.settings()["video"]["ffmpegPath"].as_str()) else { return Ok(false) };
     let item = db::media_by_id(&state.db(), id)?.ok_or_else(|| AppError::msg("unknown media"))?;
-    let frames = tauri::async_runtime::spawn_blocking(move || ffmpeg::frames_dense(&ff, Path::new(&item.path), 0.0, window, interval, THUMB as u32))
+    // Let the web view try a different decoder if FFmpeg cannot read this video.
+    let Ok(frames) = tauri::async_runtime::spawn_blocking(move || ffmpeg::frames_dense(&ff, Path::new(&item.path), 0.0, window, interval, THUMB as u32))
         .await
-        .map_err(|e| AppError::msg(e.to_string()))??;
+        .map_err(|e| AppError::msg(e.to_string()))? else { return Ok(false) };
     if frames.is_empty() {
         return Ok(false);
     }

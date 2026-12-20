@@ -2,8 +2,6 @@
 
 All-in-One Media Manager is licensed under the GNU General Public License, version 3 or (at your
 option) any later version (SPDX: `GPL-3.0-or-later`). The full licence text is in [`LICENSE`](LICENSE).
-Versions up to and including v1.0.3 were released under the MIT License; those releases remain
-available under MIT.
 
 The following additional terms and permissions apply under section 7 of the GNU GPL version 3.
 

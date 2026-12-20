@@ -97,6 +97,21 @@ describe('buildRedactedPdfBlob (pdf-lib export)', () => {
       expect(out.getPage(1).getSize()).toEqual({ width: 842, height: 595 });
       // White background per page + two black boxes on page 1.
       expect(fills.length).toBe(4);
+
+      // Same regression as BlackMyData B1 (code review X3): every output page – also the unredacted page 2 – is a
+      // freshly rendered image. Nothing of the source (shared /Resources, fonts, scan images) is copied over.
+      const { PDFName, PDFDict, PDFRawStream } = await import('pdf-lib');
+      const objects = out.context.enumerateIndirectObjects().map(([, o]) => o);
+      const images = objects.filter((o) => o instanceof PDFRawStream && String(o.dict.get(PDFName.of('Subtype'))) === '/Image');
+      expect(images.length).toBe(2);
+      for (const img of images) expect(String((img as any).dict.get(PDFName.of('Filter')))).toBe('/DCTDecode');
+      expect(objects.some((o) => o instanceof PDFDict && String(o.get(PDFName.of('Type'))) === '/Font')).toBe(false);
+      for (const pg of out.getPages()) {
+        const res = pg.node.Resources();
+        const fonts = res?.get(PDFName.of('Font'));
+        expect(fonts === undefined || (fonts instanceof PDFDict && fonts.keys().length === 0)).toBe(true);
+        expect(pg.node.get(PDFName.of('Annots'))).toBeUndefined();
+      }
     } finally {
       g.document = prevDocument;
     }

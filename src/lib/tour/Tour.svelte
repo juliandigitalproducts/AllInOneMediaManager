@@ -23,13 +23,14 @@
     const el = document.querySelector<HTMLElement>(`[data-tour="${step}"]`);
     if (!el) return;
     // A target taller than the screen (the home tool grid on a phone) is scrolled to its top, not its middle.
-    el.scrollIntoView({ block: el.offsetHeight > innerHeight * 0.6 ? 'start' : 'center', behavior: 'smooth' });
+    el.scrollIntoView({ block: el.offsetHeight > innerHeight * 0.6 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     let raf = 0;
     const loop = () => {
-      rect = el.getBoundingClientRect();
+      const next = el.getBoundingClientRect();
+      if (!rect || next.x !== rect.x || next.y !== rect.y || next.width !== rect.width || next.height !== rect.height) rect = next;
       raf = requestAnimationFrame(loop);
     };
-    loop();
+    raf = requestAnimationFrame(loop);
     // Interacting with the highlighted control counts as "got it".
     const advance = () => setTimeout(() => tour.next(), 150);
     el.addEventListener('click', advance);
@@ -84,7 +85,7 @@
     box-shadow: 0 0 0 9999px color-mix(in srgb, var(--md-sys-color-scrim) 55%, transparent);
     outline: 2px solid var(--md-sys-color-primary);
     pointer-events: none;
-    transition: all 180ms var(--ease);
+    transition: opacity 180ms var(--ease);
   }
   .tour-bubble {
     position: fixed;

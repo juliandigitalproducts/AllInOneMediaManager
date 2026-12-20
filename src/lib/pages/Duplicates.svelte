@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
      Copyright (C) 2026 Julian Digital Products -->
 <script lang="ts">
+  import { showBatchResult } from '../services/batchFeedback';
   import { removedIds } from '../services/batch';
   import { openDialog as dialogOpen } from '../services/dialog';
   import { revealItemInDir } from '@tauri-apps/plugin-opener';
@@ -256,10 +257,7 @@
       const res = await withPermission(() =>
         api.filesApply(items.map((i) => ({ op, src: i.media.path, dst: dst ? `${dst}${sep}${i.media.path.split(/[\\/]/).pop()}` : undefined }))),
       );
-      toasts.show(t('common.doneN', { n: res.ok }) + (res.failed.length ? ` · ${t('common.failedN', { n: res.failed.length })}` : ''), res.failed.length ? 'error' : 'success', {
-        label: t('common.undo'),
-        run: () => api.undo(res.batch).then((u) => toasts.show(t('common.undoneN', { n: u.ok }), 'success')),
-      });
+      await showBatchResult(res);
       // Files that could not be trashed or moved stay in their group.
       const gone = removedIds(items, res.failed, (i) => i.media.path, (i) => i.media.id);
       result.groups = result.groups.map((g) => ({ ...g, items: g.items.filter((i) => !gone.has(i.media.id)) })).filter((g) => g.items.length > 1);

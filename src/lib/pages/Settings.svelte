@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
      Copyright (C) 2026 Julian Digital Products -->
 <script lang="ts">
+  import { undoWithFeedback } from '../services/batchFeedback';
   import { onMount } from 'svelte';
   import { api } from '../services/api';
   import { settings } from '../stores/settings.svelte';
@@ -239,8 +240,7 @@
                 <span class="grow">{i18n.date(b.ts)} · {b.ops} · {t('ui.misc.filesN', { n: b.count })}</span>
                 {#if b.undoable}
                   <md-text-button onclick={async () => {
-                    const r = await api.undo(b.batch);
-                    toasts.show(t('common.undoneN', { n: r.ok }), 'success');
+                    await undoWithFeedback(b.batch);
                     journal = await api.journal();
                   }}>
                     <Icon slot="icon" name="undo" />

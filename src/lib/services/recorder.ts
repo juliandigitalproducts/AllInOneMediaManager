@@ -20,7 +20,7 @@ export interface RecordOptions {
   shouldStop?: () => boolean;
 }
 
-export function recorderMime(): { mime: string; ext: string } {
+function recorderMime(): { mime: string; ext: string } {
   for (const [mime, ext] of [
     ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'mp4'],
     ['video/mp4', 'mp4'],
@@ -40,24 +40,57 @@ function cover(ctx: CanvasRenderingContext2D, src: CanvasImageSource, sw: number
 }
 
 export async function recordPlan(items: PlanItem[], o: RecordOptions): Promise<{ blob: Blob; ext: string }> {
-  const { mime, ext } = recorderMime();
   const c = document.createElement('canvas');
   c.width = o.width - (o.width % 2);
   c.height = o.height - (o.height % 2);
   const ctx = c.getContext('2d')!;
-  const stream = c.captureStream(o.fps);
   const actx = new AudioContext();
-  if (actx.state === 'suspended') {
-    await actx.resume().catch(() => {});
+  try {
+    if (actx.state === 'suspended') await actx.resume().catch(() => {});
+    const dest = actx.createMediaStreamDestination();
+    return await recordCanvas(c, o.fps, 8_000_000, () => drawPlan(items, o, c, ctx, actx, dest),
+      o.shouldStop, o.withAudio ? dest.stream.getAudioTracks() : []);
+  } finally {
+    await actx.close().catch(() => {});
   }
-  const dest = actx.createMediaStreamDestination();
-  if (o.withAudio) dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
-  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
-  const chunks: Blob[] = [];
-  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-  const stopped = new Promise<void>((r) => (rec.onstop = () => r()));
-  rec.start(1000);
+}
 
+export async function recordCanvas(
+  canvas: HTMLCanvasElement,
+  fps: number,
+  videoBitsPerSecond: number,
+  draw: () => Promise<void>,
+  shouldStop?: () => boolean,
+  audio: MediaStreamTrack[] = [],
+) {
+  const { mime, ext } = recorderMime();
+  const stream = canvas.captureStream(fps);
+  let rec: MediaRecorder | undefined;
+  try {
+    for (const track of audio) stream.addTrack(track);
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond });
+    rec = recorder;
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    const stopped = new Promise<void>((resolve) => (recorder.onstop = () => resolve()));
+    recorder.start(1000);
+    await draw();
+    if (shouldStop?.()) throw new Error('Cancelled');
+    recorder.stop();
+    await stopped;
+    if (shouldStop?.()) throw new Error('Cancelled');
+    if (!chunks.length) throw new Error('Empty recording');
+    return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext };
+  } finally {
+    if (rec?.state === 'recording') rec.stop();
+    stream.getTracks().forEach((track) => track.stop());
+  }
+}
+
+async function drawPlan(
+  items: PlanItem[], o: RecordOptions, c: HTMLCanvasElement, ctx: CanvasRenderingContext2D,
+  actx: AudioContext, dest: MediaStreamAudioDestinationNode,
+) {
   const total = items.reduce((a, i) => a + (i.end - i.start), 0);
   let elapsed = 0;
   let last: HTMLCanvasElement | null = null;
@@ -69,7 +102,7 @@ export async function recordPlan(items: PlanItem[], o: RecordOptions): Promise<{
     return s;
   };
   const frame = (draw: (p: number) => void, len: number) =>
-    new Promise<void>((resolve) => {
+    new Promise<void>((resolve, reject) => {
       const t0 = performance.now();
       let animId: number;
       let timerId: ReturnType<typeof setTimeout>;
@@ -95,7 +128,11 @@ export async function recordPlan(items: PlanItem[], o: RecordOptions): Promise<{
             fired = true;
             clearTimeout(timerId);
             cancelAnimationFrame(animId);
-            tick();
+            try {
+              tick();
+            } catch (error) {
+              reject(error);
+            }
           };
           timerId = setTimeout(next, Math.max(16, 1000 / (o.fps || 30)));
           animId = requestAnimationFrame(next);
@@ -141,14 +178,17 @@ export async function recordPlan(items: PlanItem[], o: RecordOptions): Promise<{
         }
       } else v.muted = true;
       try {
-        await v.play();
-      } catch {
-        v.muted = true;
-        await v.play().catch(() => {});
+        try {
+          await v.play();
+        } catch {
+          v.muted = true;
+          await v.play();
+        }
+        await frame(() => cover(ctx, v, v.videoWidth, v.videoHeight, c.width, c.height), len);
+      } finally {
+        v.pause();
+        srcNode?.disconnect();
       }
-      await frame(() => cover(ctx, v, v.videoWidth, v.videoHeight, c.width, c.height), len);
-      v.pause();
-      srcNode?.disconnect();
     }
     if (o.title && it === items[0]) {
       ctx.font = `600 ${Math.round(c.height / 14)}px system-ui, sans-serif`;
@@ -159,10 +199,6 @@ export async function recordPlan(items: PlanItem[], o: RecordOptions): Promise<{
     last = snapshot();
     elapsed += len;
   }
-  rec.stop();
-  await stopped;
-  await actx.close().catch(() => {});
-  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext };
 }
 
 /** Real-time trim (intro cutter fallback): records [from, to] of one video. */
@@ -188,13 +224,4 @@ export async function recordTrim(path: string, from: number, to: number | undefi
     shouldStop,
     onProgress,
   });
-}
-
-export async function blobToB64(b: Blob): Promise<string> {
-  const url: string = await new Promise((r) => {
-    const fr = new FileReader();
-    fr.onload = () => r(fr.result as string);
-    fr.readAsDataURL(b);
-  });
-  return url.slice(url.indexOf(',') + 1);
 }

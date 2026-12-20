@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
      Copyright (C) 2026 Julian Digital Products -->
 <script lang="ts">
+  import { showBatchResult } from '../services/batchFeedback';
   import { removedIds } from '../services/batch';
   import { api, type MediaItem } from '../services/api';
   import { indexSources } from '../services/indexer';
@@ -45,10 +46,7 @@
     if (!ok) return;
     try {
       const res = await withPermission(() => api.filesApply(chosen.map((h) => ({ op: 'trash' as const, src: h.media.path }))));
-      toasts.show(t('common.doneN', { n: res.ok }) + (res.failed.length ? ` · ${t('common.failedN', { n: res.failed.length })}` : ''), res.failed.length ? 'error' : 'success', {
-        label: t('common.undo'),
-        run: () => api.undo(res.batch).then((u) => toasts.show(t('common.undoneN', { n: u.ok }), 'success')),
-      });
+      await showBatchResult(res);
       // Files that could not be moved to the trash stay in the list.
       const gone = removedIds(chosen, res.failed, (h) => h.media.path, (h) => h.media.id);
       hits = hits!.filter((h) => !gone.has(h.media.id));

@@ -1,11 +1,11 @@
 [package]
 name = "allinonemediamanager"
-version = "0.1.8"
+version = "0.1.9"
 description = "All-in-One Media Manager – open-source, privacy-first media organizer"
 authors = ["Julian Digital Products"]
 license = "GPL-3.0-or-later"
 edition = "2021"
-rust-version = "1.89"
+rust-version = "1.95"
 
 [lib]
 name = "allinonemediamanager_lib"

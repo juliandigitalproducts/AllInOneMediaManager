@@ -1,15 +1,15 @@
 # Third-party notices
 
-All-in-One Media Manager is licensed under GPL-3.0-or-later (see `LICENSE` and `LICENSE-EXCEPTIONS.md`;
-versions up to and including v1.0.3 were MIT-licensed). It uses the following components; their licences permit
+All-in-One Media Manager is licensed under GPL-3.0-or-later (see `LICENSE` and `LICENSE-EXCEPTIONS.md`).
+It uses the following components; their licences permit
 free use and require the attribution below. A summary of these components and full licence texts
 is also shown in the app under *About → Licences*, and attributions appear next to the feature that uses them.
 
 ## Summary
 
-* **Application licence:** GPL-3.0-or-later with additional terms under section 7 (see `LICENSE` and `LICENSE-EXCEPTIONS.md`); up to and including v1.0.3: MIT
+* **Application licence:** GPL-3.0-or-later with additional terms under section 7 (see `LICENSE` and `LICENSE-EXCEPTIONS.md`)
 * **Frontend / npm production packages:** 42 packages (11 direct, 31 transitive), including `mediabunny 1.65.2` (MPL-2.0)
-* **Backend / Rust crates:** 500 unique crates (563 crate versions across all target platforms: 27 direct, 536 transitive), including 5 unmodified transitive MPL-2.0 crates
+* **Backend / Rust crates:** 501 unique crates (550 crate versions across all target platforms: 27 direct, 523 transitive), including 5 unmodified transitive MPL-2.0 crates
 * **Vendored browser libraries (`public/vendor/`):** PDF.js 3.11.174 (Apache-2.0), Tesseract.js 5.1.1 & LSTM language data (Apache-2.0)
 
 ## MPL-2.0 Components (Unmodified Source Code Notices)
@@ -22,11 +22,11 @@ and the full MPL-2.0 licence text is reproduced in the *Licence Texts* section a
 | Component | Version | Ecosystem | Licence | Copyright / attribution | Unmodified source |
 |---|---|---|---|---|---|
 | mediabunny | 1.65.2 | npm (direct) | MPL-2.0 | © Vanilagy and contributors | https://github.com/Vanilagy/mediabunny (https://www.npmjs.com/package/mediabunny/v/1.65.2) |
-| cssparser | 0.37.0 | Cargo (transitive) | MPL-2.0 | Simon Sapin <simon.sapin@exyr.org> | https://github.com/servo/rust-cssparser (https://crates.io/crates/cssparser/0.37.0) |
+| cssparser | 0.38.0 | Cargo (transitive) | MPL-2.0 | Simon Sapin <simon.sapin@exyr.org> | https://github.com/servo/rust-cssparser (https://crates.io/crates/cssparser/0.38.0) |
 | cssparser-macros | 0.7.1 | Cargo (transitive) | MPL-2.0 | Simon Sapin <simon.sapin@exyr.org> | https://github.com/servo/rust-cssparser (https://crates.io/crates/cssparser-macros/0.7.1) |
 | dtoa-short | 0.3.5 | Cargo (transitive) | MPL-2.0 | Xidorn Quan <me@upsuper.org> | https://github.com/upsuper/dtoa-short (https://crates.io/crates/dtoa-short/0.3.5) |
 | option-ext | 0.2.0 | Cargo (transitive) | MPL-2.0 | Simon Ochsenreither <simon@ochsenreither.de> | https://github.com/soc/option-ext (https://crates.io/crates/option-ext/0.2.0) |
-| selectors | 0.38.0 | Cargo (transitive) | MPL-2.0 | The Servo Project Developers | https://github.com/servo/stylo (https://crates.io/crates/selectors/0.38.0) |
+| selectors | 0.41.0 | Cargo (transitive) | MPL-2.0 | The Servo Project Developers | https://github.com/servo/stylo (https://crates.io/crates/selectors/0.41.0) |
 
 ## Frontend & NPM Components (Direct Dependencies)
 
@@ -34,9 +34,9 @@ and the full MPL-2.0 licence text is reproduced in the *Licence Texts* section a
 |---|---|---|---|
 | @material/material-color-utilities | 0.4.0 | Apache-2.0 | © Google LLC (Material Eng) |
 | @material/web | 2.5.0 | Apache-2.0 | © 2018–2023 Google LLC |
-| @tauri-apps/api | 2.12.4 | Apache-2.0 OR MIT | © 2019–2025 The Tauri Programme within The Commons Conservancy |
-| @tauri-apps/plugin-dialog | 2.8.4 | MIT OR Apache-2.0 | © 2019–2022 The Tauri Programme within The Commons Conservancy |
-| @tauri-apps/plugin-opener | 2.7.2 | MIT OR Apache-2.0 | © 2019–2022 The Tauri Programme within The Commons Conservancy |
+| @tauri-apps/api | 2.13.0 | Apache-2.0 OR MIT | © 2019–2025 The Tauri Programme within The Commons Conservancy |
+| @tauri-apps/plugin-dialog | 2.9.0 | MIT OR Apache-2.0 | © 2019–2022 The Tauri Programme within The Commons Conservancy |
+| @tauri-apps/plugin-opener | 2.7.3 | MIT OR Apache-2.0 | © 2019–2022 The Tauri Programme within The Commons Conservancy |
 | @vladmandic/face-api | 1.7.15 | MIT | © Vladimir Mandic (based on face-api.js © Vincent Mühler) |
 | material-symbols | 0.48.2 | Apache-2.0 | © Google LLC (icons) / Marella contributors (package) |
 | mediabunny | 1.65.2 | MPL-2.0 | © Vanilagy and contributors |
@@ -98,27 +98,27 @@ and the full MPL-2.0 licence text is reproduced in the *Licence Texts* section a
 | reqwest | 0.12.28 | MIT OR Apache-2.0 | Sean McArthur <sean@seanmonstar.com> |
 | rusqlite | 0.43.0 | MIT | The rusqlite developers |
 | serde | 1.0.229 | MIT OR Apache-2.0 | Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com> |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 | Erick Tryzelaar, David Tolnay, and serde_json contributors |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 | Erick Tryzelaar, David Tolnay, and serde_json contributors |
 | sha2 | 0.10.9 | MIT OR Apache-2.0 | RustCrypto Developers |
-| sysinfo | 0.37.2 | MIT | Guillaume Gomez <guillaume1.gomez@gmail.com> |
-| tauri | 2.12.5 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-build | 2.7.4 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-plugin-dialog | 2.8.4 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-plugin-opener | 2.7.2 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| sysinfo | 0.39.6 | MIT | Guillaume Gomez <guillaume1.gomez@gmail.com> |
+| tauri | 2.13.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-build | 2.8.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-plugin-dialog | 2.9.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-plugin-opener | 2.7.3 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
 | thiserror | 2.0.21 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | tokio | 1.54.1 | MIT | Tokio Contributors <team@tokio.rs> |
 | trash | 5.2.9 | MIT | Artur Kovacs <kovacs.artur.barnabas@gmail.com> |
-| url | 2.5.8 | MIT OR Apache-2.0 | The rust-url developers |
+| url | 2.5.9 | MIT OR Apache-2.0 | The rust-url developers |
 | uuid | 1.29.0 | Apache-2.0 OR MIT | Ashley Mannix<ashleymannix@live.com.au>, Dylan DPC<dylan.dpc@gmail.com>, Hunar Roop Kahlon<hunar.roop@gmail.com> |
 | walkdir | 2.5.0 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com> |
 
 ### Additional Crate Notices
 
-* **`uds_windows 1.2.1` (`THIRDPARTYNOTICES`):** Present in `Cargo.lock` as a Windows-conditional dependency of `zbus 5.19.0` (which is itself only enabled on Linux/BSD via `tauri-plugin-opener 2.7.2`, so `uds_windows` is not linked into Windows runtime binaries under the current dependency graph). If `uds_windows` is ever compiled into a Windows runtime binary, its `THIRDPARTYNOTICES` file requires attribution for the following MIT-licensed components: `rust` (Copyright 2016 The Rust Project Developers), `mio` (Copyright (c) 2014 Carl Lerche and other MIO contributors), and `miow` (Copyright (c) 2014 Alex Crichton).
+* **`uds_windows 1.2.1` (`THIRDPARTYNOTICES`):** Present in `Cargo.lock` as a Windows-conditional dependency of `zbus 5.19.0` (which is itself only enabled on Linux/BSD via `tauri-plugin-opener 2.7.3`, so `uds_windows` is not linked into Windows runtime binaries under the current dependency graph). If `uds_windows` is ever compiled into a Windows runtime binary, its `THIRDPARTYNOTICES` file requires attribution for the following MIT-licensed components: `rust` (Copyright 2016 The Rust Project Developers), `mio` (Copyright (c) 2014 Carl Lerche and other MIO contributors), and `miow` (Copyright (c) 2014 Alex Crichton).
 * **`cfg_aliases 0.2.2` (`NOTICES.md`):** Includes macro code derived from `tectonic_cfg_support::target_cfg!` (MIT License, https://github.com/tectonic-typesetting/tectonic).
 * **`r-efi 5.3.0` / `6.0.0`:** Dual/tri-licensed under `MIT OR Apache-2.0 OR LGPL-2.1-or-later`; used under MIT / Apache-2.0.
 
-### Transitive Rust Crates (536 crate versions, 500 unique crates total including direct dependencies)
+### Transitive Rust Crates (523 crate versions, 501 unique crates total including direct dependencies)
 
 Generated from `cargo metadata` (all target platforms). Source code of all crates.io dependencies is
 available at `https://crates.io/crates/<name>/<version>`.
@@ -144,17 +144,18 @@ available at `https://crates.io/crates/<name>/<version>`.
 | async-signal | 0.2.14 | Apache-2.0 OR MIT | John Nunley <dev@notgull.net> |
 | async-task | 4.7.1 | Apache-2.0 OR MIT | Stjepan Glavina <stjepang@gmail.com> |
 | async-trait | 0.1.92 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
-| atk | 0.18.2 | MIT | The gtk-rs Project Developers |
-| atk-sys | 0.18.2 | MIT | The gtk-rs Project Developers |
+| atk | 0.19.0 | MIT | The gtk-rs Project Developers |
+| atk-sys | 0.19.0 | MIT | The gtk-rs Project Developers |
 | atomic-waker | 1.1.2 | Apache-2.0 OR MIT | Stjepan Glavina <stjepang@gmail.com>, Contributors to futures-rs |
 | autocfg | 1.5.1 | Apache-2.0 OR MIT | Josh Stone <cuviper@gmail.com> |
 | base64 | 0.21.7 | MIT OR Apache-2.0 | Alice Maz <alice@alicemaz.com>, Marshall Pierce <marshall@mpierce.org> |
 | base64 | 0.23.1 | MIT OR Apache-2.0 | Marshall Pierce <marshall@mpierce.org> |
-| bit-set | 0.8.0 | Apache-2.0 OR MIT | Alexis Beingessner <a.beingessner@gmail.com> |
-| bit-vec | 0.8.0 | Apache-2.0 OR MIT | Alexis Beingessner <a.beingessner@gmail.com> |
+| bit-set | 0.11.1 | Apache-2.0 OR MIT | Alexis Beingessner <a.beingessner@gmail.com> |
+| bit-vec | 0.10.2 | Apache-2.0 OR MIT | Alexis Beingessner <a.beingessner@gmail.com> |
 | bitflags | 1.3.2 | MIT OR Apache-2.0 | The Rust Project Developers |
 | bitflags | 2.13.2 | MIT OR Apache-2.0 | The Rust Project Developers |
 | block-buffer | 0.10.4 | MIT OR Apache-2.0 | RustCrypto Developers |
+| block-buffer | 0.12.2 | MIT OR Apache-2.0 | RustCrypto Developers |
 | block2 | 0.6.2 | MIT | Mads Marquart <mads@marquart.dk> |
 | blocking | 1.7.0 | Apache-2.0 OR MIT | Contributors |
 | brotli | 8.0.4 | BSD-3-Clause AND MIT | Daniel Reiter Horn <danielrh@dropbox.com>, The Brotli Authors |
@@ -167,24 +168,25 @@ available at `https://crates.io/crates/<name>/<version>`.
 | byteorder | 1.5.0 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com> |
 | byteorder-lite | 0.1.0 | Unlicense OR MIT | Copyright (c) 2015 Andrew Gallant |
 | bytes | 1.12.1 | MIT | Carl Lerche <me@carllerche.com>, Sean McArthur <sean@seanmonstar.com> |
-| cairo-rs | 0.18.5 | MIT | The gtk-rs Project Developers |
-| cairo-sys-rs | 0.18.2 | MIT | The gtk-rs Project Developers |
+| cairo-rs | 0.22.11 | MIT | The gtk-rs Project Developers |
+| cairo-sys-rs | 0.22.9 | MIT | The gtk-rs Project Developers |
 | camino | 1.2.6 | MIT OR Apache-2.0 | Without Boats <saoirse@without.boats>, Ashley Williams <ashley666ashley@gmail.com>, Steve Klabnik <steve@steveklabnik.com>, Rain <rain@sunshowers.io> |
-| cargo-platform | 0.1.9 | MIT OR Apache-2.0 | Contributors |
-| cargo_metadata | 0.19.2 | MIT | Oliver Schneider <git-spam-no-reply9815368754983@oli-obk.de> |
+| cargo-platform | 0.3.3 | MIT OR Apache-2.0 | Contributors |
+| cargo_metadata | 0.23.1 | MIT | Oliver Schneider <git-spam-no-reply9815368754983@oli-obk.de> |
 | cargo_toml | 1.0.1 | Apache-2.0 OR MIT | Kornel <kornel@geekhood.net> |
 | cc | 1.10.0 | MIT OR Apache-2.0 | Copyright (c) 2014 Alex Crichton |
 | cesu8 | 1.1.0 | Apache-2.0 OR MIT | Eric Kidd <git@randomhacks.net> |
 | cfb | 0.14.0 | MIT | Matthew D. Steele <mdsteele@alum.mit.edu> |
-| cfg-expr | 0.15.8 | MIT OR Apache-2.0 | Embark <opensource@embark-studios.com>, Jake Shadle <jake.shadle@embark-studios.com> |
+| cfg-expr | 0.20.11 | MIT OR Apache-2.0 | Embark <opensource@embark-studios.com>, Jake Shadle <jake.shadle@embark-studios.com> |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 | Alex Crichton <alex@alexcrichton.com> |
 | cfg_aliases | 0.2.2 | MIT | Zicklag <zicklag@katharostech.com> |
 | chacha20 | 0.10.2 | MIT OR Apache-2.0 | RustCrypto Developers |
 | color_quant | 1.1.0 | MIT | nwin <nwin@users.noreply.github.com> |
 | combine | 4.6.9 | MIT | Markus Westerlind <marwes91@gmail.com> |
 | concurrent-queue | 2.5.0 | Apache-2.0 OR MIT | Stjepan Glavina <stjepang@gmail.com>, Taiki Endo <te316e89@gmail.com>, John Nunley <dev@notgull.net> |
+| const-oid | 0.10.3 | Apache-2.0 OR MIT | RustCrypto Developers |
 | constant_time_eq | 0.4.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 | Cesar Eduardo Barros <cesarb@cesarb.eti.br> |
-| cookie | 0.18.2 | MIT OR Apache-2.0 | Sergio Benitez <sb@sergio.bz>, Alex Crichton <alex@alexcrichton.com> |
+| cookie | 0.18.3 | MIT OR Apache-2.0 | Sergio Benitez <sb@sergio.bz>, Alex Crichton <alex@alexcrichton.com> |
 | core-foundation | 0.10.1 | MIT OR Apache-2.0 | The Servo Project Developers |
 | core-foundation | 0.9.4 | MIT OR Apache-2.0 | The Servo Project Developers |
 | core-foundation-sys | 0.8.7 | MIT OR Apache-2.0 | The Servo Project Developers |
@@ -201,7 +203,8 @@ available at `https://crates.io/crates/<name>/<version>`.
 | crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 | Copyright (c) 2019 The Crossbeam Project Developers |
 | crunchy | 0.2.4 | MIT | Eira Fransham <jackefransham@gmail.com> |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 | RustCrypto Developers |
-| cssparser | 0.37.0 | MPL-2.0 | Simon Sapin <simon.sapin@exyr.org> |
+| crypto-common | 0.2.2 | MIT OR Apache-2.0 | RustCrypto Developers |
+| cssparser | 0.38.0 | MPL-2.0 | Simon Sapin <simon.sapin@exyr.org> |
 | cssparser-macros | 0.7.1 | MPL-2.0 | Simon Sapin <simon.sapin@exyr.org> |
 | ctor | 1.0.13 | Apache-2.0 OR MIT | Matt Mastracci <matthew@mastracci.com> |
 | darling | 0.24.1 | MIT | Ted Driggs <ted.driggs@outlook.com> |
@@ -215,13 +218,14 @@ available at `https://crates.io/crates/<name>/<version>`.
 | derive_more | 2.1.1 | MIT | Jelte Fennema <github-tech@jeltef.nl> |
 | derive_more-impl | 2.1.1 | MIT | Jelte Fennema <github-tech@jeltef.nl> |
 | digest | 0.10.7 | MIT OR Apache-2.0 | RustCrypto Developers |
+| digest | 0.11.3 | MIT OR Apache-2.0 | RustCrypto Developers |
 | dirs | 7.0.0 | MIT OR Apache-2.0 | Simon Ochsenreither <simon@ochsenreither.de> |
 | dirs-sys | 0.5.0 | MIT OR Apache-2.0 | Simon Ochsenreither <simon@ochsenreither.de> |
 | dispatch2 | 0.3.1 | Zlib OR Apache-2.0 OR MIT | Mads Marquart <mads@marquart.dk>, Mary <mary@mary.zone> |
 | displaydoc | 0.2.7 | MIT OR Apache-2.0 | Jane Lusby <jlusby@yaah.dev> |
 | dlopen2 | 0.8.2 | MIT | Szymon Wieloch <szymon.wieloch@gmail.com>, Ahmed Masud <ahmed.masud@saf.ai>, OpenByte <development.openbyte@gmail.com> |
 | dlopen2_derive | 0.4.3 | MIT | Szymon Wieloch <szymon.wieloch@gmail.com>, OpenByte <development.openbyte@gmail.com> |
-| dom_query | 0.28.0 | MIT | niklak <morgenpurple@gmail.com>, importcjj <importcjj@gmail.com> |
+| dom_query | 0.30.0 | MIT | niklak <morgenpurple@gmail.com>, importcjj <importcjj@gmail.com> |
 | dpi | 0.1.2 | Apache-2.0 AND MIT | Copyright (c) 2018 Jorge Aparicio; Copyright © 2005-2020 Rich Felker, et al |
 | dtoa | 1.0.11 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | dtoa-short | 0.3.5 | MPL-2.0 | Xidorn Quan <me@upsuper.org> |
@@ -251,7 +255,7 @@ available at `https://crates.io/crates/<name>/<version>`.
 | foreign-types | 0.5.0 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com> |
 | foreign-types-macros | 0.2.4 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com> |
 | foreign-types-shared | 0.3.1 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com> |
-| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 | The rust-url developers |
+| form_urlencoded | 1.2.3 | MIT OR Apache-2.0 | The rust-url developers |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 | Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors |
 | futures-core | 0.3.34 | MIT OR Apache-2.0 | Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors |
 | futures-executor | 0.3.34 | MIT OR Apache-2.0 | Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors |
@@ -261,41 +265,41 @@ available at `https://crates.io/crates/<name>/<version>`.
 | futures-sink | 0.3.34 | MIT OR Apache-2.0 | Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors |
 | futures-task | 0.3.34 | MIT OR Apache-2.0 | Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors |
 | futures-util | 0.3.34 | MIT OR Apache-2.0 | Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors |
-| gdk | 0.18.2 | MIT | The gtk-rs Project Developers |
-| gdk-pixbuf | 0.18.5 | MIT | The gtk-rs Project Developers |
-| gdk-pixbuf-sys | 0.18.0 | MIT | The gtk-rs Project Developers |
-| gdk-sys | 0.18.2 | MIT | The gtk-rs Project Developers |
-| gdkwayland-sys | 0.18.2 | MIT | The gtk-rs Project Developers |
-| gdkx11 | 0.18.2 | MIT | The gtk-rs Project Developers |
-| gdkx11-sys | 0.18.2 | MIT | The gtk-rs Project Developers |
+| gdk | 0.19.0 | MIT | The gtk-rs Project Developers |
+| gdk-pixbuf | 0.22.11 | MIT | The gtk-rs Project Developers |
+| gdk-pixbuf-sys | 0.22.9 | MIT | The gtk-rs Project Developers |
+| gdk-sys | 0.19.0 | MIT | The gtk-rs Project Developers |
+| gdkwayland-sys | 0.19.0 | MIT | The gtk-rs Project Developers |
+| gdkx11 | 0.19.0 | MIT | The gtk-rs Project Developers |
+| gdkx11-sys | 0.19.0 | MIT | The gtk-rs Project Developers |
 | generic-array | 0.14.7 | MIT | Bartłomiej Kamiński <fizyk20@gmail.com>, Aaron Trent <novacrazy@gmail.com> |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 | The Rand Project Developers |
 | getrandom | 0.3.4 | MIT OR Apache-2.0 | The Rand Project Developers |
 | getrandom | 0.4.3 | MIT OR Apache-2.0 | The Rand Project Developers |
 | gif | 0.14.2 | MIT OR Apache-2.0 | The image-rs Developers |
-| gio | 0.18.4 | MIT | The gtk-rs Project Developers |
-| gio-sys | 0.18.1 | MIT | The gtk-rs Project Developers |
-| glib | 0.18.5 | MIT | The gtk-rs Project Developers |
-| glib-macros | 0.18.5 | MIT | The gtk-rs Project Developers |
-| glib-sys | 0.18.1 | MIT | The gtk-rs Project Developers |
+| gio | 0.22.11 | MIT | The gtk-rs Project Developers |
+| gio-sys | 0.22.11 | MIT | The gtk-rs Project Developers |
+| glib | 0.22.11 | MIT | The gtk-rs Project Developers |
+| glib-macros | 0.22.11 | MIT | The gtk-rs Project Developers |
+| glib-sys | 0.22.11 | MIT | The gtk-rs Project Developers |
 | glob | 0.3.4 | MIT OR Apache-2.0 | The Rust Project Developers |
-| gobject-sys | 0.18.0 | MIT | The gtk-rs Project Developers |
-| gtk | 0.18.2 | MIT | The gtk-rs Project Developers |
-| gtk-sys | 0.18.2 | MIT | The gtk-rs Project Developers |
-| gtk3-macros | 0.18.2 | MIT | The gtk-rs Project Developers |
+| gobject-sys | 0.22.9 | MIT | The gtk-rs Project Developers |
+| gtk | 0.19.0 | MIT | The gtk-rs Project Developers |
+| gtk-sys | 0.19.0 | MIT | The gtk-rs Project Developers |
+| gtk3-macros | 0.19.0 | MIT | The gtk-rs Project Developers |
 | half | 2.7.1 | MIT OR Apache-2.0 | Kathryn Long <squeeself@gmail.com> |
 | hashbrown | 0.12.3 | MIT OR Apache-2.0 | Amanieu d'Antras <amanieu@gmail.com> |
 | hashbrown | 0.17.1 | MIT OR Apache-2.0 | Copyright (c) 2016 Amanieu d'Antras |
 | hashlink | 0.12.2 | MIT OR Apache-2.0 | Contributors |
-| heck | 0.4.1 | MIT OR Apache-2.0 | Without Boats <woboats@gmail.com> |
 | heck | 0.5.0 | MIT OR Apache-2.0 | Copyright (c) 2015 The Rust Project Developers |
 | hermit-abi | 0.5.3 | MIT OR Apache-2.0 | Contributors |
 | hex | 0.4.3 | MIT OR Apache-2.0 | KokaKiwi <kokakiwi@kokakiwi.net> |
-| html5ever | 0.39.0 | MIT OR Apache-2.0 | The html5ever Project Developers |
+| html5ever | 0.40.1 | MIT OR Apache-2.0 | The html5ever Project Developers |
 | http | 1.5.0 | MIT OR Apache-2.0 | Alex Crichton <alex@alexcrichton.com>, Carl Lerche <me@carllerche.com>, Sean McArthur <sean@seanmonstar.com> |
 | http-body | 1.1.0 | MIT | Carl Lerche <me@carllerche.com>, Lucio Franco <luciofranco14@gmail.com>, Sean McArthur <sean@seanmonstar.com> |
 | http-body-util | 0.1.5 | MIT | Carl Lerche <me@carllerche.com>, Lucio Franco <luciofranco14@gmail.com>, Sean McArthur <sean@seanmonstar.com> |
 | httparse | 1.10.1 | MIT OR Apache-2.0 | Sean McArthur <sean@seanmonstar.com> |
+| hybrid-array | 0.4.16 | MIT OR Apache-2.0 | RustCrypto Developers |
 | hyper | 1.12.0 | MIT | Sean McArthur <sean@seanmonstar.com> |
 | hyper-rustls | 0.27.10 | Apache-2.0 OR ISC OR MIT | Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com |
 | hyper-util | 0.1.21 | MIT | Sean McArthur <sean@seanmonstar.com> |
@@ -320,8 +324,8 @@ available at `https://crates.io/crates/<name>/<version>`.
 | is-docker | 0.2.0 | MIT | Sean Larkin <TheLarkInn@users.noreply.github.com> |
 | is-wsl | 0.4.0 | MIT | Sean Larkin <TheLarkInn@users.noreply.github.com> |
 | itoa | 1.0.18 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
-| javascriptcore-rs | 1.1.2 | MIT | Copyright (c) 2013-2021, The Gtk-rs Project Developers; Copyright (c) 2021, Tauri Programme within The Commons Conservancy |
-| javascriptcore-rs-sys | 1.1.1 | MIT | The Gtk-rs Project Developers |
+| javascriptcore-rs | 2.1.0 | MIT | Contributors |
+| javascriptcore-rs-sys | 2.1.0 | MIT | The Gtk-rs Project Developers |
 | jiff | 0.2.38 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com> |
 | jiff-core | 0.1.1 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com> |
 | jiff-static | 0.2.38 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com> |
@@ -332,14 +336,14 @@ available at `https://crates.io/crates/<name>/<version>`.
 | jni-sys | 0.4.1 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com>, Robert Bragg <robert@sixbynine.org> |
 | jni-sys-macros | 0.4.1 | MIT OR Apache-2.0 | Robert Bragg <robert@sixbynine.org> |
 | js-sys | 0.3.107 | MIT OR Apache-2.0 | The wasm-bindgen Developers |
-| json-patch | 4.2.0 | MIT OR Apache-2.0 | Ivan Dubrov <dubrov.ivan@gmail.com> |
-| jsonptr | 0.7.1 | MIT OR Apache-2.0 | chance dinkins, André Sá de Mello <codasm@pm.me>, Oliver Wangler <oliver@wngr.de> |
+| json-patch | 5.0.0 | MIT/Apache-2.0 | Ivan Dubrov <dubrov.ivan@gmail.com> |
+| jsonptr | 0.8.2 | MIT OR Apache-2.0 | chance dinkins, André Sá de Mello <codasm@pm.me>, Oliver Wangler <oliver@wngr.de> |
 | keyboard-types | 0.8.3 | MIT OR Apache-2.0 | Pyfisch <pyfisch@posteo.org> |
-| libappindicator | 0.9.0 | Apache-2.0 OR MIT | Copyright (c) 2017-2021 qDot; Copyright (c) 2021 Tauri Apps Contributors |
-| libappindicator-sys | 0.9.0 | Apache-2.0 OR MIT | Contributors |
+| libappindicator | 0.10.0 | Apache-2.0 OR MIT | Contributors |
+| libappindicator-sys | 0.10.0 | Apache-2.0 OR MIT | Contributors |
 | libc | 0.2.191 | MIT OR Apache-2.0 | Copyright (c) The Rust Project Developers |
 | libdbus-sys | 0.2.7 | Apache-2.0 OR MIT | David Henningsson <diwic@ubuntu.com> |
-| libloading | 0.7.4 | ISC | Simonas Kazlauskas <libloading@kazlauskas.me> |
+| libloading | 0.9.1 | ISC | Simonas Kazlauskas <libloading@kazlauskas.me> |
 | libredox | 0.1.25 | MIT | 4lDO2 <4lDO2@protonmail.com> |
 | libsqlite3-sys | 0.40.0 | MIT | The rusqlite developers |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Dan Gohman <dev@sunfishcode.online> |
@@ -347,7 +351,7 @@ available at `https://crates.io/crates/<name>/<version>`.
 | lock_api | 0.4.14 | MIT OR Apache-2.0 | Amanieu d'Antras <amanieu@gmail.com> |
 | log | 0.4.34 | MIT OR Apache-2.0 | The Rust Project Developers |
 | lru-slab | 0.1.3 | MIT OR Apache-2.0 OR Zlib | Benjamin Saunders <ben.e.saunders@gmail.com> |
-| markup5ever | 0.39.0 | MIT OR Apache-2.0 | The html5ever Project Developers |
+| markup5ever | 0.40.0 | MIT OR Apache-2.0 | The html5ever Project Developers |
 | memchr | 2.8.3 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com>, bluss |
 | memoffset | 0.9.1 | MIT | Gilad Naaman <gilad.naaman@gmail.com> |
 | mime | 0.3.17 | MIT OR Apache-2.0 | Sean McArthur <sean@seanmonstar.com> |
@@ -356,7 +360,7 @@ available at `https://crates.io/crates/<name>/<version>`.
 | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 | Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com |
 | mio | 1.2.4 | MIT | Carl Lerche <me@carllerche.com>, Thomas de Zeeuw <thomasdezeeuw@gmail.com>, Tokio Contributors <team@tokio.rs> |
 | moxcms | 0.8.1 | BSD-3-Clause OR Apache-2.0 | Radzivon Bartoshyk |
-| muda | 0.20.0 | Apache-2.0 OR MIT | Copyright (c) 2022-2022 Tauri Programme within The Commons Conservancy |
+| muda | 0.22.2 | Apache-2.0 OR MIT | Contributors |
 | mutate_once | 0.1.2 | BSD-2-Clause | KAMADA Ken'ichi <kamada@nanohz.org> |
 | ndk | 0.9.0 | MIT OR Apache-2.0 | The Rust Mobile contributors |
 | ndk-context | 0.1.1 | MIT OR Apache-2.0 | The Rust Windowing contributors |
@@ -383,23 +387,24 @@ available at `https://crates.io/crates/<name>/<version>`.
 | objc2-io-surface | 0.3.2 | Zlib OR Apache-2.0 OR MIT | Contributors |
 | objc2-quartz-core | 0.3.2 | Zlib OR Apache-2.0 OR MIT | Contributors |
 | objc2-ui-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT | Contributors |
+| objc2-uniform-type-identifiers | 0.3.2 | Zlib OR Apache-2.0 OR MIT | Contributors |
 | objc2-user-notifications | 0.3.2 | Zlib OR Apache-2.0 OR MIT | Contributors |
 | objc2-web-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT | Contributors |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 | Aleksey Kladov <aleksey.kladov@gmail.com> |
 | open | 5.4.5 | MIT | Sebastian Thiel <byronimo@gmail.com> |
 | option-ext | 0.2.0 | MPL-2.0 | Simon Ochsenreither <simon@ochsenreither.de> |
 | ordered-stream | 0.2.0 | MIT OR Apache-2.0 | Daniel De Graaf <code@danieldg.net>, Zeeshan Ali Khan <zeeshanak@gnome.org> |
-| pango | 0.18.3 | MIT | The gtk-rs Project Developers |
-| pango-sys | 0.18.0 | MIT | The gtk-rs Project Developers |
+| pango | 0.22.9 | MIT | The gtk-rs Project Developers |
+| pango-sys | 0.22.11 | MIT | The gtk-rs Project Developers |
 | parking | 2.2.1 | Apache-2.0 OR MIT | Stjepan Glavina <stjepang@gmail.com>, The Rust Project Developers |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 | Amanieu d'Antras <amanieu@gmail.com> |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | Amanieu d'Antras <amanieu@gmail.com> |
 | pastey | 0.2.3 | MIT OR Apache-2.0 | Aditya Kumar <git@adityais.dev>, David Tolnay <dtolnay@gmail.com> |
-| phf | 0.13.1 | MIT | Steven Fackler <sfackler@gmail.com> |
-| phf_codegen | 0.13.1 | MIT | Steven Fackler <sfackler@gmail.com> |
-| phf_generator | 0.13.1 | MIT | Steven Fackler <sfackler@gmail.com> |
-| phf_macros | 0.13.1 | MIT | Steven Fackler <sfackler@gmail.com> |
-| phf_shared | 0.13.1 | MIT | Steven Fackler <sfackler@gmail.com> |
+| phf | 0.14.0 | MIT | Steven Fackler <sfackler@gmail.com> |
+| phf_codegen | 0.14.0 | MIT | Steven Fackler <sfackler@gmail.com> |
+| phf_generator | 0.14.0 | MIT | Steven Fackler <sfackler@gmail.com> |
+| phf_macros | 0.14.0 | MIT | Steven Fackler <sfackler@gmail.com> |
+| phf_shared | 0.14.0 | MIT | Steven Fackler <sfackler@gmail.com> |
 | pin-project-lite | 0.2.17 | Apache-2.0 OR MIT | Contributors |
 | piper | 0.2.5 | MIT OR Apache-2.0 | Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net> |
 | pkg-config | 0.3.34 | MIT OR Apache-2.0 | Alex Crichton <alex@alexcrichton.com> |
@@ -411,11 +416,7 @@ available at `https://crates.io/crates/<name>/<version>`.
 | potential_utf | 0.1.6 | Unicode-3.0 | The ICU4X Project Developers |
 | powerfmt | 0.2.1 | MIT OR Apache-2.0 | Jacob Pratt <jacob@jhpratt.dev> |
 | precomputed-hash | 0.1.1 | MIT | Emilio Cobos Álvarez <emilio@crisal.io> |
-| proc-macro-crate | 1.3.1 | MIT OR Apache-2.0 | Bastian Köcher <git@kchr.de> |
-| proc-macro-crate | 2.0.2 | MIT OR Apache-2.0 | Bastian Köcher <git@kchr.de> |
 | proc-macro-crate | 3.5.0 | MIT OR Apache-2.0 | Bastian Köcher <git@kchr.de> |
-| proc-macro-error | 1.0.4 | MIT OR Apache-2.0 | CreepySkeleton <creepy-skeleton@yandex.ru> |
-| proc-macro-error-attr | 1.0.4 | MIT OR Apache-2.0 | CreepySkeleton <creepy-skeleton@yandex.ru> |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com> |
 | pxfm | 0.1.30 | BSD-3-Clause OR Apache-2.0 | Radzivon Bartoshyk |
 | quick-error | 2.0.1 | MIT OR Apache-2.0 | Paul Colomiets <paul@colomiets.name>, Colin Kiegel <kiegel@gmx.de> |
@@ -439,7 +440,7 @@ available at `https://crates.io/crates/<name>/<version>`.
 | regex-automata | 0.4.18 | MIT OR Apache-2.0 | The Rust Project Developers, Andrew Gallant <jamslam@gmail.com> |
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 | The Rust Project Developers, Andrew Gallant <jamslam@gmail.com> |
 | reqwest | 0.13.5 | MIT OR Apache-2.0 | Sean McArthur <sean@seanmonstar.com> |
-| rfd | 0.17.2 | MIT | Poly <marynczak.bartlomiej@gmail.com> |
+| rfd | 0.18.0 | MIT | Poly <marynczak.bartlomiej@gmail.com> |
 | ring | 0.17.14 | Apache-2.0 AND ISC | Copyright 2015-2025 Brian Smith |
 | rsqlite-vfs | 0.2.0 | MIT | Contributors |
 | rustc-hash | 2.1.3 | Apache-2.0 OR MIT | The Rust Project Developers |
@@ -459,21 +460,21 @@ available at `https://crates.io/crates/<name>/<version>`.
 | security-framework | 2.11.1 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com>, Kornel <kornel@geekhood.net> |
 | security-framework | 3.7.0 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com>, Kornel <kornel@geekhood.net> |
 | security-framework-sys | 2.17.0 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com>, Kornel <kornel@geekhood.net> |
-| selectors | 0.38.0 | MPL-2.0 | The Servo Project Developers |
+| selectors | 0.41.0 | MPL-2.0 | The Servo Project Developers |
 | semver | 1.0.28 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | serde-untagged | 0.1.9 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | serde_core | 1.0.229 | MIT OR Apache-2.0 | Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com> |
 | serde_derive | 1.0.229 | MIT OR Apache-2.0 | Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com> |
 | serde_derive_internals | 0.29.1 | MIT OR Apache-2.0 | Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com> |
 | serde_repr | 0.1.21 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
-| serde_spanned | 0.6.9 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
 | serde_spanned | 1.1.2 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
 | serde_urlencoded | 0.7.1 | MIT OR Apache-2.0 | Anthony Ramine <n.oxyde@gmail.com> |
 | serde_with | 3.24.0 | MIT OR Apache-2.0 | Jonas Bushart, Marcin Kaźmierczak |
 | serde_with_macros | 3.24.0 | MIT OR Apache-2.0 | Jonas Bushart |
 | serialize-to-javascript | 0.1.2 | MIT OR Apache-2.0 | Chip Reed <chip@chip.sh> |
 | serialize-to-javascript-impl | 0.1.2 | MIT OR Apache-2.0 | Chip Reed <chip@chip.sh> |
-| servo_arc | 0.4.3 | MIT OR Apache-2.0 | The Servo Project Developers |
+| servo_arc | 0.5.0 | MIT OR Apache-2.0 | The Servo Project Developers |
+| sha2 | 0.11.3 | MIT OR Apache-2.0 | RustCrypto Developers |
 | shlex | 2.0.1 | MIT OR Apache-2.0 | comex <comexk@gmail.com>, Fenhl <fenhl@fenhl.net>, Adrian Taylor <adetaylor@chromium.org>, Alex Touchet <alextouchet@outlook.com>, Daniel Parks <dp+git@oxidized.org>, Garrett Berg <googberg@gmail.com> |
 | signal-hook-registry | 1.4.8 | MIT OR Apache-2.0 | Michal 'vorner' Vaner <vorner@vorner.cz>, Masaki Hara <ackie.h.gmai@gmail.com> |
 | simd-adler32 | 0.3.10 | MIT | Marvin Countryman <me@maar.vin> |
@@ -482,32 +483,32 @@ available at `https://crates.io/crates/<name>/<version>`.
 | smallvec | 1.16.4 | MIT OR Apache-2.0 | The Servo Project Developers |
 | socket2 | 0.6.5 | MIT OR Apache-2.0 | Alex Crichton <alex@alexcrichton.com>, Thomas de Zeeuw <thomasdezeeuw@gmail.com> |
 | softbuffer | 0.4.8 | MIT OR Apache-2.0 | Copyright 2022 Kirill Chibisov |
-| soup3 | 0.5.0 | MIT | Copyright (c) 2013-2017, The Gtk-rs Project Developers |
-| soup3-sys | 0.5.0 | MIT | The Gtk-rs Project Developers |
+| soup3 | 0.9.0 | MIT | The Gtk-rs Project Developers |
+| soup3-sys | 0.9.0 | MIT | The Gtk-rs Project Developers |
 | sqlite-wasm-rs | 0.6.3 | MIT | Spxg <noz@live.com> |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 | Robert Grosse <n210241048576@gmail.com> |
 | static_vcruntime | 3.0.0 | MIT OR Apache-2.0 OR Zlib | Copyright (c) 2021 Chris Denton |
-| string_cache | 0.9.0 | MIT OR Apache-2.0 | The Servo Project Developers |
-| string_cache_codegen | 0.6.1 | MIT OR Apache-2.0 | The Servo Project Developers |
+| string_cache | 0.11.0 | MIT OR Apache-2.0 | The Servo Project Developers |
+| string_cache_codegen | 0.11.2 | MIT OR Apache-2.0 | The Servo Project Developers |
 | strsim | 0.11.1 | MIT | Danny Guo <danny@dannyguo.com>, maxbachmann <oss@maxbachmann.de> |
 | subtle | 2.6.1 | BSD-3-Clause | Isis Lovecruft <isis@patternsinthevoid.net>, Henry de Valence <hdevalence@hdevalence.ca> |
 | swift-rs | 1.0.9 | MIT OR Apache-2.0 | The swift-rs contributors |
-| syn | 1.0.109 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | syn | 2.0.119 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | syn | 3.0.9 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | sync_wrapper | 1.0.2 | Apache-2.0 | Actyx AG <developer@actyx.io> |
 | synstructure | 0.14.0 | MIT | Nika Layzell <nika@thelayzells.com> |
-| system-deps | 6.2.2 | MIT OR Apache-2.0 | Guillaume Desmottes <guillaume.desmottes@collabora.com>, Josh Triplett <josh@joshtriplett.org> |
-| tao | 0.37.2 | Apache-2.0 | Tauri Programme within The Commons Conservancy, The winit contributors |
+| system-deps | 7.0.8 | MIT OR Apache-2.0 | Guillaume Desmottes <guillaume.desmottes@collabora.com>, Josh Triplett <josh@joshtriplett.org> |
+| system-deps | 9.0.1 | MIT OR Apache-2.0 | Guillaume Desmottes <guillaume.desmottes@collabora.com>, Josh Triplett <josh@joshtriplett.org> |
+| tao | 0.38.0 | Apache-2.0 | Tauri Programme within The Commons Conservancy, The winit contributors |
 | tao-macros | 0.1.4 | MIT OR Apache-2.0 | Tauri Programme within The Commons Conservancy |
-| target-lexicon | 0.12.16 | Apache-2.0 WITH LLVM-exception | Dan Gohman <sunfish@mozilla.com> |
-| tauri-codegen | 2.7.4 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-macros | 2.7.4 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-plugin | 2.7.2 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-plugin-fs | 2.7.1 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-runtime | 2.12.2 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-runtime-wry | 2.12.3 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| tauri-utils | 2.10.2 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| target-lexicon | 0.13.5 | Apache-2.0 WITH LLVM-exception | Dan Gohman <sunfish@mozilla.com> |
+| tauri-codegen | 2.8.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-macros | 2.8.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-plugin | 2.8.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-plugin-fs | 2.8.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-runtime | 2.13.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-runtime-wry | 2.13.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| tauri-utils | 2.11.0 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
 | tauri-winres | 0.3.7 | MIT | Tauri Programme within The Commons Conservancy, Max Resch <resch.max@gmail.com> |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 | Steven Allen <steven@stebalien.com>, The Rust Project Developers, Ashley Mannix <ashleymannix@live.com.au>, Jason White <me@jasonwhite.io> |
 | tendril | 0.5.1 | MIT OR Apache-2.0 | Keegan McAllister <mcallister.keegan@gmail.com>, Simon Sapin <simon.sapin@exyr.org>, Chris Morgan <me@chrismorgan.info> |
@@ -523,12 +524,8 @@ available at `https://crates.io/crates/<name>/<version>`.
 | tokio-macros | 2.7.2 | MIT | Tokio Contributors <team@tokio.rs> |
 | tokio-rustls | 0.26.6 | MIT OR Apache-2.0 | Copyright (c) 2017 quininer kel |
 | tokio-util | 0.7.20 | MIT | Tokio Contributors <team@tokio.rs> |
-| toml | 0.8.2 | MIT OR Apache-2.0 | Alex Crichton <alex@alexcrichton.com> |
 | toml | 1.1.8+spec-1.1.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| toml_datetime | 0.6.3 | MIT OR Apache-2.0 | Alex Crichton <alex@alexcrichton.com> |
 | toml_datetime | 1.1.2+spec-1.1.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| toml_edit | 0.19.15 | MIT OR Apache-2.0 | Andronik Ordian <write@reusable.software>, Ed Page <eopage@gmail.com> |
-| toml_edit | 0.20.2 | MIT OR Apache-2.0 | Andronik Ordian <write@reusable.software>, Ed Page <eopage@gmail.com> |
 | toml_edit | 0.25.17+spec-1.1.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
 | toml_parser | 1.1.5+spec-1.1.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
 | toml_writer | 1.1.3+spec-1.1.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
@@ -539,7 +536,7 @@ available at `https://crates.io/crates/<name>/<version>`.
 | tracing | 0.1.44 | MIT | Eliza Weisman <eliza@buoyant.io>, Tokio Contributors <team@tokio.rs> |
 | tracing-attributes | 0.1.31 | MIT | Tokio Contributors <team@tokio.rs>, Eliza Weisman <eliza@buoyant.io>, David Barsky <dbarsky@amazon.com> |
 | tracing-core | 0.1.36 | MIT | Tokio Contributors <team@tokio.rs> |
-| tray-icon | 0.25.1 | MIT OR Apache-2.0 | Copyright (c) 2022-2022 Tauri Programme within The Commons Conservancy |
+| tray-icon | 0.27.0 | MIT OR Apache-2.0 | Contributors |
 | try-lock | 0.2.5 | MIT | Sean McArthur <sean@seanmonstar.com> |
 | typeid | 1.0.3 | MIT OR Apache-2.0 | David Tolnay <dtolnay@gmail.com> |
 | typenum | 1.20.1 | MIT OR Apache-2.0 | Copyright (c) 2014 Paho Lurie-Gregg |
@@ -568,9 +565,9 @@ available at `https://crates.io/crates/<name>/<version>`.
 | wasm-streams | 0.5.0 | MIT OR Apache-2.0 | Mattias Buelens <mattias@buelens.com> |
 | web-sys | 0.3.107 | MIT OR Apache-2.0 | The wasm-bindgen Developers |
 | web-time | 1.1.0 | MIT OR Apache-2.0 | Copyright (c) 2023 dAxpeDDa |
-| web_atoms | 0.2.6 | MIT OR Apache-2.0 | The html5ever Project Developers |
-| webkit2gtk | 2.0.2 | MIT | Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com; Copyright (c) 2017-2021, The Gtk-rs Project Developers |
-| webkit2gtk-sys | 2.0.2 | MIT | Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com |
+| web_atoms | 0.3.0 | MIT OR Apache-2.0 | The html5ever Project Developers |
+| webkit2gtk | 3.1.0 | MIT | Contributors |
+| webkit2gtk-sys | 3.1.0 | MIT | Contributors |
 | webpki-roots | 1.0.11 | CDLA-Permissive-2.0 | Contributors |
 | webview2-com | 0.39.1 | MIT | Contributors |
 | webview2-com-macros | 0.8.1 | MIT | Contributors |
@@ -581,23 +578,15 @@ available at `https://crates.io/crates/<name>/<version>`.
 | winapi-util | 0.1.11 | Unlicense OR MIT | Andrew Gallant <jamslam@gmail.com> |
 | winapi-x86_64-pc-windows-gnu | 0.4.0 | MIT OR Apache-2.0 | Peter Atashian <retep998@gmail.com> |
 | window-vibrancy | 0.8.1 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
-| windows | 0.61.3 | MIT OR Apache-2.0 | Microsoft |
 | windows | 0.62.2 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-collections | 0.2.0 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-collections | 0.3.2 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-core | 0.61.2 | MIT OR Apache-2.0 | Microsoft |
 | windows-core | 0.62.2 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-future | 0.2.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-future | 0.3.2 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-implement | 0.60.2 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-interface | 0.59.3 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-link | 0.1.3 | MIT OR Apache-2.0 | Microsoft |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-numerics | 0.2.0 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-numerics | 0.3.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-result | 0.3.4 | MIT OR Apache-2.0 | Microsoft |
 | windows-result | 0.4.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-strings | 0.4.2 | MIT OR Apache-2.0 | Microsoft |
 | windows-strings | 0.5.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-sys | 0.45.0 | MIT OR Apache-2.0 | Microsoft |
 | windows-sys | 0.52.0 | MIT OR Apache-2.0 | Microsoft |
@@ -606,7 +595,6 @@ available at `https://crates.io/crates/<name>/<version>`.
 | windows-targets | 0.42.2 | MIT OR Apache-2.0 | Microsoft |
 | windows-targets | 0.52.6 | MIT OR Apache-2.0 | Microsoft |
 | windows-targets | 0.53.5 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| windows-threading | 0.1.0 | MIT OR Apache-2.0 | Microsoft |
 | windows-threading | 0.2.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows-version | 0.1.7 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
 | windows_aarch64_gnullvm | 0.42.2 | MIT OR Apache-2.0 | Microsoft |
@@ -632,12 +620,11 @@ available at `https://crates.io/crates/<name>/<version>`.
 | windows_x86_64_msvc | 0.42.2 | MIT OR Apache-2.0 | Microsoft |
 | windows_x86_64_msvc | 0.52.6 | MIT OR Apache-2.0 | Microsoft |
 | windows_x86_64_msvc | 0.53.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation |
-| winnow | 0.5.40 | MIT | Contributors |
 | winnow | 1.0.4 | MIT | Contributors |
 | winreg | 0.56.0 | MIT | Igor Shaula <gentoo90@gmail.com> |
 | wit-bindgen | 0.57.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Alex Crichton <alex@alexcrichton.com> |
 | writeable | 0.6.4 | Unicode-3.0 | The ICU4X Project Developers |
-| wry | 0.57.1 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
+| wry | 0.58.2 | Apache-2.0 OR MIT | Tauri Programme within The Commons Conservancy |
 | x11 | 2.21.0 | MIT | daggerbot <daggerbot@gmail.com>, Erle Pereira <erle@erlepereira.com>, AltF02 <contact@altf2.dev> |
 | x11-dl | 2.21.0 | MIT | daggerbot <daggerbot@gmail.com>, Erle Pereira <erle@erlepereira.com>, AltF02 <contact@altf2.dev> |
 | yoke | 0.8.4 | Unicode-3.0 | Manish Goregaokar <manishsmail@gmail.com> |
@@ -679,7 +666,7 @@ next to the bundles in `public/vendor/*.LICENSE.txt`. Check them on every releas
 |---|---|---|---|
 | MediaPipe Tasks GenAI (`com.google.mediapipe:tasks-genai`) | 0.10.35 | Apache-2.0 | © Google LLC – on-device LLM inference; see the additional permission in `LICENSE-EXCEPTIONS.md` |
 | MediaPipe Tasks Core (`com.google.mediapipe:tasks-core`) | 0.10.26.1 | Apache-2.0 | © Google LLC – see the additional permission in `LICENSE-EXCEPTIONS.md` |
-| AndroidX (webkit 1.14.0, appcompat 1.7.1, activity-ktx 1.10.1, lifecycle-process 2.10.0), Material Components 1.12.0 | – | Apache-2.0 | © The Android Open Source Project / Google LLC |
+| AndroidX (webkit 1.18.0, appcompat 1.8.0, activity-ktx 1.13.0, lifecycle-process 2.11.1), Material Components 1.14.0 | – | Apache-2.0 | © The Android Open Source Project / Google LLC |
 
 ## Models & Bundled Assets
 

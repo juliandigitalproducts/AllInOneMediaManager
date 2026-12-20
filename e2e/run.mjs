@@ -7,12 +7,13 @@
  *
  *   npm run build:web && npm run e2e
  *   E2E_SHOTS=/tmp/aiomm-shots npm run e2e      # also writes screenshots
- *   E2E_ONLY=tours npm run e2e                  # only the tour placement checks (393×851, 360×640)
+ *   E2E_ONLY=tours npm run e2e                  # only the tour placement checks (393×851, 360×640, 320×640)
  *
  * Needs `playwright-core` (resolved from this project, PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core, or
  * NODE_PATH) and Chrome (CHROME_PATH, default: the installed Google Chrome channel).
  * Android-specific checks (Back key, permissions, real storage) run on the emulator – see e2e/README.md.
  */
+import { checkLegal } from './legal.mjs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
@@ -21,7 +22,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(root, 'dist-web');
+const dist = process.env.E2E_DIST ? resolve(process.env.E2E_DIST) : join(root, 'dist-web');
 if (!existsSync(join(dist, 'index.html'))) {
   console.error('dist-web/ is missing – run `npm run build:web` first.');
   process.exit(2);
@@ -40,7 +41,12 @@ async function loadPlaywright() {
   console.error('playwright-core not found (npm i -D playwright-core, or set PLAYWRIGHT_CORE).');
   process.exit(2);
 }
-const { chromium } = await loadPlaywright();
+const { chromium, firefox, webkit } = await loadPlaywright();
+const only = process.env.E2E_ONLY;
+if (only && !['tours', 'legal', 'flows'].includes(only)) throw new Error('Unknown E2E_ONLY option');
+const engine = process.env.E2E_BROWSER || 'chromium';
+const locale = process.env.E2E_LOCALE || 'de-DE';
+if (only !== 'legal' && (engine !== 'chromium' || locale !== 'de-DE')) throw new Error('Use E2E_ONLY=legal for locale and engine overrides');
 
 // ---------- static server for dist-web ----------
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.onnx': 'application/octet-stream', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.md': 'text/markdown' };
@@ -83,10 +89,13 @@ const check = (name, ok, info = '') => {
   results.push({ name, ok: !!ok, info });
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${info && !ok ? ` – ${info}` : ''}`);
 };
-const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--no-sandbox', '--disable-gpu'] });
+const browser = engine === 'firefox' ? await firefox.launch({ executablePath: process.env.FIREFOX_PATH })
+  : engine === 'webkit' ? await webkit.launch()
+  : await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--no-sandbox', '--disable-gpu'] });
 
 async function newPage(init, viewport = { width: 412, height: 860 }) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'de-DE' });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, isMobile: engine !== 'firefox', hasTouch: true, locale,
+    colorScheme: process.env.E2E_DARK ? 'dark' : 'light', reducedMotion: process.env.E2E_REDUCED ? 'reduce' : 'no-preference' });
   // Pickers fall back to <input type=file>, which Playwright can fill.
   await ctx.addInitScript(() => {
     delete window.showDirectoryPicker;
@@ -148,9 +157,50 @@ async function pickFiles(page, paths) {
 }
 
 try {
- if (process.env.E2E_ONLY !== 'tours') {
+ if (!only || only === 'legal') {
+   const page = await newPage();
+   await firstRun(page);
+   const strings = locale.startsWith('en') ? JSON.parse(readFileSync(join(root, 'src/lib/i18n/en.json'), 'utf8')) : DE;
+   await checkLegal({ page, go, check, shot, strings });
+   await page.context().close();
+ }
+ if (!only || only === 'flows') {
   const page = await newPage();
   await firstRun(page);
+
+  // Exercise the shipped recorder with a real browser stream and synthetic pixels only.
+  const recorder = readdirSync(join(dist, 'assets')).find((file) => /^recorder-.*\.js$/.test(file));
+  if (!recorder) throw new Error('Missing recorder chunk in web build');
+  const recording = await page.evaluate(async (file) => {
+    const { recordCanvas } = await import('/assets/' + file);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const context = canvas.getContext('2d');
+    const draw = async () => {
+      for (const color of ['red', 'green', 'blue']) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 64, 64);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    };
+    const { blob } = await recordCanvas(canvas, 24, 500000, draw);
+    const url = URL.createObjectURL(blob);
+    try {
+      const video = document.createElement('video');
+      await new Promise((resolve, reject) => {
+        video.onloadeddata = resolve;
+        video.onerror = () => reject(new Error('Recorded video cannot be decoded'));
+        video.src = url;
+      });
+      const cancelled = await recordCanvas(canvas, 24, 500000, draw, () => true)
+        .then(() => false, (err) => err.message === 'Cancelled');
+      return { playable: video.videoWidth === 64 && video.videoHeight === 64, cancelled };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }, recorder);
+  check('Recorded video decodes with its original dimensions', recording.playable);
+  check('Cancelled export never returns partial video', recording.cancelled);
 
   // ---------- all main routes render ----------
   const ROUTES = ['home', 'duplicates', 'sort', 'persons', 'intro', 'montage', 'maintenance', 'quality', 'rename', 'privacy', 'storage', 'library', 'redact', 'bgremove', 'upscale', 'img2video', 'editor', 'cover', 'videoeditor', 'settings', 'ai', 'permissions', 'transfers', 'imprint', 'privacyPolicy', 'licenses', 'about'];
@@ -430,11 +480,18 @@ try {
  }
 
   // ---------- tours: every bubble and its buttons fully on screen (emulator report A1/A4) ----------
-  for (const vp of [{ width: 393, height: 851 }, { width: 360, height: 640 }]) {
+  const tourSizes = !only || only === 'tours' ? [{ width: 393, height: 851 }, { width: 360, height: 640 }, { width: 320, height: 640 }] : [];
+  for (const vp of tourSizes) {
     const tag = `${vp.width}x${vp.height}`;
     const p3 = await newPage(null, vp);
     await p3.goto(base, { waitUntil: 'networkidle' });
     await p3.waitForTimeout(1200);
+    const fits = await p3.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+      [...document.querySelectorAll('.bottombar .nav-item, .unified-dialog')].every(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= innerWidth + 1;
+      }));
+    check(`${tag}: setup and navigation fit the viewport`, fits);
     const setup = p3.locator('.unified-dialog');
     if (await setup.count()) {
       // Emulator report A3: the level cards were cut off on the right.
@@ -476,7 +533,10 @@ try {
         if (shots && off.out.length) await shot(p3, `tour-${tag}-${tp}-${i + 1}`);
         // Next/Done must be reachable by a real tap.
         const tapped = await bubble.locator('md-filled-button').click({ timeout: 3000 }).then(() => true, (e) => (bad.push(`${tp} step ${i + 1}: Next not tappable (${String(e.message).split('\n')[0]})`), false));
-        if (!tapped) break;
+        if (!tapped) {
+          await shot(p3, 'tap-' + tag + '-' + tp + '-' + (i + 1));
+          break;
+        }
       }
       if (!bad.some((x) => x.startsWith(`${tp} `)) && (await p3.locator('.tour-bubble').count())) bad.push(`${tp}: tour did not end`);
       await closeTour(p3);

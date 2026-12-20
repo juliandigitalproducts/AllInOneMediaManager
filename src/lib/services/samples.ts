@@ -8,6 +8,8 @@
  * changes nothing on disk and starts no downloads. Desktop/mobile: they are copied once into
  * <app data>/AIOMM-Beispiele, a normal folder every tool can read and change.
  */
+import { addVirtualFiles } from '../../web/files';
+import { blobToB64 } from './blob';
 import { api } from './api';
 import { platform } from '../stores/platform.svelte';
 import { withPermission } from '../stores/dialog.svelte';
@@ -70,7 +72,6 @@ const forTool = (tool?: string) => (tool && TOOL_SAMPLES[tool]) || ((f: SampleFi
 export async function loadSamples(tool?: string): Promise<{ path: string; count: number }> {
   const files = await sampleFiles(forTool(tool));
   if (platform.info?.os === 'web' || !platform.info) {
-    const { addVirtualFiles } = await import('../../web/files');
     return { path: addVirtualFiles(files, SAMPLE_FOLDER), count: files.length };
   }
   const dir = `${platform.info.dataDir.replace(/[\\/]+$/, '')}/${SAMPLE_FOLDER}`;
@@ -83,13 +84,4 @@ export async function loadSamples(tool?: string): Promise<{ path: string; count:
     }
   });
   return { path: dir, count: files.length };
-}
-
-function blobToB64(b: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result).split(',')[1] ?? '');
-    r.onerror = () => reject(r.error);
-    r.readAsDataURL(b);
-  });
 }

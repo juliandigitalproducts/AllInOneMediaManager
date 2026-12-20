@@ -270,11 +270,11 @@
   <!-- Mobile Bottombar -->
   <nav class="bottombar" aria-label={t('nav.main')}>
     <button class="nav-item" onclick={() => (drawerOpen = true)}>
-      <span class="pill"><Icon name="menu" /></span>{t('ui.shell.menu')}
+      <span class="pill"><Icon name="menu" /></span><span class="nav-label">{t('ui.shell.menu')}</span>
     </button>
     {#each NAV as n (n.page)}
       <button class="nav-item" class:active={active(n.page)} aria-current={active(n.page) ? 'page' : undefined} onclick={() => nav.go(n.page)}>
-        <span class="pill"><Icon name={n.icon} /></span>{t(`page.${n.page}`)}
+        <span class="pill"><Icon name={n.icon} /></span><span class="nav-label">{t(`page.${n.page}`)}</span>
       </button>
     {/each}
   </nav>

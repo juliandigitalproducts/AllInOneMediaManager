@@ -56,8 +56,8 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 0.1.8
-        CFBundleVersion: "1000008"
+        CFBundleShortVersionString: 0.1.9
+        CFBundleVersion: "1000009"
     entitlements:
       path: allinonemediamanager_iOS/allinonemediamanager_iOS.entitlements
     scheme:

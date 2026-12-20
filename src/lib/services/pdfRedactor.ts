@@ -799,7 +799,7 @@ export async function buildRedactedPdfBlob(
     throw new Error(t('redactUi.prog.notAnalyzed'));
   }
 
-  const { PDFDocument } = await import('pdf-lib');
+  const { PDFDocument, PDFName } = await import('pdf-lib');
   const pdfOut = await PDFDocument.create();
   let totalRedactedBoxes = 0;
 
@@ -859,6 +859,8 @@ export async function buildRedactedPdfBlob(
     const img = await pdfOut.embedJpg(jpegBytes);
     const outPage = pdfOut.addPage([ptViewport.width, ptViewport.height]);
     outPage.drawImage(img, { x: 0, y: 0, width: ptViewport.width, height: ptViewport.height });
+    // pdf-lib starts every page with an empty /Annots array; the output carries no annotations at all.
+    outPage.node.delete(PDFName.of('Annots'));
   }
 
   onProgress?.(t('redactUi.prog.building'), 98);

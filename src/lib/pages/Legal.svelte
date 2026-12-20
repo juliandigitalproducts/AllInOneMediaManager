@@ -17,9 +17,9 @@
     // Frontend & direct npm production dependencies
     ['@material/material-color-utilities 0.4.0', 'Apache-2.0', '© Google LLC (Material Eng)'],
     ['@material/web 2.5.0', 'Apache-2.0', '© 2018–2023 Google LLC'],
-    ['@tauri-apps/api 2.12.4', 'Apache-2.0 OR MIT', '© 2019–2025 The Tauri Programme within The Commons Conservancy'],
-    ['@tauri-apps/plugin-dialog 2.8.4', 'MIT OR Apache-2.0', '© 2019–2022 The Tauri Programme within The Commons Conservancy'],
-    ['@tauri-apps/plugin-opener 2.7.2', 'MIT OR Apache-2.0', '© 2019–2022 The Tauri Programme within The Commons Conservancy'],
+    ['@tauri-apps/api 2.13.0', 'Apache-2.0 OR MIT', '© 2019–2025 The Tauri Programme within The Commons Conservancy'],
+    ['@tauri-apps/plugin-dialog 2.9.0', 'MIT OR Apache-2.0', '© 2019–2022 The Tauri Programme within The Commons Conservancy'],
+    ['@tauri-apps/plugin-opener 2.7.3', 'MIT OR Apache-2.0', '© 2019–2022 The Tauri Programme within The Commons Conservancy'],
     ['@vladmandic/face-api 1.7.15', 'MIT', '© Vladimir Mandic; based on face-api.js © Vincent Mühler'],
     ['material-symbols 0.48.2', 'Apache-2.0', '© Google LLC (icons) / Marella contributors'],
     ['mediabunny 1.65.2 (video export, unmodified)', 'MPL-2.0', '© Vanilagy and contributors', 'https://github.com/Vanilagy/mediabunny'],
@@ -34,8 +34,8 @@
     ['tslib 1.14.1 (via pdf-lib)', '0BSD', '© Microsoft Corporation'],
 
     // Backend & direct Rust dependencies
-    ['tauri 2.12.5 / tauri-build 2.7.4', 'Apache-2.0 OR MIT', 'The Tauri Programme within The Commons Conservancy'],
-    ['tauri-plugin-dialog 2.8.4 / tauri-plugin-opener 2.7.2', 'Apache-2.0 OR MIT', 'The Tauri Programme within The Commons Conservancy'],
+    ['tauri 2.13.0 / tauri-build 2.8.0', 'Apache-2.0 OR MIT', 'The Tauri Programme within The Commons Conservancy'],
+    ['tauri-plugin-dialog 2.9.0 / tauri-plugin-opener 2.7.3', 'Apache-2.0 OR MIT', 'The Tauri Programme within The Commons Conservancy'],
     ['base64 0.22.1', 'MIT OR Apache-2.0', 'Marshall Pierce'],
     ['blake3 1.8.7', 'CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception', 'Jack O\'Connor, Samuel Neves'],
     ['chrono 0.4.45', 'MIT OR Apache-2.0', '© 2014–2026 Kang Seonghoon and contributors'],
@@ -44,14 +44,14 @@
     ['kamadak-exif 0.6.1', 'BSD-2-Clause', '© 2016–2023 KAMADA Ken\'ichi. All rights reserved.'],
     ['keyring 3.6.3', 'MIT OR Apache-2.0', 'Walther Chen, Daniel Brotsky'],
     ['little_exif 0.6.23', 'MIT OR Apache-2.0', 'Tobias Prisching'],
-    ['percent-encoding 2.3.2 / url 2.5.8', 'MIT OR Apache-2.0', 'The rust-url developers'],
+    ['percent-encoding 2.3.2 / url 2.5.9', 'MIT OR Apache-2.0', 'The rust-url developers'],
     ['rayon 1.12.0', 'MIT OR Apache-2.0', '© 2010 The Rust Project Developers / rayon contributors'],
     ['regex 1.13.1', 'MIT OR Apache-2.0', 'The Rust Project Developers, Andrew Gallant'],
     ['reqwest 0.12.28', 'MIT OR Apache-2.0', 'Sean McArthur'],
     ['rusqlite 0.43.0 / SQLite', 'MIT / Public Domain', 'The rusqlite developers; SQLite is in the public domain'],
-    ['serde 1.0.229 / serde_json 1.0.154', 'MIT OR Apache-2.0', 'Erick Tryzelaar, David Tolnay and contributors'],
+    ['serde 1.0.229 / serde_json 1.0.157', 'MIT OR Apache-2.0', 'Erick Tryzelaar, David Tolnay and contributors'],
     ['sha2 0.10.9', 'MIT OR Apache-2.0', 'RustCrypto Developers'],
-    ['sysinfo 0.37.2', 'MIT', 'Guillaume Gomez'],
+    ['sysinfo 0.39.6', 'MIT', 'Guillaume Gomez'],
     ['thiserror 2.0.21', 'MIT OR Apache-2.0', 'David Tolnay'],
     ['tokio 1.54.1', 'MIT', 'Tokio Contributors'],
     ['trash 5.2.9', 'MIT', 'Artur Kovacs'],
@@ -59,11 +59,11 @@
     ['walkdir 2.5.0', 'Unlicense OR MIT', 'Andrew Gallant'],
 
     // Transitive MPL-2.0 Rust crates (unmodified)
-    ['cssparser 0.37.0 (transitive, unmodified)', 'MPL-2.0', 'Simon Sapin', 'https://github.com/servo/rust-cssparser'],
+    ['cssparser 0.38.0 (transitive, unmodified)', 'MPL-2.0', 'Simon Sapin', 'https://github.com/servo/rust-cssparser'],
     ['cssparser-macros 0.7.1 (transitive, unmodified)', 'MPL-2.0', 'Simon Sapin', 'https://github.com/servo/rust-cssparser'],
     ['dtoa-short 0.3.5 (transitive, unmodified)', 'MPL-2.0', 'Xidorn Quan', 'https://github.com/upsuper/dtoa-short'],
     ['option-ext 0.2.0 (transitive, unmodified)', 'MPL-2.0', 'Simon Ochsenreither', 'https://github.com/soc/option-ext'],
-    ['selectors 0.38.0 (transitive, unmodified)', 'MPL-2.0', 'The Servo Project Developers', 'https://github.com/servo/stylo'],
+    ['selectors 0.41.0 (transitive, unmodified)', 'MPL-2.0', 'The Servo Project Developers', 'https://github.com/servo/stylo'],
 
     // Notable transitive Rust notices
     ['rustls 0.23.46 / ring 0.17.14 / webpki-roots 1.0.11', 'Apache-2.0 / ISC / MIT / CDLA-Permissive-2.0', 'rustls, ring and webpki-roots contributors'],
@@ -657,18 +657,18 @@ one at https://mozilla.org/MPL/2.0/.`,
 <div class="page">
   {#if nav.page === 'imprint'}
     <section class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+      <div class="legal-heading">
         <h2 class="title-l">{t('legal.imprint.title')}</h2>
-        <span class="chip tonal" style="font-size: 12px; height: 26px">AIOMM v{version}</span>
+        <span class="chip tonal">AIOMM v{version}</span>
       </div>
       <div class="notice warn body-s" style="margin: 12px 0"><Icon name="edit_note" />{t('legal.imprint.placeholderNote')}</div>
       <div class="body-m" style="white-space: pre-line">{t('legal.imprint.body')}</div>
     </section>
   {:else if nav.page === 'privacyPolicy'}
     <section class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+      <div class="legal-heading">
         <h2 class="title-l">{t('legal.privacy.title')}</h2>
-        <span class="chip tonal" style="font-size: 12px; height: 26px">AIOMM v{version} • {t('ui.misc.privacyChip')}</span>
+        <span class="chip tonal">AIOMM v{version} • {t('ui.misc.privacyChip')}</span>
       </div>
       {#each ['summary', 'controller', 'local', 'ai', 'internet', 'permissions', 'storage', 'rights', 'changes'] as s (s)}
         <h3 class="title-m" style="margin-top: 16px">{t(`legal.privacy.${s}.h`)}</h3>
@@ -678,9 +678,9 @@ one at https://mozilla.org/MPL/2.0/.`,
     </section>
   {:else if nav.page === 'licenses'}
     <section class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+      <div class="legal-heading">
         <h2 class="title-l">{t('legal.licenses.title')}</h2>
-        <span class="chip tonal" style="font-size: 12px; height: 26px">AIOMM v{version} • {t('ui.misc.archChip')}</span>
+        <span class="chip tonal">AIOMM v{version} • {t('ui.misc.archChip')}</span>
       </div>
       <p class="body-m">{t('legal.licenses.intro')}</p>
       <table class="data">
@@ -689,9 +689,9 @@ one at https://mozilla.org/MPL/2.0/.`,
           {#each LICENSES as [name, lic, who, url] (name)}
             <tr>
               <td>{name}</td>
-              <td>{lic}</td>
+              <td><span class="field-label" aria-hidden="true">{t('legal.licenses.license')}</span>{lic}</td>
               <td class="body-s">
-                {who}{#if url}{' '}· <a href={url} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\//, '')}</a>{/if}
+                <span class="field-label" aria-hidden="true">{t('legal.licenses.copyright')}</span>{who}{#if url}{' '}· <a href={url} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\//, '')}</a>{/if}
               </td>
             </tr>
           {/each}
@@ -699,7 +699,7 @@ one at https://mozilla.org/MPL/2.0/.`,
       </table>
       <hr class="divider" style="margin-top: 16px" />
       <p class="body-s muted" style="margin: 8px 0 12px">
-        MPL-2.0 components above are used unmodified; their upstream source code is linked in the table. The complete inventory of all 42 production npm packages and 500 unique Rust crates (563 crate versions across target platforms) is documented in <code>THIRD_PARTY_NOTICES.md</code>.
+        {t('legal.licenses.inventory')} <code>THIRD_PARTY_NOTICES.md</code>.
       </p>
       <div class="stack">
         {#each LICENSE_TEXTS as item (item.id)}
@@ -726,3 +726,27 @@ one at https://mozilla.org/MPL/2.0/.`,
     </section>
   {/if}
 </div>
+
+<style>
+  .legal-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .legal-heading h2 { margin: 0; }
+  .legal-heading .chip { font-size: 12px; min-height: 26px; height: auto; padding-block: 4px; }
+  .card { overflow-wrap: anywhere; }
+  summary { min-height: 44px; padding-block: 10px; }
+  .field-label { display: none; }
+  @media (max-width: 640px) {
+    table.data, tbody, tr, table.data td { display: block; }
+    thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    tr { padding-block: 12px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+    table.data td { border: none; padding: 2px 0; }
+    td:first-child { font-size: 14px; font-weight: 600; }
+    .field-label { display: inline-block; margin-inline-end: 8px; color: var(--md-sys-color-on-surface-variant); }
+  }
+</style>

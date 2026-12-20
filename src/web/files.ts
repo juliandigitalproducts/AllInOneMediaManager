@@ -7,6 +7,7 @@
  *
  * Paths are virtual: "/<RootName>~<rootId>/<relative/path>".
  */
+import { t } from '../lib/i18n/index.svelte';
 import { kvGet, kvSet } from './store';
 
 interface Entry {
@@ -85,7 +86,10 @@ export async function dirFor(
     if (soft) return null;
     throw new Error('This folder is read-only in this browser (no File System Access API)');
   }
-  await ensurePermission(root, create);
+  if (!(await ensurePermission(root, create))) {
+    if (soft) return null;
+    throw new DOMException('Folder access denied', 'NotAllowedError');
+  }
   let d = root;
   for (const p of parts.slice(1)) {
     try {
@@ -103,6 +107,9 @@ export async function* walk(source: string, recursive: boolean, includeHidden: b
   const loose = [...files.keys()].filter((k) => k === source || k.startsWith(source + '/'));
   if (!roots.get(rootKey(source))) {
     for (const k of loose) {
+      const rel = k === source ? '' : k.slice(source.length + 1);
+      if (!recursive && rel.includes('/')) continue;
+      if (!includeHidden && rel.split('/').some(part => part.startsWith('.'))) continue;
       const e = files.get(k)!;
       yield { path: k, file: e.file ?? (await e.handle!.getFile()) };
     }
@@ -110,7 +117,7 @@ export async function* walk(source: string, recursive: boolean, includeHidden: b
   }
   const start = await dirFor(source);
   if (!start) return;
-  async function* rec(d: FileSystemDirectoryHandle, base: string, depth: number): AsyncGenerator<{ path: string; file: File }> {
+  async function* rec(d: FileSystemDirectoryHandle, base: string): AsyncGenerator<{ path: string; file: File }> {
     for await (const [name, h] of (d as any).entries() as AsyncIterable<[string, FileSystemHandle]>) {
       if (!includeHidden && name.startsWith('.')) continue;
       const p = `${base}/${name}`;
@@ -118,12 +125,12 @@ export async function* walk(source: string, recursive: boolean, includeHidden: b
         const file = await (h as FileSystemFileHandle).getFile();
         files.set(p, { file, handle: h as FileSystemFileHandle, parent: d });
         yield { path: p, file };
-      } else if (recursive || depth === 0) {
-        if (depth === 0 || recursive) yield* rec(h as FileSystemDirectoryHandle, p, depth + 1);
+      } else if (recursive) {
+        yield* rec(h as FileSystemDirectoryHandle, p);
       }
     }
   }
-  yield* rec(start, source, 0);
+  yield* rec(start, source);
 }
 
 export function fileFor(path: string): File | undefined {
@@ -174,6 +181,32 @@ const split = (p: string) => {
   return [p.slice(0, i), p.slice(i + 1)] as const;
 };
 
+/** Only a missing entry means a name is safe to use. A failed lookup must not lead to an overwrite. */
+async function freeName(dir: FileSystemDirectoryHandle, name: string) {
+  let candidate = name;
+  for (let n = 2; ; n++) {
+    try {
+      await dir.getFileHandle(candidate);
+    } catch (e) {
+      if ((e as Error).name === 'NotFoundError') return candidate;
+      if ((e as Error).name !== 'TypeMismatchError') throw e;
+    }
+    candidate = name.replace(/(\.[^.]*)?$/, ` (${n})$1`);
+  }
+}
+
+async function writeContents(handle: FileSystemFileHandle, data: Blob | string) {
+  const stream = await handle.createWritable({ keepExistingData: false });
+  try {
+    await stream.write(data);
+    await stream.close();
+  } catch (error) {
+    // A failed stream may already be closed. Preserve the actual write error.
+    await stream.abort().catch(() => {});
+    throw error;
+  }
+}
+
 export async function writeFile(path: string, data: Blob | string): Promise<string> {
   const [dir, name] = split(path);
   let finalName = name;
@@ -193,18 +226,9 @@ export async function writeFile(path: string, data: Blob | string): Promise<stri
     return out;
   }
   const d = (await dirFor(dir, true))!;
-  for (let n = 2; ; n++) {
-    try {
-      await d.getFileHandle(finalName);
-      finalName = name.replace(/(\.[^.]*)?$/, ` (${n})$1`);
-    } catch {
-      break;
-    }
-  }
+  finalName = await freeName(d, name);
   const h = await d.getFileHandle(finalName, { create: true });
-  const w = await (h as any).createWritable();
-  await w.write(data);
-  await w.close();
+  await writeContents(h, data);
   const out = `${dir}/${finalName}`;
   files.set(out, { file: await h.getFile(), handle: h, parent: d });
   return out;
@@ -220,9 +244,7 @@ export async function overwriteFile(path: string, data: Blob): Promise<string> {
     const existing = files.get(path);
     if (existing?.handle && 'createWritable' in (existing.handle as any)) {
       try {
-        const w = await (existing.handle as any).createWritable({ keepExistingData: false });
-        await w.write(data);
-        await w.close();
+        await writeContents(existing.handle, data);
         files.set(path, { file: await existing.handle.getFile(), handle: existing.handle, parent: existing.parent });
         const u = blobUrls.get(path);
         if (u) URL.revokeObjectURL(u), blobUrls.delete(path);
@@ -240,14 +262,7 @@ export async function overwriteFile(path: string, data: Blob): Promise<string> {
   }
   const d = (await dirFor(dir, true))!;
   const h = await d.getFileHandle(name);
-  const w = await (h as any).createWritable({ keepExistingData: false });
-  try {
-    await w.write(data);
-    await w.close();
-  } catch (e) {
-    await w.abort?.();
-    throw e;
-  }
+  await writeContents(h, data);
   files.set(path, { file: await h.getFile(), handle: h, parent: d });
   const u = blobUrls.get(path);
   if (u) URL.revokeObjectURL(u), blobUrls.delete(path);
@@ -255,30 +270,31 @@ export async function overwriteFile(path: string, data: Blob): Promise<string> {
 }
 
 export async function moveFile(src: string, dst: string): Promise<string> {
+  // A download can be declined or blocked. It never proves a safe copy exists.
+  if (!isLoose(src) && isLoose(dst)) {
+    throw new DOMException(t('common.writableDestination'), 'NotAllowedError');
+  }
   // Same folder: rename in place (keeps the file's date and is instant); copy + delete only as a fallback.
   const entry = files.get(src);
   if (!isLoose(src) && entry?.handle && typeof (entry.handle as any).move === 'function' && split(src)[0] === split(dst)[0]) {
+    const [dir, name] = split(dst);
+    const d = (await dirFor(dir, true))!;
+    const finalName = await freeName(d, name);
+    let moved = false;
     try {
-      const [dir, name] = split(dst);
-      const d = (await dirFor(dir, true))!;
-      let finalName = name;
-      for (let n = 2; ; n++) {
-        try {
-          await d.getFileHandle(finalName);
-          finalName = name.replace(/(\.[^.]*)?$/, ` (${n})$1`);
-        } catch {
-          break;
-        }
-      }
       await (entry.handle as any).move(finalName);
+      moved = true;
+    } catch (error) {
+      // Only unsupported implementations can fall back to copy + delete.
+      if ((error as Error).name !== 'NotSupportedError') throw error;
+    }
+    if (moved) {
       const out = `${dir}/${finalName}`;
       files.delete(src);
       const u = blobUrls.get(src);
       if (u) URL.revokeObjectURL(u), blobUrls.delete(src);
       files.set(out, { file: await entry.handle.getFile(), handle: entry.handle, parent: d });
       return out;
-    } catch {
-      /* browser without move() for this file – copy + delete below */
     }
   }
   if (isVirtual(src) && isVirtual(dst)) {
@@ -297,6 +313,7 @@ export async function moveFile(src: string, dst: string): Promise<string> {
   const file: File =
     files.get(src)?.file ??
     (await (await (await dirFor(split(src)[0], false, true))?.getFileHandle(split(src)[1]))?.getFile())!;
+  if (!file) throw new DOMException('Source file not found', 'NotFoundError');
   const out = await writeFile(dst, file);
   await removeFile(src);
   return out;
@@ -310,13 +327,11 @@ export async function removeFile(path: string) {
     return;
   }
   const [dir, name] = split(path);
-  const d = await dirFor(dir, true, true);
-  if (d) {
-    try {
-      await d.removeEntry(name);
-    } catch {
-      /* ignore if already gone */
-    }
+  const d = (await dirFor(dir))!;
+  try {
+    await d.removeEntry(name);
+  } catch (e) {
+    if ((e as Error).name !== 'NotFoundError') throw e;
   }
   files.delete(path);
   const u = blobUrls.get(path);
